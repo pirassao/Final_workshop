@@ -4,6 +4,8 @@ from uuid import uuid4
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 
+from pydantic import BaseModel
+
 app = FastAPI(
     title="AI Document Assistant",
     description="AI-powered document question-answering API",
@@ -50,4 +52,25 @@ async def upload_document(file: UploadFile = File(...)):
         "document_id": document_id,
         "status": "uploaded",
         "detail": "PDF saved. Text extraction and indexing are not implemented yet.",
+    }
+
+
+
+class ChatRequest(BaseModel):
+    message: str
+
+
+@app.post("/chat")
+def chat(request: ChatRequest):
+    message = request.message.strip()
+
+    if not message:
+        raise HTTPException(
+            status_code=400,
+            detail="Message cannot be empty",
+        )
+
+    return {
+        "reply": f"You said: {message}",
+        "citations": [],
     }
