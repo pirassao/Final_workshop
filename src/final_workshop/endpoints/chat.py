@@ -3,6 +3,7 @@ from uuid import uuid4
 from fastapi import APIRouter, Cookie, HTTPException, Response
 from pydantic import BaseModel
 
+
 router = APIRouter()
 
 
@@ -57,3 +58,4 @@ def chat(
         "reply": reply,
         "citations": [],
     }
+
