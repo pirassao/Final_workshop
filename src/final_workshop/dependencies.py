@@ -1,7 +1,20 @@
 from fastapi import Request
 
+from .agent.conversation import ConversationManager
+from .agent.orchestrator import Orchestrator
 from .services.case_client import CaseClient
 
 
 def get_case_client(request: Request) -> CaseClient:
     return request.app.state.case_client
+
+
+def get_conversation_manager(request: Request) -> ConversationManager:
+    return request.app.state.conversation_manager
+
+
+def get_orchestrator(request: Request) -> Orchestrator:
+    return Orchestrator(
+        case_client=get_case_client(request),
+        conversation_manager=get_conversation_manager(request),
+    )

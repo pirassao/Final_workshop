@@ -2,19 +2,21 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from .agent.conversation import ConversationManager
 from .services.case_client import CaseClient
 from .endpoints import chat, health, upload
 
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Create one shared case-service client when the app starts.
     app.state.case_client = CaseClient()
+    app.state.conversation_manager = ConversationManager()
 
-    yield
-
-    # Close the client cleanly when the app shuts down.
-    app.state.case_client.close()
+    try:
+        yield
+    finally:
+        app.state.case_client.close()
 
 
 app = FastAPI(
