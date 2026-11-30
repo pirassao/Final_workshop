@@ -212,15 +212,12 @@ class Orchestrator:
             "this note or 'cancel' to discard it."
         )
 
+    
     def _confirm(self, conversation_id: str) -> str:
         action = self.conversation_manager.get_pending_action(conversation_id)
 
         if action is None:
             return "There is no action awaiting confirmation."
-
-        # Consume the pending action before attempting the write.
-        # This prevents a repeated confirmation from executing it twice.
-        self.conversation_manager.clear_pending_action(conversation_id)
 
         try:
             if action.action_type == PendingActionType.CREATE_CASE:
@@ -228,6 +225,9 @@ class Orchestrator:
                     title=action.payload["title"],
                     report=action.payload["report"],
                 )
+
+                # Clear only after a successful response.
+                self.conversation_manager.clear_pending_action(conversation_id)
 
                 return (
                     "The repair case was successfully saved.\n"
@@ -243,6 +243,9 @@ class Orchestrator:
                     note=action.payload["note"],
                 )
 
+                # Clear only after a successful response.
+                self.conversation_manager.clear_pending_action(conversation_id)
+
                 return (
                     "The follow-up note was successfully saved.\n"
                     f"Case reference: {saved_note['case_reference']}\n"
@@ -254,6 +257,9 @@ class Orchestrator:
             return "The pending action type is not supported."
 
         except CaseServiceTimeout:
+            # The write may have succeeded. Do not retain it for another confirm.
+            self.conversation_manager.clear_pending_action(conversation_id)
+
             return (
                 "The write request timed out. It may or may not have been saved. "
                 "Do not submit it again yet. First, check the case list or case "
@@ -261,12 +267,29 @@ class Orchestrator:
             )
 
         except CaseServiceError as exc:
-            if exc.status_code == 503:
+            if exc.status_code in {401, 404, 422, 503}:
+                # These errors are returned before the dummy service performs
+                # the write. Keep the pending action for recovery or cancellation.
+                if exc.status_code == 503:
+                    return (
+                        "The case service is unavailable. Nothing was saved. "
+                        "The proposed action is still awaiting confirmation. "
+                        "You can try again when the service is available, or cancel it."
+                    )
+
                 return (
-                    "The case service is unavailable. The write was not confirmed. "
-                    "Check the case records before preparing another request."
+                    f"The case service rejected the write: {exc} "
+                    "The proposed action is still pending. You can cancel it."
                 )
-            return f"The case service rejected the write: {exc}"
+
+            # An unexpected server error may have occurred after the write.
+            self.conversation_manager.clear_pending_action(conversation_id)
+            return (
+                f"The case service returned an unexpected error: {exc} "
+                "The write outcome is uncertain. Check the records before "
+                "attempting another write."
+            )
+
 
     def _cancel(self, conversation_id: str) -> str:
         action = self.conversation_manager.get_pending_action(conversation_id)
