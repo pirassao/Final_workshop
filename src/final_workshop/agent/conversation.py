@@ -10,6 +10,10 @@ class PendingActionType(str, Enum):
     ADD_FOLLOW_UP = "add_follow_up"
 
 
+class AwaitingInput(str, Enum):
+    CASE_REFERENCE_FOR_STATUS = "case_reference_for_status"
+
+
 @dataclass
 class PendingAction:
     action_id: str
@@ -20,11 +24,13 @@ class PendingAction:
 @dataclass
 class ConversationState:
     pending_action: PendingAction | None = None
+    awaiting_input: AwaitingInput | None = None
 
 
 class ConversationManager:
     """
-    Keeps track of pending actions for individual conversations.
+    Keeps track of pending actions and clarification requests
+    for individual conversations.
 
     No case-service writes happen in this module.
     """
@@ -70,3 +76,21 @@ class ConversationManager:
     def clear_pending_action(self, conversation_id: str) -> None:
         state = self.get_state(conversation_id)
         state.pending_action = None
+
+    def set_awaiting_input(
+        self,
+        conversation_id: str,
+        awaiting_input: AwaitingInput,
+    ) -> None:
+        state = self.get_state(conversation_id)
+        state.awaiting_input = awaiting_input
+
+    def get_awaiting_input(
+        self,
+        conversation_id: str,
+    ) -> AwaitingInput | None:
+        return self.get_state(conversation_id).awaiting_input
+
+    def clear_awaiting_input(self, conversation_id: str) -> None:
+        state = self.get_state(conversation_id)
+        state.awaiting_input = None

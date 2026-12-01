@@ -301,3 +301,34 @@ def test_cancel_follow_up_does_not_save_note(assistant_client):
     }
 
     assert after_ids == before_ids
+
+
+
+def test_status_check_uses_case_reference_from_follow_up_message(assistant_client):
+    first_response = assistant_client.post(
+        "/chat",
+        json={
+            "message": "Can you check the status of a repair?"
+        },
+    )
+
+    assert first_response.status_code == 200
+    first_reply = first_response.json()["reply"]
+
+    assert "case reference" in first_reply.lower()
+
+    # The same HTTP client must retain the chat_id cookie.
+    assert "chat_id" in assistant_client.cookies
+
+    second_response = assistant_client.post(
+        "/chat",
+        json={"message": "CASE-1001"},
+    )
+
+    assert second_response.status_code == 200
+    second_reply = second_response.json()["reply"]
+
+    assert "CASE-1001" in second_reply
+    assert "Leaking kitchen tap" in second_reply
+    assert "repair_pending" in second_reply
+    assert "does not by itself confirm" in second_reply.lower()

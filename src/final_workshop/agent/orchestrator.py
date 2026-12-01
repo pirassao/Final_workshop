@@ -1,7 +1,11 @@
 
 from .intent import Intent
 from .llm_intent import LLMIntentRecognizer
-from .conversation import ConversationManager, PendingActionType
+from .conversation import (
+    ConversationManager,
+    PendingActionType,
+    AwaitingInput,
+)
 from ..services.case_client import (
     CaseClient,
     CaseServiceError,
@@ -39,6 +43,43 @@ class Orchestrator:
                 "Please reply 'confirm' to save it or 'cancel' to discard it."
             )
 
+
+
+        # Handle an outstanding clarification request.
+        awaiting_input = self.conversation_manager.get_awaiting_input(
+            conversation_id
+        )
+
+        if awaiting_input == AwaitingInput.CASE_REFERENCE_FOR_STATUS:
+            case_reference = message.strip()
+
+            if not case_reference:
+                return "Please provide the case reference."
+
+            self.conversation_manager.clear_awaiting_input(conversation_id)
+
+            try:
+                return self._check_repair_status(case_reference)
+            except CaseServiceError as exc:
+                if exc.status_code == 503:
+                    return (
+                        "The case service is currently unavailable. "
+                        "I cannot verify case information right now."
+                    )
+                if exc.status_code == 401:
+                    return (
+                        "The case service rejected its credentials. "
+                        "Please contact the system administrator."
+                    )
+                return f"I could not complete the case lookup: {exc}"
+            except CaseServiceTimeout:
+                return (
+                    "The case service request timed out. "
+                    "I cannot verify the result. Please try again later."
+                )
+
+
+
         # Only classify a new request when no action is pending.
         try:
             result = self.intent_recognizer.recognize(message)
@@ -50,8 +91,16 @@ class Orchestrator:
 
         intent = result.intent
 
+
         if result.validation_error:
+            if intent == Intent.CHECK_REPAIR_STATUS and not result.case_reference:
+                self.conversation_manager.set_awaiting_input(
+                    conversation_id,
+                    AwaitingInput.CASE_REFERENCE_FOR_STATUS,
+                )
+
             return result.validation_error
+
 
         try:
             if intent == Intent.CHECK_REPAIR_STATUS:
@@ -285,12 +334,21 @@ class Orchestrator:
     def _cancel(self, conversation_id: str) -> str:
         action = self.conversation_manager.get_pending_action(conversation_id)
 
-        if action is None:
-            return "There is no action awaiting cancellation."
+        if action is not None:
+            self.conversation_manager.clear_pending_action(conversation_id)
+            return (
+                "The pending action has been cancelled. "
+                "No case or follow-up note was saved."
+            )
 
-        self.conversation_manager.clear_pending_action(conversation_id)
-
-        return (
-            "The pending action has been cancelled. "
-            "No case or follow-up note was saved."
+        awaiting_input = self.conversation_manager.get_awaiting_input(
+            conversation_id
         )
+
+        if awaiting_input is not None:
+            self.conversation_manager.clear_awaiting_input(conversation_id)
+            return "The request has been cancelled. No case information was changed."
+
+        return "There is no action awaiting cancellation."
+    
+

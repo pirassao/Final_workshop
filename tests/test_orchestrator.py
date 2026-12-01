@@ -2,9 +2,11 @@
 from unittest.mock import Mock
 
 from final_workshop.agent.orchestrator import Orchestrator
+from final_workshop.agent.intent import Intent
 from final_workshop.agent.conversation import (
     ConversationManager,
     PendingActionType,
+    AwaitingInput,
 )
 from final_workshop.services.case_client import (
     CaseServiceError,
@@ -350,3 +352,94 @@ def test_confirm_unexpected_server_error_clears_pending_action():
 
     assert "no action awaiting confirmation" in second_reply.lower()
     case_client.create_case.assert_called_once()
+
+
+def test_status_check_continues_after_case_reference_clarification():
+    case_client = Mock()
+    case_client.list_cases.return_value = [
+        {
+            "case_reference": "CASE-1001",
+            "title": "Leaking kitchen tap",
+            "status": "repair_pending",
+        }
+    ]
+    case_client.get_case.return_value = {
+        "case_reference": "CASE-1001",
+        "title": "Leaking kitchen tap",
+        "status": "repair_pending",
+        "observations": ["Inspection completed; repair not yet confirmed."],
+    }
+
+    intent_recognizer = Mock()
+    intent_recognizer.recognize.return_value = Mock(
+        intent=Intent.CHECK_REPAIR_STATUS,
+        case_reference=None,
+        validation_error="Please provide the case reference so I can check the repair.",
+    )
+
+    conversation_manager = ConversationManager()
+    orchestrator = Orchestrator(
+        case_client=case_client,
+        conversation_manager=conversation_manager,
+        intent_recognizer=intent_recognizer,
+    )
+
+    conversation_id = "status-clarification-test"
+
+    first_reply = orchestrator.handle_message(
+        conversation_id,
+        "Can you check the status of a repair?",
+    )
+
+    assert "provide the case reference" in first_reply.lower()
+    assert conversation_manager.get_awaiting_input(
+        conversation_id
+    ) == AwaitingInput.CASE_REFERENCE_FOR_STATUS
+
+    second_reply = orchestrator.handle_message(
+        conversation_id,
+        "CASE-1001",
+    )
+
+    assert "CASE-1001" in second_reply
+    assert "repair_pending" in second_reply
+    assert "does not by itself confirm" in second_reply
+
+    assert conversation_manager.get_awaiting_input(
+        conversation_id
+    ) is None
+
+    intent_recognizer.recognize.assert_called_once()
+    case_client.get_case.assert_called_once_with("CASE-1001")
+
+
+def test_cancel_status_clarification():
+    conversation_manager = ConversationManager()
+    conversation_id = "cancel-clarification-test"
+
+    conversation_manager.set_awaiting_input(
+        conversation_id,
+        AwaitingInput.CASE_REFERENCE_FOR_STATUS,
+    )
+
+    case_client = Mock()
+    intent_recognizer = Mock()
+
+    orchestrator = Orchestrator(
+        case_client=case_client,
+        conversation_manager=conversation_manager,
+        intent_recognizer=intent_recognizer,
+    )
+
+    reply = orchestrator.handle_message(
+        conversation_id,
+        "cancel",
+    )
+
+    assert "request has been cancelled" in reply.lower()
+    assert conversation_manager.get_awaiting_input(
+        conversation_id
+    ) is None
+
+    case_client.list_cases.assert_not_called()
+    intent_recognizer.recognize.assert_not_called()
