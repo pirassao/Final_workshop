@@ -13,6 +13,7 @@ class Intent(str, Enum):
     UNKNOWN = "unknown"
 
 
+
 @dataclass
 class IntentResult:
     intent: Intent
@@ -21,6 +22,7 @@ class IntentResult:
     title: str | None = None
     report: str | None = None
     note: str | None = None
+    validation_error: str | None = None
 
 
 def recognize_intent(message: str) -> IntentResult:
