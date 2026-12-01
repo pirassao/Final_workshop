@@ -17,6 +17,10 @@ class Intent(str, Enum):
 class IntentResult:
     intent: Intent
     original_message: str
+    case_reference: str | None = None
+    title: str | None = None
+    report: str | None = None
+    note: str | None = None
 
 
 def recognize_intent(message: str) -> IntentResult:
