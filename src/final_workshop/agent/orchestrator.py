@@ -1,7 +1,6 @@
 
-import re
-
-from .intent import Intent, recognize_intent
+from .intent import Intent
+from .llm_intent import LLMIntentRecognizer
 from .conversation import ConversationManager, PendingActionType
 from ..services.case_client import (
     CaseClient,
@@ -15,21 +14,24 @@ class Orchestrator:
         self,
         case_client: CaseClient,
         conversation_manager: ConversationManager,
+        intent_recognizer: LLMIntentRecognizer,
     ):
         self.case_client = case_client
         self.conversation_manager = conversation_manager
+        self.intent_recognizer = intent_recognizer
+
 
     def handle_message(self, conversation_id: str, message: str) -> str:
-        result = recognize_intent(message)
-        intent = result.intent
+        # Handle explicit confirmation and cancellation without an LLM call.
+        normalized = message.strip().lower()
 
-        if intent == Intent.CONFIRM:
+        if normalized in {"confirm", "yes, confirm", "confirm it"}:
             return self._confirm(conversation_id)
 
-        if intent == Intent.CANCEL:
+        if normalized in {"cancel", "no, cancel", "cancel it"}:
             return self._cancel(conversation_id)
 
-        # Never silently replace an action awaiting confirmation.
+        # Do not interpret new requests while an action is pending.
         pending = self.conversation_manager.get_pending_action(conversation_id)
         if pending is not None:
             return (
@@ -37,15 +39,37 @@ class Orchestrator:
                 "Please reply 'confirm' to save it or 'cancel' to discard it."
             )
 
+        # Only classify a new request when no action is pending.
+        try:
+            result = self.intent_recognizer.recognize(message)
+        except RuntimeError:
+            return (
+                "I could not interpret the request because the language "
+                "service is currently unavailable. No case data was changed."
+            )
+
+        intent = result.intent
+
+        if result.validation_error:
+            return result.validation_error
+
         try:
             if intent == Intent.CHECK_REPAIR_STATUS:
-                return self._check_repair_status(message)
+                return self._check_repair_status(result.case_reference)
 
             if intent == Intent.REPORT_NEW_REPAIR:
-                return self._prepare_new_case(conversation_id, message)
+                return self._prepare_new_case(
+                    conversation_id,
+                    result.title,
+                    result.report,
+                )
 
             if intent == Intent.ADD_FOLLOW_UP:
-                return self._prepare_follow_up(conversation_id, message)
+                return self._prepare_follow_up(
+                    conversation_id,
+                    result.case_reference,
+                    result.note,
+                )
 
             if intent == Intent.POLICY_QUESTION:
                 return (
@@ -61,41 +85,39 @@ class Orchestrator:
 
         except CaseServiceError as exc:
             if exc.status_code == 503:
-                return "The case service is currently unavailable. I cannot verify case information right now."
+                return (
+                    "The case service is currently unavailable. "
+                    "I cannot verify case information right now."
+                )
             if exc.status_code == 401:
-                return "The case service rejected its credentials. Please contact the system administrator."
+                return (
+                    "The case service rejected its credentials. "
+                    "Please contact the system administrator."
+                )
             return f"I could not complete the case lookup: {exc}"
 
         except CaseServiceTimeout:
-            return "The case service request timed out. I cannot verify the result. Please try again later."
-
-    def _find_case(self, message: str, cases: list[dict]) -> dict | None:
-        normalized = message.lower()
-
-        for case in cases:
-            reference = case["case_reference"]
-            if reference.lower() in normalized:
-                return case
-
-        return None
-
-    def _check_repair_status(self, message: str) -> str:
-        cases = self.case_client.list_cases()
-        case_summary = self._find_case(message, cases)
-
-        if case_summary is None:
-            available = "\n".join(
-                f"- {case['case_reference']}: {case['title']} "
-                f"(status: {case['status']})"
-                for case in cases
+            return (
+                "The case service request timed out. "
+                "I cannot verify the result. Please try again later."
             )
 
-            if not available:
-                return "There are currently no cases in the case service."
 
+    def _check_repair_status(self, case_reference: str) -> str:
+        cases = self.case_client.list_cases()
+
+        case_summary = next(
+            (
+                case for case in cases
+                if case["case_reference"].lower() == case_reference.lower()
+            ),
+            None,
+        )
+
+        if case_summary is None:
             return (
-                "Please specify the case reference so I can check the correct record.\n\n"
-                f"Available cases:\n{available}"
+                f"I could not find case '{case_reference}'. "
+                "Please check the case reference."
             )
 
         case = self.case_client.get_case(case_summary["case_reference"])
@@ -119,26 +141,9 @@ class Orchestrator:
     def _prepare_new_case(
         self,
         conversation_id: str,
-        message: str,
+        title: str,
+        report: str,
     ) -> str:
-        match = re.search(
-            r"Title:\s*(.*?)\s*\|\s*Report:\s*(.+)$",
-            message,
-            flags=re.IGNORECASE | re.DOTALL,
-        )
-
-        if not match:
-            return (
-                "To prepare a new repair case, use this format:\n"
-                "Report repair | Title: [short title] | Report: [description]"
-            )
-
-        title = match.group(1).strip()
-        report = match.group(2).strip()
-
-        if not title or not report:
-            return "Both a case title and a report description are required."
-
         action = self.conversation_manager.set_pending_action(
             conversation_id,
             PendingActionType.CREATE_CASE,
@@ -156,45 +161,29 @@ class Orchestrator:
     def _prepare_follow_up(
         self,
         conversation_id: str,
-        message: str,
+        case_reference: str,
+        note: str,
     ) -> str:
-        match = re.search(
-            r"\bto\s+(.+?)\s*:\s*(.+)$",
-            message,
-            flags=re.IGNORECASE | re.DOTALL,
-        )
-
-        if not match:
-            return (
-                "To prepare an internal follow-up note, use this format:\n"
-                "Add a follow-up to [case reference]: [note]"
-            )
-
-        requested_reference = match.group(1).strip()
-        note = match.group(2).strip()
-
         cases = self.case_client.list_cases()
+
         case = next(
             (
                 item for item in cases
-                if item["case_reference"].lower() == requested_reference.lower()
+                if item["case_reference"].lower() == case_reference.lower()
             ),
             None,
         )
 
         if case is None:
             return (
-                f"I could not find case '{requested_reference}'. "
-                "Please check the case reference using the case list."
+                f"I could not find case '{case_reference}'. "
+                "Please check the case reference."
             )
 
         # Verify the full case record exists before preparing the note.
         full_case = self.case_client.get_case(case["case_reference"])
 
-        if not note:
-            return "The follow-up note cannot be empty."
-
-        action = self.conversation_manager.set_pending_action(
+        self.conversation_manager.set_pending_action(
             conversation_id,
             PendingActionType.ADD_FOLLOW_UP,
             {
@@ -211,6 +200,8 @@ class Orchestrator:
             "Nothing has been recorded yet. Reply 'confirm' to save "
             "this note or 'cancel' to discard it."
         )
+
+    # Keep your existing _confirm() and _cancel() methods unchanged.
 
     
     def _confirm(self, conversation_id: str) -> str:
