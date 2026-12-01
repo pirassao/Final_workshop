@@ -22,24 +22,20 @@ class CaseServiceTimeout(Exception):
         super().__init__(message)
         self.write_may_have_succeeded = write_may_have_succeeded
 
-
 class CaseClient:
     def __init__(self):
-        base_url = os.getenv("CASE_SERVICE_URL")
-        token = os.getenv("CASE_SERVICE_TOKEN")
+        self.base_url = os.getenv("CASE_SERVICE_URL")
+        self.token = os.getenv("CASE_SERVICE_TOKEN")
 
-        if not base_url:
-            raise RuntimeError("CASE_SERVICE_URL is not configured")
+        headers = {
+            "Content-Type": "application/json",
+        }
 
-        if not token:
-            raise RuntimeError("CASE_SERVICE_TOKEN is not configured")
+        if self.token:
+            headers["Authorization"] = f"Bearer {self.token}"
 
         self.client = httpx.Client(
-            base_url=base_url.rstrip("/"),
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Content-Type": "application/json",
-            },
+            headers=headers,
             timeout=10.0,
         )
 
@@ -79,8 +75,19 @@ class CaseClient:
         path: str,
         **kwargs,
     ) -> Any:
+
+        if not self.base_url:
+            raise CaseServiceError("Case service URL is not configured.")
+
+        if not self.token:
+            raise CaseServiceError("Case service token is not configured.")
+
         try:
-            response = self.client.request(method, path, **kwargs)
+            response = self.client.request(
+                method,
+                f"{self.base_url.rstrip('/')}{path}",
+                **kwargs,
+                )
 
         except httpx.TimeoutException as exc:
             is_write = method.upper() != "GET"
