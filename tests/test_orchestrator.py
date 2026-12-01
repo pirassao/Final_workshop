@@ -443,3 +443,152 @@ def test_cancel_status_clarification():
 
     case_client.list_cases.assert_not_called()
     intent_recognizer.recognize.assert_not_called()
+
+
+def test_new_repair_collects_report_and_title_over_multiple_messages():
+    case_client = Mock()
+    conversation_manager = ConversationManager()
+    conversation_id = "new-repair-clarification-test"
+
+    intent_recognizer = Mock()
+    intent_recognizer.recognize.return_value = Mock(
+        intent=Intent.REPORT_NEW_REPAIR,
+        title=None,
+        report=None,
+        validation_error="Please provide a repair description.",
+    )
+
+    orchestrator = Orchestrator(
+        case_client=case_client,
+        conversation_manager=conversation_manager,
+        intent_recognizer=intent_recognizer,
+    )
+
+    # First message: neither field is supplied.
+    first_reply = orchestrator.handle_message(
+        conversation_id,
+        "I need to report a new repair.",
+    )
+
+    assert "repair description" in first_reply.lower()
+    assert conversation_manager.get_awaiting_input(
+        conversation_id
+    ) == AwaitingInput.REPAIR_REPORT
+
+    # Second message: provide the report.
+    second_reply = orchestrator.handle_message(
+        conversation_id,
+        "The bathroom ceiling is leaking after heavy rain.",
+    )
+
+    assert "what title" in second_reply.lower()
+    assert conversation_manager.get_awaiting_input(
+        conversation_id
+    ) == AwaitingInput.REPAIR_TITLE
+
+    # Third message: provide the title.
+    third_reply = orchestrator.handle_message(
+        conversation_id,
+        "Bathroom ceiling leak",
+    )
+
+    assert "bathroom ceiling leak" in third_reply.lower()
+    assert "the bathroom ceiling is leaking after heavy rain." in third_reply.lower()
+    assert "confirm" in third_reply.lower()
+
+    # Both fields must now be held in the pending action.
+    pending = conversation_manager.get_pending_action(conversation_id)
+
+    assert pending is not None
+    assert pending.action_type == PendingActionType.CREATE_CASE
+    assert pending.payload == {
+        "title": "Bathroom ceiling leak",
+        "report": "The bathroom ceiling is leaking after heavy rain.",
+    }
+
+    assert conversation_manager.get_awaiting_input(conversation_id) is None
+
+    # No write is allowed before confirmation.
+    case_client.create_case.assert_not_called()
+
+
+def test_new_repair_with_report_but_missing_title():
+    case_client = Mock()
+    conversation_manager = ConversationManager()
+    conversation_id = "missing-title-test"
+
+    intent_recognizer = Mock()
+    intent_recognizer.recognize.return_value = Mock(
+        intent=Intent.REPORT_NEW_REPAIR,
+        title=None,
+        report="The front entrance door does not close properly.",
+        validation_error="Please provide a title for the repair case.",
+    )
+
+    orchestrator = Orchestrator(
+        case_client=case_client,
+        conversation_manager=conversation_manager,
+        intent_recognizer=intent_recognizer,
+    )
+
+    first_reply = orchestrator.handle_message(
+        conversation_id,
+        "Report that the front entrance door does not close properly.",
+    )
+
+    assert "title" in first_reply.lower()
+    assert conversation_manager.get_awaiting_input(
+        conversation_id
+    ) == AwaitingInput.REPAIR_TITLE
+
+    second_reply = orchestrator.handle_message(
+        conversation_id,
+        "Front entrance door fault",
+    )
+
+    assert "front entrance door fault" in second_reply.lower()
+    assert "does not close properly" in second_reply.lower()
+    assert "confirm" in second_reply.lower()
+
+    pending = conversation_manager.get_pending_action(conversation_id)
+
+    assert pending is not None
+    assert pending.payload == {
+        "title": "Front entrance door fault",
+        "report": "The front entrance door does not close properly.",
+    }
+
+    case_client.create_case.assert_not_called()
+
+
+def test_cancel_new_repair_clarification_does_not_save_case():
+    case_client = Mock()
+    conversation_manager = ConversationManager()
+    conversation_id = "cancel-new-repair-test"
+
+    conversation_manager.set_awaiting_input(
+        conversation_id,
+        AwaitingInput.REPAIR_REPORT,
+        {"title": "Leaking kitchen tap"},
+    )
+
+    intent_recognizer = Mock()
+
+    orchestrator = Orchestrator(
+        case_client=case_client,
+        conversation_manager=conversation_manager,
+        intent_recognizer=intent_recognizer,
+    )
+
+    reply = orchestrator.handle_message(
+        conversation_id,
+        "cancel",
+    )
+
+    assert "cancelled" in reply.lower()
+    assert conversation_manager.get_awaiting_input(conversation_id) is None
+    assert conversation_manager.get_awaiting_payload(conversation_id) == {}
+    assert conversation_manager.get_pending_action(conversation_id) is None
+
+    intent_recognizer.recognize.assert_not_called()
+    case_client.create_case.assert_not_called()

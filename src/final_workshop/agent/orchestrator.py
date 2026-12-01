@@ -50,6 +50,65 @@ class Orchestrator:
             conversation_id
         )
 
+
+        # Handle missing information for a new repair report.
+        if awaiting_input == AwaitingInput.REPAIR_REPORT:
+            report = message.strip()
+
+            if not report:
+                return "Please provide a description of the repair needed."
+
+            if len(report) > 2000:
+                return (
+                    "The repair description must be no more than 2000 characters. "
+                    "Please provide a shorter description."
+                )
+
+            payload = self.conversation_manager.get_awaiting_payload(
+                conversation_id
+            )
+            title = payload.get("title")
+
+            if title:
+                self.conversation_manager.clear_awaiting_input(conversation_id)
+                return self._prepare_new_case(conversation_id, title, report)
+
+            self.conversation_manager.set_awaiting_input(
+                conversation_id,
+                AwaitingInput.REPAIR_TITLE,
+                {"report": report},
+            )
+            return "Thank you. What title would you like to give this repair case?"
+
+        if awaiting_input == AwaitingInput.REPAIR_TITLE:
+            title = message.strip()
+
+            if not title:
+                return "Please provide a title for the repair case."
+
+            if len(title) > 120:
+                return (
+                    "The case title must be no more than 120 characters. "
+                    "Please provide a shorter title."
+                )
+
+            payload = self.conversation_manager.get_awaiting_payload(
+                conversation_id
+            )
+            report = payload.get("report")
+
+            if not report:
+                self.conversation_manager.clear_awaiting_input(conversation_id)
+                return (
+                    "I have lost the repair description. "
+                    "Please start the new repair report again."
+                )
+
+            self.conversation_manager.clear_awaiting_input(conversation_id)
+            return self._prepare_new_case(conversation_id, title, report)
+
+
+
         if awaiting_input == AwaitingInput.CASE_REFERENCE_FOR_STATUS:
             case_reference = message.strip()
 
@@ -92,6 +151,8 @@ class Orchestrator:
         intent = result.intent
 
 
+        
+
         if result.validation_error:
             if intent == Intent.CHECK_REPAIR_STATUS and not result.case_reference:
                 self.conversation_manager.set_awaiting_input(
@@ -99,7 +160,23 @@ class Orchestrator:
                     AwaitingInput.CASE_REFERENCE_FOR_STATUS,
                 )
 
+            elif intent == Intent.REPORT_NEW_REPAIR:
+                if not result.report:
+                    self.conversation_manager.set_awaiting_input(
+                        conversation_id,
+                        AwaitingInput.REPAIR_REPORT,
+                        {"title": result.title} if result.title else {},
+                    )
+
+                elif not result.title:
+                    self.conversation_manager.set_awaiting_input(
+                        conversation_id,
+                        AwaitingInput.REPAIR_TITLE,
+                        {"report": result.report},
+                    )
+
             return result.validation_error
+
 
 
         try:

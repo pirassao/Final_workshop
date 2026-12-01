@@ -1,5 +1,4 @@
-
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
 from uuid import uuid4
@@ -12,6 +11,8 @@ class PendingActionType(str, Enum):
 
 class AwaitingInput(str, Enum):
     CASE_REFERENCE_FOR_STATUS = "case_reference_for_status"
+    REPAIR_REPORT = "repair_report"
+    REPAIR_TITLE = "repair_title"
 
 
 @dataclass
@@ -25,6 +26,7 @@ class PendingAction:
 class ConversationState:
     pending_action: PendingAction | None = None
     awaiting_input: AwaitingInput | None = None
+    awaiting_payload: dict[str, Any] = field(default_factory=dict)
 
 
 class ConversationManager:
@@ -81,9 +83,11 @@ class ConversationManager:
         self,
         conversation_id: str,
         awaiting_input: AwaitingInput,
+        payload: dict[str, Any] | None = None,
     ) -> None:
         state = self.get_state(conversation_id)
         state.awaiting_input = awaiting_input
+        state.awaiting_payload = (payload or {}).copy()
 
     def get_awaiting_input(
         self,
@@ -91,6 +95,13 @@ class ConversationManager:
     ) -> AwaitingInput | None:
         return self.get_state(conversation_id).awaiting_input
 
+    def get_awaiting_payload(
+        self,
+        conversation_id: str,
+    ) -> dict[str, Any]:
+        return self.get_state(conversation_id).awaiting_payload.copy()
+
     def clear_awaiting_input(self, conversation_id: str) -> None:
         state = self.get_state(conversation_id)
         state.awaiting_input = None
+        state.awaiting_payload = {}

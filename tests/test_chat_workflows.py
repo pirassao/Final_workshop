@@ -332,3 +332,105 @@ def test_status_check_uses_case_reference_from_follow_up_message(assistant_clien
     assert "Leaking kitchen tap" in second_reply
     assert "repair_pending" in second_reply
     assert "does not by itself confirm" in second_reply.lower()
+
+
+def test_new_repair_collects_missing_fields_before_confirmation(assistant_client):
+    unique_id = uuid.uuid4().hex[:8]
+
+    title = f"Multi-turn repair {unique_id}"
+    report = f"Water is leaking from the bathroom ceiling {unique_id}"
+
+    # Record existing cases before starting.
+    before_response = assistant_client.get("/cases")
+    assert before_response.status_code == 200
+
+    before_references = {
+        case["case_reference"]
+        for case in before_response.json()
+    }
+
+    # First message: ask to report a repair without supplying its fields.
+    first_response = assistant_client.post(
+        "/chat",
+        json={"message": "I need to report a new repair."},
+    )
+
+    assert first_response.status_code == 200
+    assert "chat_id" in assistant_client.cookies
+
+    first_reply = first_response.json()["reply"]
+    assert "description" in first_reply.lower() or "report" in first_reply.lower()
+
+    # Second message: provide the repair description.
+    report_response = assistant_client.post(
+        "/chat",
+        json={"message": report},
+    )
+
+    assert report_response.status_code == 200
+    report_reply = report_response.json()["reply"]
+
+    assert "title" in report_reply.lower()
+
+    # Third message: provide the title.
+    title_response = assistant_client.post(
+        "/chat",
+        json={"message": title},
+    )
+
+    assert title_response.status_code == 200
+    preparation_reply = title_response.json()["reply"]
+
+    # Verify that the exact information is presented for confirmation.
+    assert title in preparation_reply
+    assert report in preparation_reply
+    assert "confirm" in preparation_reply.lower()
+
+    # The case must not exist while confirmation is pending.
+    pending_response = assistant_client.get("/cases")
+    assert pending_response.status_code == 200
+
+    pending_references = {
+        case["case_reference"]
+        for case in pending_response.json()
+    }
+
+    assert pending_references == before_references
+
+    # Confirm the proposed write.
+    confirm_response = assistant_client.post(
+        "/chat",
+        json={"message": "confirm"},
+    )
+
+    assert confirm_response.status_code == 200
+    confirmation_reply = confirm_response.json()["reply"]
+
+    assert "successfully saved" in confirmation_reply.lower()
+
+    # Verify exactly one new case was created.
+    after_response = assistant_client.get("/cases")
+    assert after_response.status_code == 200
+
+    after_references = {
+        case["case_reference"]
+        for case in after_response.json()
+    }
+
+    new_references = after_references - before_references
+    assert len(new_references) == 1
+
+    # Read the saved record back and verify its contents.
+    new_reference = new_references.pop()
+
+    saved_response = assistant_client.get(
+        f"/cases/{new_reference}"
+    )
+
+    assert saved_response.status_code == 200
+
+    saved_case = saved_response.json()
+
+    assert saved_case["title"] == title
+    assert saved_case["report"] == report
+    assert saved_case["status"] == "reported"
