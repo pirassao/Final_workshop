@@ -1,9 +1,6 @@
 
 import httpx
-
-
-API_URL = "http://127.0.0.1:8000"
-
+from .config import ASSISTANT_API_URL
 
 def main():
     print("\nHousing Repairs Assistant")
@@ -12,7 +9,7 @@ def main():
 
     # A single client preserves cookies between requests.
     with httpx.Client(
-        base_url=API_URL,
+        base_url=ASSISTANT_API_URL,
         timeout=30.0,
     ) as client:
 
@@ -22,7 +19,7 @@ def main():
             response.raise_for_status()
         except httpx.RequestError:
             print("Cannot connect to the assistant API.")
-            print(f"Please check that the server is running at {API_URL}.")
+            print(f"Please check that the server is running at {ASSISTANT_API_URL}.")
             return
 
         print("Connected. How can I help?\n")
