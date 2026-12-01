@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0",
+  "annotations": [
+    {
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "page_number": 5,
+      "reason": "Revisione visiva strutturale del corpus originale",
+      "evidence": "Griglie native dell'adattamento Latentia; documento factoring-written-statement pagina 5.",
+      "tables": [
+        {
+          "candidate_id": "factoring-written-statement.p5.table1",
+          "bbox": [
+            84.92400455474854,
+            60.91998291015625,
+            539.3735778808593,
+            325.8399658203125
+          ],
+          "classification": "table",
+          "reason": "Griglia tabellare con celle e righe."
+        },
+        {
+          "candidate_id": "factoring-written-statement.p5.table2",
+          "bbox": [
+            84.92400455474854,
+            393.39997482299805,
+            539.3735778808593,
+            444.8999824523926
+          ],
+          "classification": "table",
+          "reason": "Griglia tabellare con celle e righe."
+        }
+      ]
+    },
+    {
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "page_number": 7,
+      "reason": "Revisione visiva strutturale del corpus originale",
+      "evidence": "Griglie native dell'adattamento Latentia; documento factoring-written-statement pagina 7.",
+      "tables": [
+        {
+          "candidate_id": "factoring-written-statement.p7.table1",
+          "bbox": [
+            84.96000328063965,
+            309.78248596191406,
+            539.3595581054688,
+            454.9999694824219
+          ],
+          "classification": "table",
+          "reason": "Griglia tabellare con celle e righe."
+        }
+      ]
+    },
+    {
+      "document_id": "housing-repairs",
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "page_number": 1,
+      "reason": "Revisione visiva strutturale del corpus originale",
+      "evidence": "Griglie native dell'adattamento Latentia; documento housing-repairs pagina 1.",
+      "tables": [
+        {
+          "candidate_id": "housing-repairs.p1.table1",
+          "bbox": [
+            52.02272727272727,
+            211.75,
+            570.75,
+            263.0
+          ],
+          "classification": "not_table",
+          "reason": "Prosa e contatti impaginati: le divisioni geometriche non identificano una tabella informativa."
+        }
+      ]
+    },
+    {
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "page_number": 1,
+      "reason": "Revisione visiva strutturale del corpus originale",
+      "evidence": "Griglie native dell'adattamento Latentia; documento bulky-items pagina 1.",
+      "tables": [
+        {
+          "candidate_id": "bulky-items.p1.table1",
+          "bbox": [
+            40.78125,
+            693.75,
+            555.75,
+            814.5
+          ],
+          "classification": "table",
+          "reason": "Griglia tabellare con celle e righe."
+        }
+      ]
+    },
+    {
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "page_number": 2,
+      "reason": "Revisione visiva strutturale del corpus originale",
+      "evidence": "Griglie native dell'adattamento Latentia; documento bulky-items pagina 2.",
+      "tables": [
+        {
+          "candidate_id": "bulky-items.p2.table1",
+          "bbox": [
+            41.00625,
+            28.982142857142858,
+            555.6,
+            814.5
+          ],
+          "classification": "table",
+          "reason": "Griglia tabellare con celle e righe."
+        }
+      ]
+    },
+    {
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "page_number": 3,
+      "reason": "Revisione visiva strutturale del corpus originale",
+      "evidence": "Griglie native dell'adattamento Latentia; documento bulky-items pagina 3.",
+      "tables": [
+        {
+          "candidate_id": "bulky-items.p3.table1",
+          "bbox": [
+            41.0,
+            28.982142857142858,
+            555.6041666666666,
+            814.5
+          ],
+          "classification": "table",
+          "reason": "Griglia tabellare con celle e righe."
+        }
+      ]
+    },
+    {
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "page_number": 4,
+      "reason": "Revisione visiva strutturale del corpus originale",
+      "evidence": "Griglie native dell'adattamento Latentia; documento bulky-items pagina 4.",
+      "tables": [
+        {
+          "candidate_id": "bulky-items.p4.table1",
+          "bbox": [
+            41.01136363636363,
+            28.982142857142858,
+            555.5965909090909,
+            814.5
+          ],
+          "classification": "table",
+          "reason": "Griglia tabellare con celle e righe."
+        }
+      ]
+    },
+    {
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "page_number": 5,
+      "reason": "Revisione visiva strutturale del corpus originale",
+      "evidence": "Griglie native dell'adattamento Latentia; documento bulky-items pagina 5.",
+      "tables": [
+        {
+          "candidate_id": "bulky-items.p5.table1",
+          "bbox": [
+            40.78125,
+            28.982142857142858,
+            555.75,
+            136.5
+          ],
+          "classification": "table",
+          "reason": "Griglia tabellare con celle e righe."
+        }
+      ]
+    },
+    {
+      "document_id": "factoring-written-statement",
+      "page_number": 3,
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "reason": "Revisione delle griglie e della prosa nel PDF didattico Latentia.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=3",
+      "tables": [
+        {
+          "candidate_id": "factoring-written-statement.p3.table1",
+          "bbox": [
+            56.66400146484375,
+            76.03997802734375,
+            541.4837985568577,
+            117.02001953125
+          ],
+          "classification": "not_table",
+          "reason": "Prosa e contatti impaginati: le divisioni geometriche non identificano una tabella informativa."
+        }
+      ]
+    },
+    {
+      "document_id": "factoring-written-statement",
+      "page_number": 6,
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "reason": "Revisione delle griglie e della prosa nel PDF didattico Latentia.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=6",
+      "tables": [
+        {
+          "candidate_id": "factoring-written-statement.p6.table1",
+          "bbox": [
+            56.66400146484375,
+            361.0,
+            541.5300649007162,
+            388.2999572753906
+          ],
+          "classification": "not_table",
+          "reason": "Prosa e contatti impaginati: le divisioni geometriche non identificano una tabella informativa."
+        }
+      ]
+    },
+    {
+      "document_id": "factoring-written-statement",
+      "page_number": 8,
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "reason": "Revisione delle griglie e della prosa nel PDF didattico Latentia.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=8",
+      "tables": [
+        {
+          "candidate_id": "factoring-written-statement.p8.table1",
+          "bbox": [
+            56.66400146484375,
+            248.40997314453125,
+            541.2982864379883,
+            275.71002197265625
+          ],
+          "classification": "not_table",
+          "reason": "Prosa e contatti impaginati: le divisioni geometriche non identificano una tabella informativa."
+        }
+      ]
+    },
+    {
+      "document_id": "factoring-written-statement",
+      "page_number": 10,
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "reason": "Revisione delle griglie e della prosa nel PDF didattico Latentia.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=10",
+      "tables": [
+        {
+          "candidate_id": "factoring-written-statement.p10.table1",
+          "bbox": [
+            56.66400146484375,
+            90.67999267578125,
+            315.69598388671875,
+            149.69000244140625
+          ],
+          "classification": "not_table",
+          "reason": "Prosa e contatti impaginati: le divisioni geometriche non identificano una tabella informativa."
+        },
+        {
+          "candidate_id": "factoring-written-statement.p10.table2",
+          "bbox": [
+            56.66400146484375,
+            409.739990234375,
+            541.4320190429687,
+            436.7999572753906
+          ],
+          "classification": "not_table",
+          "reason": "Prosa e contatti impaginati: le divisioni geometriche non identificano una tabella informativa."
+        },
+        {
+          "candidate_id": "factoring-written-statement.p10.table3",
+          "bbox": [
+            56.66400146484375,
+            526.4000244140625,
+            541.4320190429687,
+            594.77001953125
+          ],
+          "classification": "not_table",
+          "reason": "Prosa e contatti impaginati: le divisioni geometriche non identificano una tabella informativa."
+        }
+      ]
+    },
+    {
+      "document_id": "factoring-written-statement",
+      "page_number": 12,
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "reason": "Revisione delle griglie e della prosa nel PDF didattico Latentia.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=12",
+      "tables": [
+        {
+          "candidate_id": "factoring-written-statement.p12.table1",
+          "bbox": [
+            56.673001289367676,
+            286.09002685546875,
+            547.1740112304688,
+            705.7899780273438
+          ],
+          "classification": "not_table",
+          "reason": "Prosa e contatti impaginati: le divisioni geometriche non identificano una tabella informativa."
+        }
+      ]
+    },
+    {
+      "document_id": "housing-repairs",
+      "page_number": 3,
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "reason": "Ordine geometrico revisionato per la sovrastampa nella didascalia video.",
+      "evidence": "data/latentia/documents/Housing repairs - Latentia.pdf#page=3",
+      "line_order": [
+        "housing-repairs.p3.b7.l1",
+        "housing-repairs.p3.b11.l1",
+        "housing-repairs.p3.b9.l1",
+        "housing-repairs.p3.b9.l2",
+        "housing-repairs.p3.b9.l3",
+        "housing-repairs.p3.b1.l1",
+        "housing-repairs.p3.b1.l2",
+        "housing-repairs.p3.b2.l1",
+        "housing-repairs.p3.b2.l2",
+        "housing-repairs.p3.b3.l1",
+        "housing-repairs.p3.b3.l2",
+        "housing-repairs.p3.b10.l1",
+        "housing-repairs.p3.b4.l1",
+        "housing-repairs.p3.b5.l1",
+        "housing-repairs.p3.b5.l2",
+        "housing-repairs.p3.b5.l3",
+        "housing-repairs.p3.b6.l4",
+        "housing-repairs.p3.b6.l1",
+        "housing-repairs.p3.b6.l2",
+        "housing-repairs.p3.b6.l3",
+        "housing-repairs.p3.b12.l1",
+        "housing-repairs.p3.b8.l1",
+        "housing-repairs.p3.b13.l1"
+      ]
+    }
+  ]
+}

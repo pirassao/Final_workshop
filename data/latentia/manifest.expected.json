@@ -1,0 +1,626 @@
+{
+  "schema_version": "1.0",
+  "corpus_version": "latentia-workshop-5-v1",
+  "expected_document_count": 12,
+  "expected_page_count": 46,
+  "documents": [
+    {
+      "document_id": "booking-bulky-uplift",
+      "title": "Booking a bulky uplift - Latentia",
+      "source_url": "https://civic.latentia.example/bins-and-recycling/bulky/requesting",
+      "source_path": "data/latentia/documents/Booking a bulky uplift - Latentia.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "bulky_uplift",
+      "audience": [
+        "general_service_users"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "0420bbda5f5f23db2f762f10edf91e9ad1dee888ad54a75e622e42966cdb94d5",
+      "document_version": "sha256:0420bbda5f5f23db2f762f10edf91e9ad1dee888ad54a75e622e42966cdb94d5",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 2,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 714052,
+      "source_url_origin": "URL stampato nel footer del PDF originale.",
+      "treatment": {
+        "native_text_pages": [
+          1,
+          2
+        ],
+        "native_table_pages": [],
+        "image_text_pages": [],
+        "image_table_pages": [],
+        "footer_only_pages": [],
+        "decorative_visual_pages": [],
+        "notes": "Conservare condizioni, limiti e procedura di prenotazione."
+      }
+    },
+    {
+      "document_id": "complaints-procedure",
+      "title": "Complaints procedure - Latentia",
+      "source_url": "https://civic.latentia.example/have-your-say/make-a-complaint/complaints-procedure",
+      "source_path": "data/latentia/documents/Complaints procedure - Latentia.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "complaints",
+      "audience": [
+        "general_service_users"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "df16e576096d6a3ec98f5cd46a2a5648326ebfb6170ac17a1b1073b0623faccf",
+      "document_version": "sha256:df16e576096d6a3ec98f5cd46a2a5648326ebfb6170ac17a1b1073b0623faccf",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 2,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 1268786,
+      "source_url_origin": "URL stampato nel footer del PDF originale.",
+      "treatment": {
+        "native_text_pages": [
+          1,
+          2
+        ],
+        "native_table_pages": [],
+        "image_text_pages": [],
+        "image_table_pages": [],
+        "footer_only_pages": [],
+        "decorative_visual_pages": [],
+        "notes": "Mantenere distinte le due fasi, le condizioni e i tempi del reclamo."
+      }
+    },
+    {
+      "document_id": "council-repairs-responsibility",
+      "title": "Public housing repairs - responsibilities - Latentia",
+      "source_url": "https://civic.latentia.example/housing/repairs/council-repairs-who-is-responsible",
+      "source_path": "data/latentia/documents/Public housing repairs - responsibilities - Latentia.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "housing_repairs",
+      "audience": [
+        "council_tenants"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "ed893a34e878e39332ec12000d4a98e8e5be98e5744e2c15b6258fb7e2621133",
+      "document_version": "sha256:ed893a34e878e39332ec12000d4a98e8e5be98e5744e2c15b6258fb7e2621133",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 5,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 1306411,
+      "source_url_origin": "URL stampato nel footer del PDF originale.",
+      "treatment": {
+        "native_text_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "native_table_pages": [],
+        "image_text_pages": [],
+        "image_table_pages": [],
+        "footer_only_pages": [],
+        "decorative_visual_pages": [],
+        "notes": "Conservare categorie e responsabilità del Comune e dell'inquilino."
+      }
+    },
+    {
+      "document_id": "factoring-written-statement",
+      "title": "Written Statement of Services 2025 - Latentia",
+      "source_url": "https://civic.latentia.example/__data/assets/file/0014/40091/Final-Written-Statement-Final-2025.pdf",
+      "source_path": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "factoring_services",
+      "audience": [
+        "factored_homeowners"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "document_version": "sha256:a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 12,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 2380899,
+      "source_url_origin": "Link verificato nella pagina ufficiale Factoring services il 2026-10-08.",
+      "treatment": {
+        "native_text_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "native_table_pages": [],
+        "image_text_pages": [
+          12
+        ],
+        "image_table_pages": [],
+        "footer_only_pages": [],
+        "decorative_visual_pages": [
+          1
+        ],
+        "notes": "Pagina 12 mista: recuperare il testo nell'immagine informativa, inclusi formati accessibili e contatti. Escludere immagini decorative di copertina."
+      }
+    },
+    {
+      "document_id": "housing-repairs",
+      "title": "Housing repairs - Latentia",
+      "source_url": "https://civic.latentia.example/housing/repairs",
+      "source_path": "data/latentia/documents/Housing repairs - Latentia.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "housing_repairs",
+      "audience": [
+        "council_tenants"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "document_version": "sha256:f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 3,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 1317800,
+      "source_url_origin": "URL stampato nel footer del PDF originale.",
+      "treatment": {
+        "native_text_pages": [
+          1,
+          2,
+          3
+        ],
+        "native_table_pages": [],
+        "image_text_pages": [],
+        "image_table_pages": [],
+        "footer_only_pages": [],
+        "decorative_visual_pages": [
+          1,
+          2,
+          3
+        ],
+        "notes": "Escludere icone della chat e del video registrando pagina e motivo; conservare canali operativi."
+      }
+    },
+    {
+      "document_id": "bulky-items",
+      "title": "Items we collect - Latentia",
+      "source_url": "https://civic.latentia.example/bins-and-recycling/bulky/list-of-items",
+      "source_path": "data/latentia/documents/Items we collect - Latentia.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "bulky_uplift",
+      "audience": [
+        "general_service_users"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "document_version": "sha256:cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 5,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 805813,
+      "source_url_origin": "URL stampato nel footer del PDF originale.",
+      "treatment": {
+        "native_text_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "native_table_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "image_text_pages": [],
+        "image_table_pages": [],
+        "footer_only_pages": [],
+        "decorative_visual_pages": [],
+        "notes": "Estrarre le tabelle native e ricomporre righe e intestazioni tra pagine."
+      }
+    },
+    {
+      "document_id": "make-complaint",
+      "title": "Make a complaint - Latentia",
+      "source_url": "https://civic.latentia.example/have-your-say/make-a-complaint",
+      "source_path": "data/latentia/documents/Make a complaint - Latentia.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "complaints",
+      "audience": [
+        "general_service_users"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "1f1ec8cc611e5254fac277ff154b9b175c8dd0752b7ed5c68dfac7b6d33e779c",
+      "document_version": "sha256:1f1ec8cc611e5254fac277ff154b9b175c8dd0752b7ed5c68dfac7b6d33e779c",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 5,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 1306817,
+      "source_url_origin": "URL stampato nel footer del PDF originale.",
+      "treatment": {
+        "native_text_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "native_table_pages": [],
+        "image_text_pages": [],
+        "image_table_pages": [],
+        "footer_only_pages": [],
+        "decorative_visual_pages": [],
+        "notes": "Conservare definizioni, esclusioni e condizioni."
+      }
+    },
+    {
+      "document_id": "missed-bin",
+      "title": "Report a missed bin - Latentia",
+      "source_url": "https://civic.latentia.example/bins-and-recycling/household-bins/missed-bins",
+      "source_path": "data/latentia/documents/Report a missed bin - Latentia.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "household_bins",
+      "audience": [
+        "general_service_users"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "344de42650f9ca4fb7ab6ee1117390be855285ee50cbb35c6d7b9e5f37618802",
+      "document_version": "sha256:344de42650f9ca4fb7ab6ee1117390be855285ee50cbb35c6d7b9e5f37618802",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 2,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 703535,
+      "source_url_origin": "URL stampato nel footer del PDF originale.",
+      "treatment": {
+        "native_text_pages": [
+          1,
+          2
+        ],
+        "native_table_pages": [],
+        "image_text_pages": [],
+        "image_table_pages": [],
+        "footer_only_pages": [],
+        "decorative_visual_pages": [],
+        "notes": "Conservare requisiti, orari e tempi della segnalazione."
+      }
+    },
+    {
+      "document_id": "road-maintenance",
+      "title": "Road maintenance and reporting - Latentia",
+      "source_url": "https://civic.latentia.example/roads-travel-parking/roads-and-pavements/road-maintenance",
+      "source_path": "data/latentia/documents/Road maintenance and reporting - Latentia.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "roads",
+      "audience": [
+        "general_service_users"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "d17d5a1f070727872078dfe0b6fecaa653f8faf6e9ce941aa4f2404ab243f82a",
+      "document_version": "sha256:d17d5a1f070727872078dfe0b6fecaa653f8faf6e9ce941aa4f2404ab243f82a",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 3,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 1284611,
+      "source_url_origin": "URL stampato nel footer del PDF originale.",
+      "treatment": {
+        "native_text_pages": [
+          1,
+          2,
+          3
+        ],
+        "native_table_pages": [],
+        "image_text_pages": [],
+        "image_table_pages": [],
+        "footer_only_pages": [],
+        "decorative_visual_pages": [],
+        "notes": "Conservare competenze e canali di segnalazione."
+      }
+    },
+    {
+      "document_id": "phone-contacts",
+      "title": "Contact us by phone - Latentia",
+      "source_url": "https://civic.latentia.example/contact-us/contact-us-3/phone-numbers",
+      "source_path": "data/latentia/documents/Contact us by phone - Latentia - scanned.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "contacts",
+      "audience": [
+        "general_service_users"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "a9329fac224e5e2fd211ea18e6132359110881d48716a915339bb1eb66c31133",
+      "document_version": "sha256:a9329fac224e5e2fd211ea18e6132359110881d48716a915339bb1eb66c31133",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 2,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 478593,
+      "source_url_origin": "URL della cattura, riscontrato sul sito ufficiale Fife Council il 2026-10-08.",
+      "treatment": {
+        "native_text_pages": [],
+        "native_table_pages": [],
+        "image_text_pages": [
+          1
+        ],
+        "image_table_pages": [],
+        "footer_only_pages": [
+          2
+        ],
+        "decorative_visual_pages": [],
+        "notes": "PDF rasterizzato da pagina web. OCR informativo a pagina 1; verificare ed escludere il footer a pagina 2. Numeri telefonici come stringhe."
+      }
+    },
+    {
+      "document_id": "dunfermline-recycling",
+      "title": "Central Latentia Recycling Centre",
+      "source_url": "https://civic.latentia.example/facilities/recycling-centre/dunfermline",
+      "source_path": "data/latentia/documents/Central Latentia Recycling Centre - scanned.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "recycling",
+      "audience": [
+        "general_service_users"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "document_version": "sha256:964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 4,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 2310319,
+      "source_url_origin": "URL della cattura, riscontrato sul sito ufficiale Fife Council il 2026-10-08.",
+      "treatment": {
+        "native_text_pages": [],
+        "native_table_pages": [],
+        "image_text_pages": [
+          1,
+          2,
+          3
+        ],
+        "image_table_pages": [
+          1,
+          2,
+          3
+        ],
+        "footer_only_pages": [
+          4
+        ],
+        "decorative_visual_pages": [],
+        "notes": "PDF rasterizzato: recuperare testo e tre tabelle (materiali accettati, esclusi, accesso veicoli); escludere mappe/immagini decorative e il footer finale con motivazione."
+      }
+    },
+    {
+      "document_id": "street-lighting",
+      "title": "Street lighting and permanent traffic signals - Latentia",
+      "source_url": "https://civic.latentia.example/roads-travel-parking/roads-and-pavements/street-lighting",
+      "source_path": "data/latentia/documents/Street lighting and permanent traffic signals - Latentia.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "street_lighting",
+      "audience": [
+        "general_service_users"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "c91d6ce297b39d18eddbcec61adbdba7c6c9be6abec5603a1f951fe0b0a6fbc9",
+      "document_version": "sha256:c91d6ce297b39d18eddbcec61adbdba7c6c9be6abec5603a1f951fe0b0a6fbc9",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 1,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "pending",
+      "size_bytes": 695758,
+      "source_url_origin": "URL stampato nel footer del PDF originale.",
+      "treatment": {
+        "native_text_pages": [
+          1
+        ],
+        "native_table_pages": [],
+        "image_text_pages": [],
+        "image_table_pages": [],
+        "footer_only_pages": [],
+        "decorative_visual_pages": [],
+        "notes": "Conservare distinti i canali di segnalazione."
+      }
+    }
+  ]
+}
