@@ -145,3 +145,31 @@ def test_add_follow_up_persists_note(assistant_client):
 
     assert len(matching_notes) == 1
     assert matching_notes[0]["note"] == note
+
+
+def test_cases_endpoint_returns_503_when_service_unavailable(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from final_workshop.serve import app
+    from final_workshop.services.case_client import (
+        CaseClient,
+        CaseServiceError,
+    )
+
+    def simulate_unavailable_service(self):
+        raise CaseServiceError(
+            "Case data is currently unavailable.",
+            status_code=503,
+        )
+
+    monkeypatch.setattr(
+        CaseClient,
+        "list_cases",
+        simulate_unavailable_service,
+    )
+
+    with TestClient(app) as client:
+        response = client.get("/cases")
+
+    assert response.status_code == 503
+    assert "unavailable" in response.json()["detail"].lower()

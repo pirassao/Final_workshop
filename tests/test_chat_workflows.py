@@ -102,8 +102,9 @@ def test_confirm_new_repair_report_creates_exactly_one_case(assistant_client):
         "/chat",
         json={
             "message": (
-                f"Please report a new repair. "
-                f"Title: {title}. Report: {report}."
+                f"Please create a repair case using these exact fields:\n"
+                f"Title: {title}\n"
+                f"Report: {report}"
             )
         },
     )

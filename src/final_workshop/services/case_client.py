@@ -1,10 +1,10 @@
-import os
 from typing import Any
 
 import httpx
 
 # Importing config loads the project's .env file.
 from .. import config  # noqa: F401
+
 
 
 class CaseServiceError(Exception):
@@ -22,10 +22,11 @@ class CaseServiceTimeout(Exception):
         super().__init__(message)
         self.write_may_have_succeeded = write_may_have_succeeded
 
+
 class CaseClient:
     def __init__(self):
-        self.base_url = os.getenv("CASE_SERVICE_URL")
-        self.token = os.getenv("CASE_SERVICE_TOKEN")
+        self.base_url = config.CASE_SERVICE_URL
+        self.token = config.CASE_SERVICE_TOKEN
 
         headers = {
             "Content-Type": "application/json",

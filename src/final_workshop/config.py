@@ -12,6 +12,9 @@ load_dotenv(PROJECT_ROOT / ".env")
 UPLOAD_DIR = PROJECT_ROOT / "data"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
+CASE_SERVICE_URL = os.getenv("CASE_SERVICE_URL")
+CASE_SERVICE_TOKEN = os.getenv("CASE_SERVICE_TOKEN")
+
 
 # Assistant API
 ASSISTANT_API_URL = os.getenv(
