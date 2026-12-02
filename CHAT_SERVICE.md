@@ -61,6 +61,20 @@ The workflow is implemented in [src/final_workshop/agent/orchestrator.py](src/fi
 - The intent recognizer also recognizes standalone `yes` and `no`, but the orchestrator does not handle those intent values as confirmation/cancellation. Use the exact commands above.
 - Canceling a clarification clears its stored input. Canceling a proposed action discards it without a case-service write.
 
+## Multi-turn conversation and comparison with ChatGPT
+
+The service supports a limited kind of multi-turn exchange, but it is not a general conversational assistant. When information is missing for a supported task, the orchestrator stores a specific `AwaitingInput` state and asks for that field. The next message is then treated directly as the requested case reference, repair report, or title. Once the required fields are collected, it presents a proposal and waits for an explicit confirmation before writing.
+
+This makes the interaction feel conversational for a few guided steps, but differs from a friendly, general-purpose service like ChatGPT in important ways:
+
+- The LLM is used to classify a new message and extract structured fields; it does not generate an open-ended conversational response. Most replies are fixed strings assembled by the orchestrator.
+- It does not retain or send a conversation transcript to the LLM. Outside the currently pending clarification or action, earlier turns do not inform later replies.
+- Clarification is a small, predetermined workflow, not an open-ended dialogue. Because the next message is consumed as the requested field, an unrelated question or correction may be treated as that field rather than answered or used to revise the request.
+- It does not ask follow-up questions to resolve arbitrary ambiguity, explain its reasoning, or support general topics. It handles a small set of repair-related intents; policy questions currently receive a placeholder response.
+- It does not provide free-form empathy, summaries, or tailored explanations. Replies are primarily operational: request a field, show a proposed write, report a result, or explain a service error.
+
+In short, this is a task-oriented, stateful workflow with a language-based front end—not a general chat service with persistent conversational understanding. A refactor toward a more natural experience would need deliberate conversation-history handling and rules for interruption, correction, and returning to a pending task, while preserving the explicit confirmation gate for writes.
+
 ## Case-service calls and failures
 
 The orchestrator uses [src/final_workshop/services/case_client.py](src/final_workshop/services/case_client.py). It makes synchronous HTTP requests to list/read cases, create cases, and add follow-ups. The client timeout is 10 seconds; it does not automatically retry. The LLM client in [src/final_workshop/services/llm_client.py](src/final_workshop/services/llm_client.py) uses a 45-second timeout and disables automatic retries.
