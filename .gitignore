@@ -5,3 +5,4 @@ __pycache__/
 output/
 work/
 .pytest_cache/
+cookies.txt

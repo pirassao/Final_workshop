@@ -59,3 +59,27 @@ I PDF in `native_text/` contengono testo digitale selezionabile e dati sintetici
 I nuovi esempi si rigenerano con `uv run --frozen python example/generate_native_text_examples.py`. L'ordine corretto nelle due colonne e la conservazione di negazioni e numeri vanno verificati confrontando i chunk con gli originali.
 
 Alcune candidate tabellari basate sul testo possono essere classificate come `ordinary_text` quando i segnali rilevati indicano chiaramente paragrafi o elenchi. La struttura candidata, i segnali e il motivo restano nel risultato di pagina e nel report. È una valutazione euristica: alcune tabelle senza bordi potrebbero non essere riconosciute; le candidate ambigue restano da revisionare. Per aggiornare un documento già caricato occorre rielaborarlo.
+
+## Scansioni e tabelle fotografiche simulate
+
+`scanner_text/` contiene tre PDF raster con testo semplice, elenchi e dati come date, numeri e negazioni. `table_foto/` contiene quattro PDF con tabelle a griglia: tre dritte e una leggermente inclinata. I contenuti sono inventati; le immagini simulano scansioni e fotografie, non sono acquisizioni reali. Il testo è incorporato nelle immagini e richiede OCR.
+
+Per rigenerare i sette esempi, con Pillow e Arial o DejaVu Sans disponibili:
+
+```bash
+uv run --frozen python example/generate_raster_examples.py
+```
+
+## Valutazione della pipeline upload
+
+Eseguire `uv run --frozen python -m final_workshop.ingestion.upload_quality` per elaborare gli esempi in uno storage isolato sotto `output/upload-quality/`. Ogni esecuzione conserva `report.json`, `report.txt` e gli artefatti. Il JSON contiene controlli e risultati per PDF e categoria; le schede di riferimento sono in `example/quality/references.json`. La prima esecuzione completa crea una baseline descrittiva senza sovrascrivere quella esistente. Per confrontare due esecuzioni usare `--compare percorso/report.json`; il confronto è consentito soltanto con gli stessi riferimenti e PDF. Gli score coprono i casi annotati, non certificano la fedeltà complessiva. OCR richiede modelli locali e può impiegare tempo.
+
+## Controllo tecnico di embedding e indicizzazione
+
+Il comando seguente usa otto chunk sintetici, senza rielaborare i PDF. Invia i testi al servizio di embedding configurato in `.env`, quindi usa una collection Qdrant temporanea e separata. Il servizio di embedding può essere a pagamento e riceve i testi; la quantità indicata in token usa `cl100k_base` ed è soltanto una stima per il modello configurato.
+
+```bash
+uv run --frozen python -m final_workshop.ingestion.indexing.quality
+```
+
+Sono disponibili `--config`, `--output`, `--max-chunk-tokens` (default 512) e `--max-total-tokens` (default 4000). Se il limite complessivo viene superato non viene effettuata alcuna chiamata. Il comando mostra il conteggio prima di inviare i testi e salva `report.txt` e `report.json` in una nuova cartella sotto `output/embedding-index-quality/`. Riutilizza i vettori per il reinserimento e la sostituzione. Al termine elimina la collection temporanea e verifica la cancellazione; se la verifica fallisce, il report riporta il nome da controllare. I risultati non misurano la qualità semantica della ricerca.

@@ -17,7 +17,7 @@ Il primo uso di `cl100k_base` può scaricare il vocabolario del tokenizer. Cambi
 
 ## Ingestion dei PDF caricati
 
-Il percorso per gli upload è separato dalla baseline annotata. Conserva gli originali e un manifest aggiornato in `work/uploads/` (directory configurabile), estrae testo nativo e OCR e produce chunk per pagina. Non crea embedding o un indice di ricerca.
+Il percorso per gli upload è separato dalla baseline annotata. Conserva gli originali e un manifest aggiornato in `work/uploads/` (directory configurabile), estrae testo nativo e OCR e produce chunk per pagina. La sola ingestion non crea embedding: la fase di indicizzazione è separata e l’endpoint la avvia dopo l’ingestion.
 
 ```sh
 uv run --frozen python -m final_workshop.ingestion.uploads --storage work/uploads upload /percorso/documento.pdf
@@ -42,11 +42,11 @@ Gli stati `completed` e `needs_review` descrivono la sola ingestion, non la rice
 
 I nuovi chunk includono `usage_contract_version: "1.0"`, `usage_status` (`usable_with_checks` oppure `review_required`), `reason_codes`, `warnings`, `document_id` e `pages`. `usable_with_checks` indica soltanto che i controlli disponibili non hanno individuato problemi: non certifica l'accuratezza. I chunk `unstructured_table` mantengono testo e riferimenti alle tabelle, ma non supportano associazioni certe tra celle. I conflitti conservano valori alternativi e coordinate; righe non coinvolte possono appartenere a chunk distinti. Se un'analisi di pagina fallisce o l'OCR è incerto, l'incertezza si propaga ai chunk della pagina. Il report contiene motivi e avvisi per pagina, incluse pagine senza testo.
 
-Il consumer deve usare `chunk_usage(chunk)` da `final_workshop.ingestion.uploads`: restituisce `unknown` per chunk precedenti o contratti non riconosciuti/incoerenti. Rielaborare esplicitamente i documenti già caricati per ottenere il nuovo contratto. Nessun embedding, retrieval o controllo delle risposte è implementato: il futuro RAG dovrà rispettare questi stati e verificare la propria gestione dei conflitti.
+Il consumer deve usare `chunk_usage(chunk)` da `final_workshop.ingestion.uploads`: restituisce `unknown` per chunk precedenti o contratti non riconosciuti/incoerenti. Rielaborare esplicitamente i documenti già caricati per ottenere il nuovo contratto. Il retrieval usa solo i chunk `usable_with_checks`; quelli da revisionare o non riconosciuti vengono esclusi.
 
 ## Client embedding condiviso
 
-Il client in `final_workshop.clients.embeddings` legge direttamente `.env`, senza richiedere l'esportazione di variabili nel terminale. `.env.example` contiene i parametri e nessuna chiave. Attenzione: in questa repository `.env` è già tracciato da Git; la voce in `.gitignore` non lo protegge finché resta tracciato. Dopo avere rimosso `.env` dal tracciamento Git come descritto sotto, inserire la chiave OpenRouter nel campo `EMBEDDING_API_KEY` del file locale. La configurazione iniziale usa `https://openrouter.ai/api/v1`, il modello `baai/bge-m3` e 1024 dimensioni.
+Il client in `final_workshop.clients.embeddings` legge direttamente `.env`, senza richiedere l'esportazione di variabili nel terminale. `.env.example` contiene i parametri e nessuna chiave. Copiare `.env.example` in `.env` e inserire la chiave OpenRouter nel campo `EMBEDDING_API_KEY` del file locale. La configurazione iniziale usa `https://openrouter.ai/api/v1`, il modello `baai/bge-m3` e 1024 dimensioni.
 
 Per una prova con una frase sintetica:
 
@@ -69,9 +69,9 @@ Per vLLM modificare nello stesso `.env` `EMBEDDING_BASE_URL` (per esempio `http:
 
 La pipeline upload è organizzata in `ingestion/extraction`, `ingestion/chunking`, `ingestion/embedding` e `ingestion/indexing`. Il client HTTP condiviso rimane in `clients/embeddings.py`. L'ingestion può essere usata separatamente senza chiave; l'indicizzazione è una fase esplicita, oppure può essere invocata insieme all'upload tramite `DocumentIndexer.ingest_and_index`.
 
-**Prima di inserire chiavi:** `.env` è attualmente tracciato da Git, anche se compare in `.gitignore`. Non inserirvi credenziali finché non è stato rimosso dal tracciamento. Per conservare il file locale e smettere di tracciarlo: `git rm --cached -- .env` (la rimozione va poi registrata nel commit; eventuali credenziali già finite nella storia richiedono rotazione). `.env.example` deve rimanere senza segreti.
+.env è ignorato nel branch corrente; eventuali credenziali presenti nella storia Git richiedono rotazione. Non inserire segreti in `.env.example`.
 
-Configurare nello stesso `.env` l'endpoint e il modello embedding, `QDRANT_URL`, `QDRANT_COLLECTION`, `QDRANT_TIMEOUT_SECONDS`, l'eventuale `QDRANT_API_KEY` e `INDEXING_BATCH_SIZE`. Dopo avere installato Docker, per avviare Qdrant locale:
+Configurare nello stesso `.env` l'endpoint e il modello embedding. Per impostazione predefinita `RAG_INDEX_BACKEND=local` usa un archivio SQLite in `work/uploads/vectors.sqlite3`, senza Docker o server vettoriali. Per usare successivamente Qdrant impostare `RAG_INDEX_BACKEND=qdrant` e configurare `QDRANT_URL`, `QDRANT_COLLECTION`, `QDRANT_TIMEOUT_SECONDS` e l'eventuale `QDRANT_API_KEY`. Per avviare Qdrant con Docker, solo se si sceglie quel backend:
 
 ```sh
 docker compose -f compose.qdrant.yaml up -d
@@ -85,4 +85,25 @@ uv run --frozen python -m final_workshop.ingestion.indexing.service --storage wo
 
 In Python, `DocumentIndexer.from_env_file('work/uploads', root=Path.cwd())` espone `index_document(document_id)` e `ingest_and_index(pdf_path, original_filename)`. Il manifest distingue `index_status`: `not_indexed`, `indexing`, `indexed`, `stale` e `failed`. Rielaborare l'originale rende l'indice `stale` finché non viene aggiornato. `is_indexed_for_current_configuration(record)` controlla stato e collection correnti; `indexed` non sostituisce una verifica di disponibilità del servizio o un test di ricerca. L'indice conserva testo, pagine e campi di incertezza anche per chunk da revisionare.
 
-La collection include un fingerprint dell'URL, nome e dimensioni del modello di embedding, separando ad esempio OpenRouter e vLLM: dopo il cambio si deve reindicizzare. Il nome non garantisce identità di pesi o provider. La sostituzione dei punti è svolta per documento con delete e upsert sequenziali: un errore può lasciare Qdrant incompleto anche se il manifest indica `failed`. Non è ancora implementata una ricerca che filtri i documenti non pronti; un futuro retrieval deve verificare stato e collection e non esporre punti parziali o obsoleti. L'immagine Docker, Qdrant e la chiamata reale OpenRouter/vLLM richiedono una verifica nell'ambiente disponibile.
+L’indice locale e la collection Qdrant hanno identità separate e richiedono una nuova indicizzazione quando si cambia backend. La collection include un fingerprint dell'URL, nome e dimensioni del modello di embedding, separando ad esempio OpenRouter e vLLM: dopo il cambio si deve reindicizzare. Il nome non garantisce identità di pesi o provider. Nel backend Qdrant la sostituzione dei punti è svolta per documento con delete e upsert sequenziali: un errore può lasciare Qdrant incompleto anche se il manifest indica `failed`. Il retrieval considera solo documenti indicizzati nella collection corrente e condivide il lock locale con l’indicizzazione; tutti i processi devono condividere lo stesso storage e usare la stessa implementazione di lock. L'immagine Docker, Qdrant e la chiamata reale OpenRouter/vLLM richiedono una verifica nell'ambiente disponibile.
+
+
+## API integrata
+
+Copiare `.env.example` in `.env` e configurare le credenziali LLM e embedding. L’indice locale è il valore predefinito e non richiede Docker. Il client embedding e Qdrant leggono il file indicato da `RAG_CONFIG` (predefinito `.env` nella radice); il server legge anche le variabili d'ambiente. Impostare `RAG_STORAGE` per uno storage persistente condiviso. Per OCR configurare prima i modelli come descritto sopra.
+
+```sh
+uv sync --frozen
+uv run uvicorn dummy_case_service.main:app --port 8001
+# In un altro terminale:
+uv run uvicorn final_workshop.serve:app --port 8000
+# In un terzo terminale:
+uv run final-workshop
+curl -F 'file=@documento.pdf' http://127.0.0.1:8000/documents
+```
+
+Aprire `http://127.0.0.1:8000/` per usare l'interfaccia operatore: permette di inviare messaggi, caricare PDF e vedere le citazioni. L'indicatore di connessione verifica `/health` dell'API; non garantisce la disponibilità degli altri servizi. I pulsanti e i messaggi mostrano l'esito effettivo delle operazioni.
+
+L’upload è sincrono dal punto di vista del client: può richiedere tempo per OCR ed embedding. La risposta indica separatamente `status` e `index_status`; solo `indexed` rende il documento ricercabile. Per domande sui documenti l’agente cerca i passaggi nell’indice e restituisce `citations`. La qualità dei chunk viene controllata, ma l’accuratezza del testo OCR e delle risposte va verificata. Per pratiche e note rimangono in uso il servizio dummy e la conferma prima delle scritture. Il dummy conserva i dati solo in memoria.
+
+Nel container montare il file `.env` in `/app/.env`, montare uno storage persistente in `/app/work` e configurare URL raggiungibili dal container per Qdrant, embedding e servizio pratiche. OCR e tokenizer possono richiedere modelli o dati scaricati.

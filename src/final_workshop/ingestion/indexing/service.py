@@ -8,7 +8,9 @@ from pathlib import Path
 from final_workshop.clients.embeddings import EmbeddingClient, EmbeddingError
 from final_workshop.ingestion.embedding.batches import embed_chunks
 from final_workshop.ingestion.indexing.qdrant import IndexingError, QdrantConfig, QdrantStore
+from final_workshop.ingestion.indexing.local import LocalVectorStore
 from final_workshop.ingestion.uploads import UploadIngestion, _now, _write_json, chunk_usage
+from dotenv import dotenv_values
 
 
 class DocumentIndexer:
@@ -24,8 +26,15 @@ class DocumentIndexer:
     def from_env_file(cls, storage, *, root=None, config_path='.env'):
         embedding = EmbeddingClient.from_env_file(config_path)
         config = QdrantConfig.from_env_file(config_path)
-        qdrant = QdrantStore(config, embedding.config)
-        return cls(UploadIngestion(Path(storage), root=root), embedding, qdrant, batch_size=config.batch_size)
+        backend = (dotenv_values(config_path).get('RAG_INDEX_BACKEND') or 'local').lower()
+        if backend == 'local':
+            store = LocalVectorStore(Path(storage) / 'vectors.sqlite3',
+                                     config.collection_for(embedding.config), embedding.config.dimensions)
+        elif backend == 'qdrant':
+            store = QdrantStore(config, embedding.config)
+        else:
+            raise IndexingError('RAG_INDEX_BACKEND deve essere local oppure qdrant.')
+        return cls(UploadIngestion(Path(storage), root=root), embedding, store, batch_size=config.batch_size)
 
     def is_indexed_for_current_configuration(self, record):
         """Da verificare prima di esporre un documento come indicizzato."""
@@ -38,7 +47,11 @@ class DocumentIndexer:
         record = self.ingestion.ingest_document(pdf_path, original_filename)
         if record['status'] not in {'completed', 'needs_review'}:
             return record
-        return self.index_document(record['document_id'])
+        if record.get('duplicate') and self.is_indexed_for_current_configuration(record):
+            return record
+        result = self.index_document(record['document_id'])
+        result['duplicate'] = record.get('duplicate', False)
+        return result
 
     def index_document(self, document_id):
         with self.ingestion._lock():

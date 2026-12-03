@@ -122,6 +122,17 @@ class QdrantStore:
         except (KeyError, TypeError, ValueError, AttributeError):
             raise IndexingError('Collection Qdrant incompatibile con modello o dimensioni.') from None
 
+    def search(self, vector, document_ids, limit):
+        if not document_ids:
+            return []
+        result = self._request('POST', self._base + '/points/query', {
+            'query': vector, 'limit': limit, 'with_payload': True,
+            'filter': {'must': [{'key': 'document_id', 'match': {'any': document_ids}}]},
+        })
+        if not isinstance(result, dict) or not isinstance(result.get('points'), list):
+            raise IndexingError('Risposta di ricerca Qdrant non valida.')
+        return result['points']
+
     def replace_document(self, document_id, points):
         # Il manifest marca il documento non ricercabile prima della sostituzione.
         selector = {'must': [{'key': 'document_id', 'match': {'value': document_id}}]}
