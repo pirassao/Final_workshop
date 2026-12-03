@@ -17,22 +17,22 @@ from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
-from . import config
-from .agent.conversation import ConversationManager, ConversationMessage
-from .agent.llm_intent import (
+from final_workshop import config
+from final_workshop.agent.conversation import ConversationManager, ConversationMessage
+from final_workshop.agent.llm_intent import (
     ClassifiableIntent,
     LLMIntentRecognizer,
 )
-from .agent.orchestrator import Orchestrator, POLICY_SYSTEM_PROMPT
-from .prompts.intent import INTENT_SYSTEM_PROMPT
-from .retrieval.policy import RetrievedChunk
-from .services.llm_client import LLMClient
+from final_workshop.agent.orchestrator import Orchestrator, POLICY_SYSTEM_PROMPT
+from final_workshop.prompts.intent import INTENT_SYSTEM_PROMPT
+from final_workshop.retrieval.policy import RetrievedChunk
+from final_workshop.services.llm_client import LLMClient
 
 
 FIELD_NAMES = ("case_reference", "title", "report", "note")
 REVIEW_SCORES = {"pass", "partial", "fail"}
 EVALUATOR_VERSION = "1.1.0"
-SUITE_PATH = config.PROJECT_ROOT / "evaluation" / "golden_set.json"
+SUITE_PATH = Path(__file__).with_name("golden_set.json")
 
 
 class ExpectedIntent(BaseModel):

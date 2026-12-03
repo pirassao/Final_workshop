@@ -1,7 +1,7 @@
 import json
 from types import SimpleNamespace
 
-from final_workshop.ingestion.ingestion_quality import retrieval_quality as quality
+from final_workshop.retrieval.retrieval_quality import retrieval_quality as quality
 from final_workshop.ingestion.ingestion_quality.qdrant_quality import operational_check, test_store as create_test_store
 from final_workshop.ingestion.indexing.qdrant import IndexingError
 

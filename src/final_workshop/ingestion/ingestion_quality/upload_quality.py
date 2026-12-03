@@ -15,7 +15,8 @@ import tiktoken
 from final_workshop.ingestion.config import load_config
 from final_workshop.ingestion.uploads import UploadIngestion, chunk_usage
 from final_workshop.ingestion.indexing.service import DocumentIndexer
-from final_workshop.ingestion.ingestion_quality import qdrant_quality, retrieval_quality
+from final_workshop.ingestion.ingestion_quality import qdrant_quality
+from final_workshop.retrieval.retrieval_quality import retrieval_quality
 from final_workshop.ingestion.indexing.local_qdrant import ensure_local_qdrant
 from final_workshop.clients.embeddings import EmbeddingClient
 from final_workshop.retrieval.policy import similarity_threshold

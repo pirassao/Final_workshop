@@ -197,8 +197,8 @@ model-dependent release gates pass.
 
 An opt-in evaluator and versioned starter set are now available:
 
-- Dataset: [`evaluation/golden_set.json`](./evaluation/golden_set.json)
-- Runner: [`src/final_workshop/evaluation.py`](./src/final_workshop/evaluation.py)
+- Dataset: [`src/final_workshop/agent/agent_quality/golden_set.json`](./src/final_workshop/agent/agent_quality/golden_set.json)
+- Runner: [`src/final_workshop/agent/agent_quality/evaluation.py`](./src/final_workshop/agent/agent_quality/evaluation.py)
 - Metric tests: [`tests/test_llm_evaluation.py`](./tests/test_llm_evaluation.py)
 
 At evaluation time, this workspace's `.env` selected `openai/gpt-5-mini`, so
@@ -206,7 +206,7 @@ Qwen was selected with a temporary shell override; `.env` was not changed:
 
 ```sh
 LLM_MODEL=qwen/qwen3.6-35b-a3b uv run --no-sync \
-  python -m final_workshop.evaluation run --suite all --runs 2
+  python -m final_workshop.agent.agent_quality.evaluation run --suite all --runs 2
 ```
 
 The run used model `qwen/qwen3.6-35b-a3b` on OpenRouter and made **38 model
@@ -275,7 +275,7 @@ The captured Qwen run is in the local, ignored file
 editing reviewer fields with:
 
 ```sh
-uv run --no-sync python -m final_workshop.evaluation summarize \
+uv run --no-sync python -m final_workshop.agent.agent_quality.evaluation summarize \
   output/llm-evaluation-20261203T215106.382616Z.json
 ```
 
@@ -318,7 +318,7 @@ For each generated answer, review `review` in the output JSON and set
 Then recalculate the score distribution:
 
 ```sh
-uv run --no-sync python -m final_workshop.evaluation summarize output/llm-evaluation-<timestamp>.json
+uv run --no-sync python -m final_workshop.agent.agent_quality.evaluation summarize output/llm-evaluation-<timestamp>.json
 ```
 
 Apply this rubric consistently:

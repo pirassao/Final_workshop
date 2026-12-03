@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from final_workshop.evaluation import (
+from final_workshop.agent.agent_quality.evaluation import (
     score_intent_extraction,
     summarize_citation_trials,
     summarize_intent_trials,
