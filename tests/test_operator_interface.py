@@ -3,6 +3,7 @@ from unittest.mock import Mock
 from fastapi.testclient import TestClient
 
 from final_workshop.agent.intent import Intent, IntentResult
+from final_workshop.agent.llm_intent import ChatResponse
 from final_workshop.serve import app
 
 
@@ -18,7 +19,10 @@ def test_operator_interface_and_live_api(monkeypatch):
 
         recognizer = Mock()
         recognizer.recognize.return_value = IntentResult(Intent.GENERAL_CHAT, 'Ciao')
-        recognizer.respond.return_value = 'Ciao operatore'
+        recognizer.respond.return_value = ChatResponse(
+            in_scope=True,
+            reply='Ciao operatore',
+        )
         app.state.intent_recognizer = recognizer
         reply = client.post('/chat', json={'message': 'Ciao'})
         assert reply.status_code == 200

@@ -14,6 +14,8 @@ def assistant_client():
 
     with httpx.Client(
         base_url=base_url,
-        timeout=30.0,
+        # A chat request can perform one 45-second LLM call and two 10-second
+        # case-service calls sequentially.
+        timeout=75.0,
     ) as client:
         yield client
