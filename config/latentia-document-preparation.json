@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "pipeline_version": "0.7.0",
+  "corpus_version": "latentia-workshop-5-v1",
+  "manifest_path": "data/latentia/manifest.expected.json",
+  "examples_path": "data/latentia/examples.json",
+  "directories": {
+    "corpus": "data/latentia/documents",
+    "output": "output/latentia-documents",
+    "work": "work/documents",
+    "cache": "work/documents/cache",
+    "renders": "work/documents/renders",
+    "raw_responses": "work/documents/raw-responses"
+  },
+  "image_policy": {
+    "informative_text": "required",
+    "tables": "required",
+    "mixed_pages": "per_block",
+    "maps": "exclude_and_record",
+    "photographs": "exclude_and_record",
+    "charts": "exclude_and_record",
+    "illustrations": "exclude_and_record",
+    "logos": "exclude_and_record",
+    "icons": "exclude_and_record",
+    "useful_captions": "preserve",
+    "originals": "read_only",
+    "original_language": "preserve"
+  },
+  "chunking": {
+    "target_tokens": 400,
+    "max_tokens": 512,
+    "overlap_tokens": 50,
+    "overlap_scope": "text_same_section",
+    "tokenizer": "cl100k_base",
+    "tokenizer_library": "tiktoken",
+    "tokenizer_version": "0.14.0"
+  },
+  "native_annotations_path": "data/latentia/native_annotations.json",
+  "inspection": {
+    "engine": "pymupdf",
+    "engine_version": "1.27.2.3",
+    "annotations_path": "data/latentia/routing_annotations.json"
+  },
+  "extractor": {
+    "inventory_engine": "pypdf",
+    "inventory_engine_version": "6.16.2",
+    "native_engine": "pymupdf",
+    "native_engine_version": "1.27.2.3",
+    "image_backend": "rapidocr",
+    "table_backend": "geometry",
+    "render_dpi": 300,
+    "ocr_languages": [
+      "eng"
+    ],
+    "timeout_seconds": 60,
+    "max_retries": 1,
+    "cache_enabled": true,
+    "preserve_raw_responses": true,
+    "missing_confidence": "null"
+  },
+  "ocr": {
+    "engine_version": "3.9.2",
+    "model_directory": "work/documents/models/rapidocr-3.9.2",
+    "annotations_path": "data/latentia/ocr_annotations.json",
+    "review_threshold": 0.9
+  },
+  "tables": {
+    "annotations_path": "data/latentia/table_annotations.json"
+  },
+  "normalization": {
+    "annotations_path": "data/latentia/normalization_annotations.json"
+  }
+}

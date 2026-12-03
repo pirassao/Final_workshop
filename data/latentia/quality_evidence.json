@@ -1,0 +1,604 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "case_id": "phone.contacts.core-hours",
+      "document_id": "phone-contacts",
+      "source_sha256": "a9329fac224e5e2fd211ea18e6132359110881d48716a915339bb1eb66c31133",
+      "page_numbers": [
+        1
+      ],
+      "description": "Associa i recapiti del Comune al servizio e ai rispettivi orari.",
+      "assertions": [
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 00 00 - General Enquiries (9am to 5pm)"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 00 11 - Faults & Repairs (8am to 6pm)"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 00 22 - Environment, including bin enquiries/bulky uplifts (8am to 6pm)"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "phone.contacts-emergency-and-accessibility",
+      "document_id": "phone-contacts",
+      "source_sha256": "a9329fac224e5e2fd211ea18e6132359110881d48716a915339bb1eb66c31133",
+      "page_numbers": [
+        1
+      ],
+      "description": "Preserva le associazioni per emergenze, textphone e orari fuori servizio.",
+      "assertions": [
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 80 03 - Homeless Emergencies (available 24/7)"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 70 02 - Text Relay Service for textphone users"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "From 5 pm to 8 am on weekdays, 24hrs weekends and public holidays"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "written-statement-language-lines",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "page_numbers": [
+        12
+      ],
+      "description": "Conserva i cinque numeri Language Lines letti dall'immagine della pagina mista.",
+      "assertions": [
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 55 77"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 55 99"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 55 88"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 55 44"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 55 66"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "written-statement-contact-options",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "page_numbers": [
+        12
+      ],
+      "description": "Mantiene i recapiti e i canali alternativi nello stesso blocco informativo.",
+      "assertions": [
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 55 00"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 70 02"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "+000 55 70 01"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "recycling-opening-hours",
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_numbers": [
+        1
+      ],
+      "description": "Preserva orari stagionali e giorni di apertura del centro.",
+      "assertions": [
+        {
+          "kind": "text",
+          "terms": [
+            "9am to 5:00pm (October to March)"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "Open 7 days"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "recycling-chemical-safety",
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_numbers": [
+        2
+      ],
+      "description": "Mantiene la precauzione per lo smaltimento dei prodotti chimici.",
+      "assertions": [
+        {
+          "kind": "text",
+          "terms": [
+            "Never pour chemicals down the drain or in your household bins."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "recycling-vehicle-and-child-conditions",
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_numbers": [
+        3
+      ],
+      "description": "Conserva requisiti di sicurezza e condizioni di prenotazione dei veicoli.",
+      "assertions": [
+        {
+          "kind": "text",
+          "terms": [
+            "Children under the age of 12"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "Hire periods must not be longer than 72"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "hwrc.enquiries@civic.latentia.example"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "1 booking in a 7-day period"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "bulky-items-bag-units",
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "page_numbers": [
+        1,
+        2
+      ],
+      "description": "Verifica che dettagli dei sacchi, unità e quantità restino associati nella stessa riga.",
+      "assertions": [
+        {
+          "kind": "table_row",
+          "headers": [
+            "Item",
+            "Notes",
+            "Units"
+          ],
+          "terms": [
+            "70 litres",
+            "batteries",
+            "9"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "bulky-items-e-bike",
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "page_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "description": "Mantiene l'istruzione sulle batterie e non inventa un valore per Units.",
+      "assertions": [
+        {
+          "kind": "table_row",
+          "row_label": "E-bikes / e-scooters",
+          "headers": [
+            "Item",
+            "Notes",
+            "Units"
+          ],
+          "cell_terms": {
+            "1": [
+              "Remove any batteries."
+            ]
+          },
+          "exact_cells": {
+            "2": ""
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "recycling-mattresses-continuation",
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_numbers": [
+        1,
+        2
+      ],
+      "description": "Mantiene intestazioni e riga Mattresses nella continuazione della tabella a pagina 2.",
+      "assertions": [
+        {
+          "kind": "table_row",
+          "table_title": "Accepted materials",
+          "headers": [
+            "Material",
+            "Accepted",
+            "Alternative locations"
+          ],
+          "row_label": "Mattresses",
+          "exact_cells": {
+            "1": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "recycling-empty-paint-cans",
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_numbers": [
+        2
+      ],
+      "description": "Mantiene l'ammissione dei barattoli di vernice vuoti nella tabella corretta.",
+      "assertions": [
+        {
+          "kind": "table_row",
+          "table_title": "Accepted materials",
+          "headers": [
+            "Material",
+            "Accepted",
+            "Alternative locations"
+          ],
+          "row_label": "Paint cans (empty)",
+          "exact_cells": {
+            "1": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "recycling-paint-disposal-conditions",
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_numbers": [
+        2
+      ],
+      "description": "Verifica le condizioni complete per la vernice non accettata.",
+      "assertions": [
+        {
+          "kind": "table_row",
+          "table_title": "Materials not accepted",
+          "headers": [
+            "You cannot bring",
+            "Advice"
+          ],
+          "row_label": "Paint",
+          "cell_terms": {
+            "1": [
+              "remove the lid",
+              "harden naturally",
+              "sand or cat litter",
+              "recycling centre"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "recycling-car-access",
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_numbers": [
+        3
+      ],
+      "description": "Mantiene distinti accesso, esclusione e limite per le auto.",
+      "assertions": [
+        {
+          "kind": "table_row",
+          "table_title": "Vehicle access",
+          "headers": [
+            "Type of vehicle",
+            "Is it allowed?",
+            "Booking required?",
+            "Visiting limitation"
+          ],
+          "row_label_prefix": "Car",
+          "exact_cells": {
+            "1": "Yes",
+            "2": "No",
+            "3": "No limitation"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "recycling-hire-vehicles",
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_numbers": [
+        3
+      ],
+      "description": "Associa ai veicoli a noleggio accesso, limite di durata e contatto.",
+      "assertions": [
+        {
+          "kind": "table_row",
+          "table_title": "Vehicle access",
+          "headers": [
+            "Type of vehicle",
+            "Is it allowed?",
+            "Booking required?",
+            "Visiting limitation"
+          ],
+          "row_label_prefix": "Hire vehicles",
+          "exact_cells": {
+            "1": "Yes",
+            "2": "Yes"
+          },
+          "cell_terms": {
+            "3": [
+              "72 hours",
+              "hwrc.enquiries@civic.latentia.example"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "recycling-large-vans",
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_numbers": [
+        3
+      ],
+      "description": "Conserva No, N/A e la cella vuota come valori distinti.",
+      "assertions": [
+        {
+          "kind": "table_row",
+          "table_title": "Vehicle access",
+          "headers": [
+            "Type of vehicle",
+            "Is it allowed?",
+            "Booking required?",
+            "Visiting limitation"
+          ],
+          "row_label_prefix": "Large vans",
+          "exact_cells": {
+            "1": "No",
+            "2": "N/A",
+            "3": ""
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "repairs-target-times-note",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "page_numbers": [
+        5
+      ],
+      "description": "Preserva tempi e categorie; il consenso riguarda le righe segnate con asterisco.",
+      "assertions": [
+        {
+          "kind": "table_row",
+          "table_title": "6.8 Repair Target Times",
+          "row_label": "Emergency",
+          "exact_cells": {
+            "1": "24 hours"
+          }
+        },
+        {
+          "kind": "table_row",
+          "table_title": "6.8 Repair Target Times",
+          "row_label": "Routine*",
+          "exact_cells": {
+            "1": "30 working days"
+          },
+          "table_note_terms": [
+            "homeowner consent",
+            "approved costs"
+          ]
+        },
+        {
+          "kind": "table_row",
+          "table_title": "6.8 Repair Target Times",
+          "row_label": "Planned maintenance*",
+          "exact_cells": {
+            "1": "180 working days"
+          },
+          "table_note_terms": [
+            "homeowner consent"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "repairs-communal-phone-numbers",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "page_numbers": [
+        5
+      ],
+      "description": "Preserva numeri e righe della tabella per le segnalazioni delle aree comuni.",
+      "assertions": [
+        {
+          "kind": "table_row",
+          "table_title": "6.9 How to report a communal repair",
+          "row_label": "Non-emergency",
+          "exact_cells": {
+            "1": "+000 55 00 11",
+            "2": "Monday to Friday 8am to 6pm"
+          }
+        },
+        {
+          "kind": "table_row",
+          "table_title": "6.9 How to report a communal repair",
+          "row_label": "Emergency",
+          "exact_cells": {
+            "1": "+000 55 00 99",
+            "2": "From 6pm week days, weekends and public holidays"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "directorate-repairs-responsibilities",
+      "document_id": "council-repairs-responsibility",
+      "source_sha256": "ed893a34e878e39332ec12000d4a98e8e5be98e5744e2c15b6258fb7e2621133",
+      "page_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "description": "Mantiene distinti gli esempi assegnati al Comune e all'inquilino.",
+      "assertions": [
+        {
+          "kind": "text",
+          "terms": [
+            "Communal TV aerial",
+            "Directorate's responsibility"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "Smoke detector batteries",
+            "Tenant's responsibility"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "complaints-stages-and-deadlines",
+      "document_id": "complaints-procedure",
+      "source_sha256": "df16e576096d6a3ec98f5cd46a2a5648326ebfb6170ac17a1b1073b0623faccf",
+      "page_numbers": [
+        1,
+        2
+      ],
+      "description": "Tiene separate le fasi, le scadenze e l'eccezione per tempi più lunghi.",
+      "assertions": [
+        {
+          "kind": "text",
+          "terms": [
+            "five working days or less",
+            "Stage 1 - frontline resolution",
+            "exceptional circumstances"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "within 20 working days",
+            "Stage 2 - investigation"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "longer than 20 working days",
+            "Stage 2 - investigation"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "missed-bin-requirements-and-deadline",
+      "document_id": "missed-bin",
+      "source_sha256": "344de42650f9ca4fb7ab6ee1117390be855285ee50cbb35c6d7b9e5f37618802",
+      "page_numbers": [
+        1,
+        2
+      ],
+      "description": "Preserva orari, termine, condizione del coperchio e collegamento al modulo.",
+      "assertions": [
+        {
+          "kind": "text",
+          "terms": [
+            "7am"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "4:30pm"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "within 4 days"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "lid was closed"
+          ]
+        },
+        {
+          "kind": "text",
+          "terms": [
+            "Report a domestic bin issue"
+          ]
+        }
+      ]
+    }
+  ]
+}

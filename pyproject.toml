@@ -6,11 +6,29 @@ readme = "README.md"
 authors = [
     { name = "Francesco Piras", email = "pirassao97@gmail.com" }
 ]
-requires-python = ">=3.12"
-dependencies = []
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==1.26.4",
+    "opencv-python==4.10.0.84",
+    "onnxruntime==1.19.2",
+    "rapidocr==3.9.2",
+    "pydantic==2.13.4",
+    "pymupdf==1.27.2.3",
+    "pypdf==6.16.2",
+    "tiktoken==0.14.0",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "openai>=3.61.0",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "uvicorn[standard]>=0.55.0",
+]
 
 [project.scripts]
-final-workshop = "final_workshop:main"
+final-workshop = "final_workshop.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
 
 [build-system]
 requires = ["uv_build>=0.12.13,<0.13.0"]
