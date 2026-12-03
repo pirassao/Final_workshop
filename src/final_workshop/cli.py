@@ -1,6 +1,20 @@
 
+import sys
+
 import httpx
 from .config import ASSISTANT_API_URL
+
+
+USER_COLOR = "\033[96m"
+ASSISTANT_COLOR = "\033[92m"
+RESET_COLOR = "\033[0m"
+
+
+def _speaker_label(name: str, color: str) -> str:
+    if not sys.stdout.isatty():
+        return f"{name}: "
+    return f"{color}{name}{RESET_COLOR}: "
+
 
 def main():
     print("\nHousing Repairs Assistant")
@@ -26,7 +40,9 @@ def main():
 
         while True:
             try:
-                message = input("You: ").strip()
+                message = input(
+                    _speaker_label("You", USER_COLOR)
+                ).strip()
             except (KeyboardInterrupt, EOFError):
                 print("\nGoodbye.")
                 break
@@ -46,7 +62,10 @@ def main():
                 response.raise_for_status()
 
                 data = response.json()
-                print(f"\nAssistant: {data['reply']}\n")
+                print(
+                    f"\n{_speaker_label('Assistant', ASSISTANT_COLOR)}"
+                    f"{data['reply']}\n"
+                )
 
                 # Citations will become useful when policy retrieval
                 # is connected.
@@ -59,12 +78,16 @@ def main():
                     )
 
             except httpx.RequestError:
-                print("\nAssistant: I could not reach the assistant API.")
+                print(
+                    f"\n{_speaker_label('Assistant', ASSISTANT_COLOR)}"
+                    "I could not reach the assistant API."
+                )
                 print("Please check the server connection.\n")
 
             except httpx.HTTPStatusError as exc:
                 print(
-                    "\nAssistant: The API returned an error "
+                    f"\n{_speaker_label('Assistant', ASSISTANT_COLOR)}"
+                    "The API returned an error "
                     f"(HTTP {exc.response.status_code}).\n"
                 )
 
