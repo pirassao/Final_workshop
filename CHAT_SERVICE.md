@@ -30,13 +30,13 @@ The endpoint reads a `chat_id` cookie. If it is absent, it generates a UUID. It 
 1. FastAPI validates the body and invokes `chat()`.
 2. The route trims the message, chooses the conversation ID, and calls `Orchestrator.handle_message()`.
 3. `get_orchestrator()` in [src/final_workshop/dependencies.py](src/final_workshop/dependencies.py) constructs an orchestrator for that request. It uses shared app-state dependencies created in [src/final_workshop/serve.py](src/final_workshop/serve.py): the case client, LLM client/intent recognizer, and conversation manager.
-4. The orchestrator coordinates classification, clarification, reads, and confirmation-gated writes. The endpoint returns its reply in JSON.
+4. The orchestrator coordinates conversation history, classification, clarification, reads, and confirmation-gated writes. The endpoint returns its reply in JSON.
 
 The configuration values used by the clients come from [src/final_workshop/config.py](src/final_workshop/config.py). This guide does not inspect `.env`.
 
 ## Supported workflows
 
-Intent classification is performed by `LLMIntentRecognizer` in [src/final_workshop/agent/llm_intent.py](src/final_workshop/agent/llm_intent.py). It asks the configured LLM for a schema-constrained JSON result and validates the extracted fields. Its supported classifications are:
+Intent classification is performed by `LLMIntentRecognizer` in [src/final_workshop/agent/llm_intent.py](src/final_workshop/agent/llm_intent.py). It asks the configured LLM for a schema-constrained JSON result and validates the extracted fields. Recent turns are included to resolve references and follow-ups. Its supported classifications are:
 
 | Request type | Behavior |
 | --- | --- |
@@ -44,7 +44,7 @@ Intent classification is performed by `LLMIntentRecognizer` in [src/final_worksh
 | Report a new repair | Collects a title and report (through follow-up turns if needed), presents the proposed values, and waits for confirmation before creating the case. |
 | Add a follow-up | Finds and fetches the referenced case, presents the internal note for review, and waits for confirmation before saving it. |
 | Policy question | Returns a message saying policy retrieval is not connected. It does not search the policy documents. |
-| Unknown request | Explains that it could not identify the request and lists the supported request types. |
+| General chat / unknown request | Generates a friendly conversational reply using recent turns. It does not access case records or take actions; case work still uses the explicit workflows above. |
 
 The LLM prompt directs extraction to use only information explicitly provided by the staff member. New repair titles are not supposed to be inferred from descriptions. Validation limits are 120 characters for a title, 2,000 for a repair report, and 1,000 for a follow-up note.
 
@@ -56,24 +56,24 @@ The workflow is implemented in [src/final_workshop/agent/orchestrator.py](src/fi
 
 - Exact, case-insensitive standalone messages `confirm`, `yes, confirm`, and `confirm it` confirm a pending write. `cancel`, `no, cancel`, and `cancel it` cancel a pending write or clarification.
 - Confirmation/cancellation are handled before intent classification. Other messages are blocked while a write is pending; the user must confirm or cancel first.
-- When a clarification is pending, the next message is treated as the requested field/reference, not classified as a new request.
+- When a clarification is pending, the next message is treated as the requested field/reference, not classified as a new request. An unrelated question or correction may therefore be consumed as that field.
 - Preparing a new case or follow-up does not write to the case service. Only an explicit confirmation invokes the write.
 - The intent recognizer also recognizes standalone `yes` and `no`, but the orchestrator does not handle those intent values as confirmation/cancellation. Use the exact commands above.
 - Canceling a clarification clears its stored input. Canceling a proposed action discards it without a case-service write.
 
 ## Multi-turn conversation and comparison with ChatGPT
 
-The service supports a limited kind of multi-turn exchange, but it is not a general conversational assistant. When information is missing for a supported task, the orchestrator stores a specific `AwaitingInput` state and asks for that field. The next message is then treated directly as the requested case reference, repair report, or title. Once the required fields are collected, it presents a proposal and waits for an explicit confirmation before writing.
+The service now keeps a bounded history of recent user and assistant messages per `chat_id`. It sends that context to the LLM both when classifying a new request and when generating a general conversational reply. For missing fields in a supported case workflow, it still uses explicit `AwaitingInput` states; the next message is consumed as that requested field. Writes still require the existing explicit confirmation.
 
-This makes the interaction feel conversational for a few guided steps, but differs from a friendly, general-purpose service like ChatGPT in important ways:
+This makes ordinary conversation more natural than the original task-only flow: the assistant can respond conversationally and use recent turns to understand references. It is still much more limited than ChatGPT:
 
-- The LLM is used to classify a new message and extract structured fields; it does not generate an open-ended conversational response. Most replies are fixed strings assembled by the orchestrator.
-- It does not retain or send a conversation transcript to the LLM. Outside the currently pending clarification or action, earlier turns do not inform later replies.
-- Clarification is a small, predetermined workflow, not an open-ended dialogue. Because the next message is consumed as the requested field, an unrelated question or correction may be treated as that field rather than answered or used to revise the request.
-- It does not ask follow-up questions to resolve arbitrary ambiguity, explain its reasoning, or support general topics. It handles a small set of repair-related intents; policy questions currently receive a placeholder response.
-- It does not provide free-form empathy, summaries, or tailored explanations. Replies are primarily operational: request a field, show a proposed write, report a result, or explain a service error.
+- The LLM does not have tools or direct access to case data. Reads and writes remain orchestrator-controlled; model-generated replies must not claim an action happened.
+- Policy questions still return a fixed placeholder. There is no document retrieval, and citations remain empty.
+- A pending clarification still consumes the next message as a field, so interruption and correction handling are limited.
+- Conversation context is only the latest 20 messages, held in process memory. It is lost on restart and is not shared across workers or instances.
+- It has no durable user profile, cross-conversation memory, streaming, or general-purpose tool use.
 
-In short, this is a task-oriented, stateful workflow with a language-based front end—not a general chat service with persistent conversational understanding. A refactor toward a more natural experience would need deliberate conversation-history handling and rules for interruption, correction, and returning to a pending task, while preserving the explicit confirmation gate for writes.
+The LLM prompt text is separated into [src/final_workshop/prompts/](src/final_workshop/prompts/) rather than embedded in the recognizer. The client continues to use the configured model and base URL through the OpenAI-compatible chat-completions API. For a future vLLM deployment, the serving setup must support that API and the `json_schema` response format used for intent extraction; prompt wording itself is provider-independent.
 
 ## Case-service calls and failures
 
@@ -87,10 +87,10 @@ The orchestrator uses [src/final_workshop/services/case_client.py](src/final_wor
 
 ## Abilities and limitations to keep in mind when refactoring
 
-- **State is process-local and in-memory.** `ConversationManager` stores pending actions and clarification values in a Python dictionary. A restart loses them; multiple workers/instances do not share them. The manager has no expiry or cleanup for old conversation IDs.
+- **State is process-local and in-memory.** `ConversationManager` stores pending actions, clarification values, and bounded recent history in a Python dictionary. A restart loses them; multiple workers/instances do not share them. The manager has no expiry or cleanup for old conversation IDs.
 - **The cookie is not identity or authorization.** A client can supply a `chat_id`; the endpoint does not authenticate it or bind it to a user. Do not treat possession of the cookie as permission to access private data.
-- **There is no full chat transcript.** Only pending action/clarification state is retained; previous messages are not conversational context for the LLM.
-- **The flow is mostly LLM-dependent for new requests.** Except for confirmation/cancellation and pending clarifications, a new message requires structured LLM classification. The currently available deterministic `recognize_intent()` helper in [src/final_workshop/agent/intent.py](src/final_workshop/agent/intent.py) is not what the endpoint's orchestrator uses.
+- **Conversation memory is bounded and ephemeral.** The latest 20 messages are retained in the process-local conversation manager and sent to the LLM. Restarting or routing to a different worker loses that context.
+- **New messages depend on LLM classification.** Except for confirmation/cancellation and pending clarifications, a new message requires structured LLM classification. The deterministic `recognize_intent()` helper in [src/final_workshop/agent/intent.py](src/final_workshop/agent/intent.py) is not what the endpoint's orchestrator uses.
 - **Policy support is a placeholder.** The reply says retrieval is disconnected and citations remain empty, even though policy-related components exist elsewhere in the project.
 - **Calls are synchronous.** The route performs provider and case-service work inline, so request latency includes those network calls. There is no streaming response.
 - **The endpoint has no output schema or message-size cap of its own.** Field validation for extracted case data occurs in the recognizer/orchestrator; behavior for oversized input can therefore include an LLM call before a field-specific limit is applied.
@@ -102,6 +102,7 @@ The orchestrator uses [src/final_workshop/services/case_client.py](src/final_wor
 - Workflow and state transitions: [src/final_workshop/agent/orchestrator.py](src/final_workshop/agent/orchestrator.py)
 - In-memory conversation state: [src/final_workshop/agent/conversation.py](src/final_workshop/agent/conversation.py)
 - LLM intent schema and validation: [src/final_workshop/agent/llm_intent.py](src/final_workshop/agent/llm_intent.py)
+- Provider-independent prompt text: [src/final_workshop/prompts/](src/final_workshop/prompts/)
 - Case-service API wrapper: [src/final_workshop/services/case_client.py](src/final_workshop/services/case_client.py)
 - End-to-end workflow examples: [tests/test_chat_workflows.py](tests/test_chat_workflows.py)
 - Orchestrator state/error behavior: [tests/test_orchestrator.py](tests/test_orchestrator.py)

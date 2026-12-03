@@ -2,6 +2,7 @@
 from .intent import Intent
 from .llm_intent import LLMIntentRecognizer
 from .conversation import (
+    ConversationMessage,
     ConversationManager,
     PendingActionType,
     AwaitingInput,
@@ -26,6 +27,18 @@ class Orchestrator:
 
 
     def handle_message(self, conversation_id: str, message: str) -> str:
+        history = self.conversation_manager.get_history(conversation_id)
+        reply = self._handle_message(conversation_id, message, history)
+        self.conversation_manager.add_message(conversation_id, "user", message)
+        self.conversation_manager.add_message(conversation_id, "assistant", reply)
+        return reply
+
+    def _handle_message(
+        self,
+        conversation_id: str,
+        message: str,
+        history: list[ConversationMessage],
+    ) -> str:
         # Handle explicit confirmation and cancellation without an LLM call.
         normalized = message.strip().lower()
 
@@ -141,7 +154,10 @@ class Orchestrator:
 
         # Only classify a new request when no action is pending.
         try:
-            result = self.intent_recognizer.recognize(message)
+            result = self.intent_recognizer.recognize(
+                message,
+                conversation_history=history,
+            )
         except RuntimeError:
             return (
                 "I could not interpret the request because the language "
@@ -202,6 +218,18 @@ class Orchestrator:
                     "This is a policy question. The policy document retrieval "
                     "component has not yet been connected."
                 )
+
+            if intent in {Intent.GENERAL_CHAT, Intent.UNKNOWN}:
+                try:
+                    return self.intent_recognizer.respond(
+                        message,
+                        conversation_history=history,
+                    )
+                except RuntimeError:
+                    return (
+                        "I'm sorry, I can't respond right now because the language "
+                        "service is unavailable. No case data was changed."
+                    )
 
             return (
                 "I could not identify the request. You can ask me to check "

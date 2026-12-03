@@ -1,4 +1,5 @@
 import json
+from collections.abc import Mapping, Sequence
 
 from openai import OpenAI, OpenAIError
 from .. import config
@@ -23,15 +24,17 @@ class LLMClient:
     def generate(
         self,
         prompt: str,
-        system_prompt: str = "You are a helpful assistant.",
+        system_prompt: str,
+        conversation_history: Sequence[Mapping[str, str]] | None = None,
     ) -> str:
         try:
             response = self.client.chat.completions.create(
                 model=self.model,
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": prompt},
-                ],
+                messages=self._messages(
+                    prompt,
+                    system_prompt,
+                    conversation_history,
+                ),
             )
         except OpenAIError as exc:
             raise RuntimeError(f"LLM request failed: {exc}") from exc
@@ -48,14 +51,16 @@ class LLMClient:
         schema_name: str,
         schema: dict,
         system_prompt: str,
+        conversation_history: Sequence[Mapping[str, str]] | None = None,
     ) -> dict:
         try:
             response = self.client.chat.completions.create(
                 model=self.model,
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": prompt},
-                ],
+                messages=self._messages(
+                    prompt,
+                    system_prompt,
+                    conversation_history,
+                ),
                 response_format={
                     "type": "json_schema",
                     "json_schema": {
@@ -89,6 +94,21 @@ class LLMClient:
             raise RuntimeError("The LLM response must be a JSON object.")
 
         return result
+
+    @staticmethod
+    def _messages(
+        prompt: str,
+        system_prompt: str,
+        conversation_history: Sequence[Mapping[str, str]] | None,
+    ) -> list[dict[str, str]]:
+        return [
+            {"role": "system", "content": system_prompt},
+            *[
+                {"role": message["role"], "content": message["content"]}
+                for message in (conversation_history or [])
+            ],
+            {"role": "user", "content": prompt},
+        ]
 
     def close(self):
         self.client.close()

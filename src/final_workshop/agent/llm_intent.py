@@ -2,7 +2,10 @@ from enum import Enum
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from .conversation import ConversationMessage
 from .intent import Intent, IntentResult
+from ..prompts.chat import CHAT_SYSTEM_PROMPT
+from ..prompts.intent import INTENT_SYSTEM_PROMPT
 from ..services.llm_client import LLMClient
 
 
@@ -11,6 +14,7 @@ class ClassifiableIntent(str, Enum):
     REPORT_NEW_REPAIR = "report_new_repair"
     ADD_FOLLOW_UP = "add_follow_up"
     POLICY_QUESTION = "policy_question"
+    GENERAL_CHAT = "general_chat"
     UNKNOWN = "unknown"
 
 
@@ -55,43 +59,15 @@ def get_provider_schema() -> dict:
     return schema
 
 
-SYSTEM_PROMPT = """
-You classify messages from housing repairs staff.
-
-Classify the staff member's request as one of:
-- check_repair_status
-- report_new_repair
-- add_follow_up
-- policy_question
-- unknown
-
-Extract only information explicitly provided in the message.
-Never invent case references, titles, reports or notes.
-Use null for fields that are not present.
-
-IMPORTANT TITLE RULE:
-Only populate the title field when the staff member explicitly
-provides a title or clearly labels a phrase as the title.
-Do not create a title from the repair description.
-Do not copy the report into the title field.
-If no explicit title is provided, use null.
-
-A request to check whether a repair is finished or completed is
-check_repair_status, even if the message is phrased as a question.
-
-A request to record a new repair is report_new_repair.
-A request to add an internal note to an existing case is add_follow_up.
-A follow-up note is an internal note, not a message to a resident.
-
-Do not treat a request to record something as confirmation to save it.
-"""
-
-
 class LLMIntentRecognizer:
     def __init__(self, llm_client: LLMClient):
         self.llm_client = llm_client
 
-    def recognize(self, message: str) -> IntentResult:
+    def recognize(
+        self,
+        message: str,
+        conversation_history: list[ConversationMessage] | None = None,
+    ) -> IntentResult:
         normalized = message.strip().lower()
 
         # These commands are handled deterministically.
@@ -107,7 +83,8 @@ class LLMIntentRecognizer:
             prompt=message,
             schema_name="repair_intent",
             schema=schema,
-            system_prompt=SYSTEM_PROMPT,
+            system_prompt=INTENT_SYSTEM_PROMPT,
+            conversation_history=conversation_history,
         )
 
         try:
@@ -174,4 +151,15 @@ class LLMIntentRecognizer:
             report=report,
             note=note,
             validation_error=validation_error,
+        )
+
+    def respond(
+        self,
+        message: str,
+        conversation_history: list[ConversationMessage] | None = None,
+    ) -> str:
+        return self.llm_client.generate(
+            prompt=message,
+            system_prompt=CHAT_SYSTEM_PROMPT,
+            conversation_history=conversation_history,
         )

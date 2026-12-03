@@ -1,7 +1,15 @@
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any
+from typing import Any, Literal, TypedDict
 from uuid import uuid4
+
+
+MAX_HISTORY_MESSAGES = 20
+
+
+class ConversationMessage(TypedDict):
+    role: Literal["user", "assistant"]
+    content: str
 
 
 class PendingActionType(str, Enum):
@@ -27,11 +35,12 @@ class ConversationState:
     pending_action: PendingAction | None = None
     awaiting_input: AwaitingInput | None = None
     awaiting_payload: dict[str, Any] = field(default_factory=dict)
+    history: list[ConversationMessage] = field(default_factory=list)
 
 
 class ConversationManager:
     """
-    Keeps track of pending actions and clarification requests
+    Keeps recent messages, pending actions, and clarification requests
     for individual conversations.
 
     No case-service writes happen in this module.
@@ -105,3 +114,19 @@ class ConversationManager:
         state = self.get_state(conversation_id)
         state.awaiting_input = None
         state.awaiting_payload = {}
+
+    def get_history(self, conversation_id: str) -> list[ConversationMessage]:
+        return [
+            message.copy()
+            for message in self.get_state(conversation_id).history
+        ]
+
+    def add_message(
+        self,
+        conversation_id: str,
+        role: Literal["user", "assistant"],
+        content: str,
+    ) -> None:
+        state = self.get_state(conversation_id)
+        state.history.append({"role": role, "content": content})
+        del state.history[:-MAX_HISTORY_MESSAGES]
