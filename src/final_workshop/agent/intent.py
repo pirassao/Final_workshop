@@ -9,6 +9,7 @@ class Intent(str, Enum):
     POLICY_QUESTION = "policy_question"
     ADD_FOLLOW_UP = "add_follow_up"
     GENERAL_CHAT = "general_chat"
+    OUT_OF_SCOPE = "out_of_scope"
     CONFIRM = "confirm"
     CANCEL = "cancel"
     UNKNOWN = "unknown"

@@ -13,6 +13,12 @@ from ..services.case_client import (
     CaseServiceTimeout,
 )
 
+OUT_OF_SCOPE_REPLY = (
+    "I can help with housing repair tasks, such as checking a repair, "
+    "preparing a repair report, or drafting an internal follow-up note. "
+    "I can't help with unrelated topics."
+)
+
 
 class Orchestrator:
     def __init__(
@@ -219,12 +225,25 @@ class Orchestrator:
                     "component has not yet been connected."
                 )
 
-            if intent in {Intent.GENERAL_CHAT, Intent.UNKNOWN}:
+            if intent == Intent.OUT_OF_SCOPE:
+                return OUT_OF_SCOPE_REPLY
+
+            if intent == Intent.UNKNOWN:
+                return (
+                    "I couldn't identify a housing-repair request. You can ask "
+                    "me to check a repair, report a new repair, add a follow-up "
+                    "note, or ask a housing repair policy question."
+                )
+
+            if intent == Intent.GENERAL_CHAT:
                 try:
-                    return self.intent_recognizer.respond(
+                    response = self.intent_recognizer.respond(
                         message,
                         conversation_history=history,
                     )
+                    if response.in_scope:
+                        return response.reply
+                    return OUT_OF_SCOPE_REPLY
                 except RuntimeError:
                     return (
                         "I'm sorry, I can't respond right now because the language "

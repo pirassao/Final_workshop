@@ -110,6 +110,35 @@ def test_follow_up_timeout_does_not_retry_write():
     )
 
 
+def test_cancel_pending_follow_up_does_not_save_note():
+    case_client = Mock()
+    conversation_manager = ConversationManager()
+    conversation_id = "cancel-follow-up-test"
+
+    conversation_manager.set_pending_action(
+        conversation_id,
+        PendingActionType.ADD_FOLLOW_UP,
+        {
+            "case_reference": "CASE-1001",
+            "note": "Please check repair progress.",
+        },
+    )
+
+    intent_recognizer = Mock()
+    orchestrator = Orchestrator(
+        case_client=case_client,
+        conversation_manager=conversation_manager,
+        intent_recognizer=intent_recognizer,
+    )
+
+    reply = orchestrator.handle_message(conversation_id, "cancel")
+
+    assert "cancelled" in reply.lower()
+    assert conversation_manager.get_pending_action(conversation_id) is None
+    case_client.add_follow_up.assert_not_called()
+    intent_recognizer.recognize.assert_not_called()
+
+
 
 def test_new_request_does_not_replace_pending_action():
     case_client = Mock()
