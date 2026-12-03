@@ -235,6 +235,57 @@ docker compose -f compose.dgx.yaml down
 Start it again with the same command in section 3 to reuse the saved index and
 uploads. Check health and the documents endpoint after restart.
 
+## 7. Updating application code and running tests
+
+The image contains a snapshot of the application code; it does not mount the
+repository's source directory. After changing application code, rebuild the
+image and recreate the container. The named `uploads` and `work` volumes are
+independent of the image and remain in place:
+
+```sh
+docker compose -f compose.dgx.yaml up --build -d
+```
+
+Changing only `.env` does not require an image rebuild, but the container must
+be restarted to read the updated runtime configuration. Changes only to tests
+do not require rebuilding the application image: the [`.dockerignore`](./.dockerignore)
+excludes `tests/` from the image. Run those tests from the WSL project checkout,
+pointing their HTTP client at the running API, for example:
+
+```sh
+ASSISTANT_API_URL=http://127.0.0.1:8000 uv run pytest -q tests/
+```
+
+If a golden-set runner is kept outside `tests/`, run that runner from the
+checkout with the same configured app URL. Build a separate test-runner image
+only if you specifically need the test code and its dependencies inside a
+container.
+
+### Local WSL trial
+
+The DGX Compose file targets ARM64. WSL on an x86-64 machine should use a
+native AMD64 build instead; this checks application behavior but does not
+validate ARM64 compatibility. From the repository root, stop the old container
+if it is running, build the AMD64 image, then start it again:
+
+```sh
+docker stop latentia-assistant-wsl
+docker buildx build --platform linux/amd64 --load -t latentia-assistant:wsl .
+docker run --rm -d --name latentia-assistant-wsl \
+  -p 127.0.0.1:8000:8000 \
+  --mount type=bind,source="$PWD/.env",target=/run/secrets/assistant_config,readonly \
+  --tmpfs /run/latentia \
+  -v latentia-wsl-uploads:/data/uploads \
+  -v latentia-wsl-work:/app/work \
+  latentia-assistant:wsl
+```
+
+If the named container does not exist yet, skip the `docker stop` command.
+Verify it with `curl -fsS http://127.0.0.1:8000/health`. The WSL volumes
+preserve uploads and the index between container recreations. If the case
+service is also running locally, make sure its URL in `.env` is reachable
+from inside Docker; container `127.0.0.1` refers to the container itself.
+
 ## Known limitations before production
 
 - ARM64 dependency installation and performance must be verified on the actual
