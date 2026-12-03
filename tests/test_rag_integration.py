@@ -13,7 +13,7 @@ from final_workshop.retrieval.policy import QdrantPolicyRetriever
 from final_workshop.retrieval.search import DocumentSearch
 
 
-def test_upload_invokes_indexer_and_returns_actual_status():
+def test_upload_reports_ready_after_successful_indexing():
     app = FastAPI()
     app.include_router(router)
     app.state.document_indexer = Mock()
@@ -25,9 +25,26 @@ def test_upload_invokes_indexer_and_returns_actual_status():
         response = client.post('/documents', files={'file': ('test.pdf', b'%PDF-test', 'application/pdf')})
         invalid = client.post('/documents', files={'file': ('test.pdf', b'not pdf', 'application/pdf')})
     assert response.status_code == 201
+    assert response.json()['status'] == 'ready'
     assert response.json()['index_status'] == 'indexed'
     assert invalid.status_code == 400
     assert app.state.document_indexer.ingest_and_index.call_count == 1
+
+
+def test_upload_does_not_report_ready_without_searchable_chunks():
+    app = FastAPI()
+    app.include_router(router)
+    app.state.document_indexer = Mock()
+    app.state.document_indexer.ingest_and_index.return_value = {
+        'document_id': 'doc-1', 'status': 'completed', 'index_status': 'not_indexed',
+        'duplicate': False, 'warnings': [], 'indexed_chunk_count': 0,
+    }
+
+    with TestClient(app) as client:
+        response = client.post('/documents', files={'file': ('test.pdf', b'%PDF-test', 'application/pdf')})
+
+    assert response.status_code == 503
+    assert 'not searchable' in response.json()['detail']
 
 
 def test_search_filters_manifest_and_preserves_quality_and_citations():

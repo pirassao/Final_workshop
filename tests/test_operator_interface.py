@@ -36,4 +36,5 @@ def test_operator_interface_and_live_api(monkeypatch):
         }
         upload = client.post('/documents', files={'file': ('test.pdf', b'%PDF-test', 'application/pdf')})
         assert upload.status_code == 201
+        assert upload.json()['status'] == 'ready'
         assert upload.json()['index_status'] == 'indexed'

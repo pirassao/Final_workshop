@@ -160,8 +160,16 @@ async def upload_document(request: Request, file: UploadFile = File(...)):
             raise HTTPException(status_code=422, detail=(
                 'This document cannot be uploaded: too many areas could not be read '
                 f"({record['unreadable_region_count']}; maximum {record['unreadable_region_limit']})."))
-        return {key: record.get(key) for key in
-                ('document_id', 'status', 'index_status', 'duplicate', 'warnings', 'indexed_chunk_count')}
+        if record.get('index_status') != 'indexed' or record.get('indexed_chunk_count', 0) < 1:
+            raise HTTPException(status_code=503, detail='Document indexing is incomplete; the PDF is not searchable')
+        return {
+            'document_id': record['document_id'],
+            'status': 'ready',
+            'index_status': record['index_status'],
+            'duplicate': record.get('duplicate', False),
+            'warnings': record.get('warnings', []),
+            'indexed_chunk_count': record['indexed_chunk_count'],
+        }
     finally:
         path.unlink(missing_ok=True)
         await file.close()
