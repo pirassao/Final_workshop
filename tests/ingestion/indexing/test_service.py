@@ -96,3 +96,37 @@ def test_embedding_spaces_have_separate_collections():
     b = SimpleNamespace(base_url='http://127.0.0.1:8000/v1', model='BAAI/bge-m3', dimensions=1024)
     assert config.collection_for(a) != config.collection_for(b)
     assert config.collection_for(a) == config.collection_for(a)
+
+
+def test_remove_from_local_index_preserves_pdf_and_can_reindex(tmp_path):
+    from final_workshop.ingestion.indexing.local import LocalVectorStore
+    pdf = tmp_path / 'simple.pdf'; make_pdf(pdf)
+    ingestion = UploadIngestion(tmp_path / 'store', root=ROOT)
+    store = LocalVectorStore(tmp_path / 'vectors.sqlite3', 'docs', 3)
+    indexer = DocumentIndexer(ingestion, FakeEmbedding(), store)
+    record = indexer.ingest_and_index(pdf)
+    document_id = record['document_id']
+    assert store.search([1, 0, 0], [document_id], 5)
+    result = indexer.remove_from_index(document_id)
+    assert result['index_status'] == 'not_indexed'
+    assert not store.search([1, 0, 0], [document_id], 5)
+    assert (ingestion.storage / record['original_path']).exists()
+    assert indexer.list_documents()[0]['document_id'] == document_id
+    assert indexer.ingest_and_index(pdf)['index_status'] == 'indexed'
+    assert store.search([1, 0, 0], [document_id], 5)
+
+
+def test_remove_failure_disables_search_and_can_retry(tmp_path):
+    pdf = tmp_path / 'simple.pdf'; make_pdf(pdf)
+    ingestion = UploadIngestion(tmp_path / 'store', root=ROOT)
+    store = FakeStore()
+    indexer = DocumentIndexer(ingestion, FakeEmbedding(), store)
+    record = indexer.ingest_and_index(pdf)
+    def fail(_): raise RuntimeError('unavailable')
+    store.delete_document = fail
+    with pytest.raises(IndexingError): indexer.remove_from_index(record['document_id'])
+    saved = ingestion._read()['documents'][0]
+    assert saved['index_status'] == 'delete_failed'
+    assert not indexer.is_indexed_for_current_configuration(saved)
+    store.delete_document = lambda doc_id: store.documents.pop(doc_id, None)
+    assert indexer.remove_from_index(record['document_id'])['index_status'] == 'not_indexed'

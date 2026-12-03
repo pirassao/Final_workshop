@@ -39,6 +39,13 @@ class LocalVectorStore:
                             json.dumps(point['vector'], allow_nan=False),
                             json.dumps(point['payload'], ensure_ascii=False, allow_nan=False)))
 
+    def delete_document(self, document_id):
+        if not self.path.exists():
+            return
+        with closing(self._connect()) as db, db:
+            db.execute('DELETE FROM points WHERE collection = ? AND document_id = ?',
+                       (self.collection, document_id))
+
     def search(self, vector, document_ids, limit):
         if not document_ids or not self.path.exists():
             return []

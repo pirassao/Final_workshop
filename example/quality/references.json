@@ -183,7 +183,8 @@
       ],
       "order": [],
       "context": [],
-      "notes": ""
+      "notes": "",
+      "unreadable_regions": []
     },
     {
       "path": "example/native_tables/03_scansione_e_tabella_foto_simulata.pdf",
@@ -839,6 +840,120 @@
       "order": [],
       "context": [],
       "notes": ""
+    },
+    {
+      "path": "example/unreadable/01_pagine_senza_testo.pdf",
+      "category": "unreadable",
+      "sha256": "12b9a20381f7de7fdb65f05ef3720d26d3e1e1bc5a73153c051185f83636dbb3",
+      "pages": 1,
+      "facts": [],
+      "tables": [],
+      "order": [],
+      "context": [],
+      "notes": "Pagine vuote sintetiche: simulano pagine prive di testo estraibile, non dimostrano il riconoscimento di contenuto visivo illeggibile.",
+      "unreadable_regions": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            400,
+            500
+          ]
+        }
+      ],
+      "expected_status": "needs_review"
+    },
+    {
+      "path": "example/unreadable/03_pagine_senza_testo.pdf",
+      "category": "unreadable",
+      "sha256": "4099fd5eac9c50d5063abd978051ca48b31b1ae8337882becf045ffa2e389191",
+      "pages": 3,
+      "facts": [],
+      "tables": [],
+      "order": [],
+      "context": [],
+      "notes": "Pagine vuote sintetiche: simulano pagine prive di testo estraibile, non dimostrano il riconoscimento di contenuto visivo illeggibile.",
+      "unreadable_regions": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            400,
+            500
+          ]
+        },
+        {
+          "page": 2,
+          "bbox": [
+            0,
+            0,
+            400,
+            500
+          ]
+        },
+        {
+          "page": 3,
+          "bbox": [
+            0,
+            0,
+            400,
+            500
+          ]
+        }
+      ],
+      "expected_status": "needs_review"
+    },
+    {
+      "path": "example/unreadable/04_pagine_senza_testo.pdf",
+      "category": "unreadable",
+      "sha256": "4eadc117b5de9ba807660e2e7fc31b2f09f028434cd9005dfea1225518a7f989",
+      "pages": 4,
+      "facts": [],
+      "tables": [],
+      "order": [],
+      "context": [],
+      "notes": "Pagine vuote sintetiche: simulano pagine prive di testo estraibile, non dimostrano il riconoscimento di contenuto visivo illeggibile.",
+      "unreadable_regions": [
+        {
+          "page": 1,
+          "bbox": [
+            0,
+            0,
+            400,
+            500
+          ]
+        },
+        {
+          "page": 2,
+          "bbox": [
+            0,
+            0,
+            400,
+            500
+          ]
+        },
+        {
+          "page": 3,
+          "bbox": [
+            0,
+            0,
+            400,
+            500
+          ]
+        },
+        {
+          "page": 4,
+          "bbox": [
+            0,
+            0,
+            400,
+            500
+          ]
+        }
+      ],
+      "expected_status": "rejected"
     }
   ]
 }

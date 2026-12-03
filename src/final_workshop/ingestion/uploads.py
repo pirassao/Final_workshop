@@ -7,6 +7,7 @@ import fcntl
 import hashlib
 import json
 import os
+import shutil
 import tempfile
 import uuid
 from contextlib import contextmanager
@@ -58,10 +59,14 @@ def chunk_usage(chunk):
 class UploadIngestion:
     """Store locale condivisibile tra processi; una ingestion alla volta per store."""
 
-    def __init__(self, storage_dir: Path, *, root: Path | None = None):
+    def __init__(self, storage_dir: Path, *, root: Path | None = None, max_unreadable_regions: int | None = None):
         self.storage = Path(storage_dir).resolve()
         self.root = Path(root or Path.cwd()).resolve()
         self.manifest_path = self.storage / 'manifest.json'
+        self.max_unreadable_regions = (int(os.getenv('MAX_UNREADABLE_REGIONS', '3'))
+                                       if max_unreadable_regions is None else max_unreadable_regions)
+        if self.max_unreadable_regions < 0:
+            raise ValueError('MAX_UNREADABLE_REGIONS must be non-negative')
 
     @contextmanager
     def _lock(self):
@@ -118,7 +123,15 @@ class UploadIngestion:
                           'updated_at': _now(), 'status': 'processing', 'index_status': 'not_indexed', 'warnings': [], 'artifacts': {}}
                 manifest['documents'].append(record)
                 _write_json(self.manifest_path, manifest)
-                return self._run(manifest, record)
+                result = self._run(manifest, record)
+                if result['status'] == 'rejected':
+                    # The new document was never accepted or indexed; discard its staging data.
+                    manifest['documents'].remove(record)
+                    _write_json(self.manifest_path, manifest)
+                    original.unlink(missing_ok=True)
+                    shutil.rmtree(self.storage / 'results' / doc_id, ignore_errors=True)
+                    result['artifacts'] = {}
+                return result
             finally:
                 temp.unlink(missing_ok=True)
 
@@ -138,6 +151,7 @@ class UploadIngestion:
             if hashlib.sha256(original.read_bytes()).hexdigest() != record['sha256']:
                 raise ValueError('Il PDF originale è stato modificato')
             pages, chunks, warnings = extract_uploaded_pdf(original, record['document_id'], root=self.root)
+            unreadable_count = sum(len(page.get('unreadable_regions', [])) for page in pages)
             directory = self.storage / 'results' / record['document_id']
             _write_json(directory / 'pages.json', pages)
             _write_json(directory / 'chunks.json', chunks)
@@ -151,7 +165,12 @@ class UploadIngestion:
                                                                      'classification_reason': t.get('classification_reason'),
                                                                      'classification_signals': t.get('classification_signals')}
                                                                     for t in p['tables']]} for p in pages]})
-            record.update(status='needs_review' if warnings else 'completed', warnings=warnings,
+            status = ('rejected' if unreadable_count > self.max_unreadable_regions else
+                      'needs_review' if warnings else 'completed')
+            if status == 'rejected':
+                warnings.append(f'Troppe aree non leggibili: {unreadable_count} (limite {self.max_unreadable_regions}).')
+            record.update(status=status, warnings=warnings, unreadable_region_count=unreadable_count,
+                          unreadable_region_limit=self.max_unreadable_regions,
                           artifacts={name: str((directory / (name + '.json')).relative_to(self.storage))
                                      for name in ('pages', 'chunks', 'report')})
         except Exception as exc:
@@ -177,7 +196,7 @@ def main():
     except (OSError, ValueError) as exc:
         parser.exit(2, f'Errore: {exc}\n')
     print(json.dumps(result, indent=2, ensure_ascii=False))
-    return 1 if result['status'] in {'failed', 'needs_review'} else 0
+    return 1 if result['status'] in {'failed', 'needs_review', 'rejected'} else 0
 
 
 if __name__ == '__main__':

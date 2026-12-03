@@ -35,3 +35,29 @@ def test_readable_metrics_distinguish_missing_and_non_applicable():
     assert format_metric({'total': 0, 'not_run': 0}) == 'Non applicabile'
     assert format_metric({'total': 0, 'not_run': 2}) == 'Non eseguito; non eseguiti: 2'
     assert format_metric({'total': 3, 'passed': 2, 'percent': 66.67, 'not_run': 0}) == '2/3 (66.7%)'
+
+
+def test_unreadable_regions_detect_misses_false_positives_and_not_run():
+    from final_workshop.ingestion.upload_quality import evaluate_regions
+    ref = {'unreadable_regions': [{'page': 1, 'bbox': [0, 0, 10, 10]},
+                                  {'page': 2, 'bbox': [0, 0, 10, 10]},
+                                  {'page': 3, 'bbox': [0, 0, 10, 10]}]}
+    pages = [{'page': 1, 'reason_codes': [], 'unreadable_regions': [
+        {'bbox': [0, 0, 10, 10]}, {'bbox': [20, 20, 30, 30]}]},
+        {'page': 2, 'reason_codes': [], 'unreadable_regions': []},
+        {'page': 3, 'reason_codes': ['image_detection_failed'], 'unreadable_regions': []}]
+    metrics, counts, details = evaluate_regions(ref, pages)
+    assert counts == {'expected': 3, 'recognized': 1, 'missed': 1, 'not_run': 1, 'false_positives': 1}
+    assert metrics['unreadable_detection']['passed'] == 1
+    assert metrics['unreadable_detection']['total'] == 2
+    assert metrics['unreadable_precision']['passed'] == 1
+    assert {d['status'] for d in details} == {'failed', 'not_run'}
+
+
+def test_region_annotations_are_optional_and_empty_reference_detects_false_positive():
+    from final_workshop.ingestion.upload_quality import evaluate_regions
+    assert evaluate_regions({}, []) == ({}, {}, [])
+    metrics, counts, _ = evaluate_regions({'unreadable_regions': []}, [
+        {'page': 1, 'unreadable_regions': [{'bbox': [0, 0, 5, 5]}]}])
+    assert counts['false_positives'] == 1
+    assert metrics['unreadable_precision']['passed'] == 0

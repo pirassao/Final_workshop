@@ -51,3 +51,16 @@ def test_configuration_from_env_example():
     assert cfg.url == 'http://127.0.0.1:6333'
     assert cfg.batch_size == 32
     assert cfg.api_key == ''
+
+
+def test_delete_document_verifies_zero_remaining():
+    client = QdrantStore(QdrantConfig('http://127.0.0.1:6333', 'docs', 5),
+                         SimpleNamespace(base_url='http://embedding/v1', model='m', dimensions=3))
+    client._opener = FakeHTTP([response({}), response({'status': 'completed'}), response({'count': 0})])
+    client.delete_document('doc-1')
+    calls = client._opener.requests
+    assert [r.get_method() for r, _ in calls] == ['GET', 'POST', 'POST']
+    assert json.loads(calls[1][0].data)['filter']['must'][0]['match']['value'] == 'doc-1'
+    client._opener = FakeHTTP([response({}), response({'status': 'completed'}), response({'count': 1})])
+    with pytest.raises(IndexingError, match='non verificata'):
+        client.delete_document('doc-1')

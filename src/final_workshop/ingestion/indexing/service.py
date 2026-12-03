@@ -10,6 +10,7 @@ from final_workshop.ingestion.embedding.batches import embed_chunks
 from final_workshop.ingestion.indexing.qdrant import IndexingError, QdrantConfig, QdrantStore
 from final_workshop.ingestion.indexing.local import LocalVectorStore
 from final_workshop.ingestion.uploads import UploadIngestion, _now, _write_json, chunk_usage
+from final_workshop.ingestion.reviews import manual_chunks, regions_for
 from dotenv import dotenv_values
 
 
@@ -43,13 +44,50 @@ class DocumentIndexer:
                 and record.get('index_collection') == self.store.collection
                 and record.get('indexed_chunk_count', 0) > 0)
 
+    def list_documents(self):
+        with self.ingestion._lock():
+            records = self.ingestion._read()['documents']
+            return [{key: record.get(key) for key in ('document_id', 'original_filename', 'page_count',
+                    'status', 'index_status', 'indexed_chunk_count', 'index_collection')}
+                    for record in records]
+
+    def remove_from_index(self, document_id):
+        """Remove vectors from the configured index, retaining the uploaded document."""
+        with self.ingestion._lock():
+            manifest = self.ingestion._read()
+            record = next((r for r in manifest['documents'] if r['document_id'] == document_id), None)
+            if record is None:
+                raise ValueError('Documento sconosciuto.')
+            previous_collection = record.get('index_collection')
+            if previous_collection and previous_collection != self.store.collection and record.get('index_status') != 'not_indexed':
+                raise IndexingError('Il documento appartiene a un altro indice: ripristinare la configurazione originale.')
+            record.update(index_status='deleting', updated_at=_now())
+            _write_json(self.ingestion.manifest_path, manifest)
+            try:
+                self.store.delete_document(document_id)
+            except Exception:
+                record.update(index_status='delete_failed', updated_at=_now())
+                _write_json(self.ingestion.manifest_path, manifest)
+                raise IndexingError('Rimozione dall’indice fallita; riprovare.') from None
+            record.update(index_status='not_indexed', indexed_chunk_count=0, index_error=None, updated_at=_now())
+            _write_json(self.ingestion.manifest_path, manifest)
+            return dict(record)
+
     def ingest_and_index(self, pdf_path, original_filename=None):
         record = self.ingestion.ingest_document(pdf_path, original_filename)
         if record['status'] not in {'completed', 'needs_review'}:
             return record
         if record.get('duplicate') and self.is_indexed_for_current_configuration(record):
             return record
-        result = self.index_document(record['document_id'])
+        try:
+            result = self.index_document(record['document_id'])
+        except IndexingError:
+            # An unreadable area must remain reviewable even if the index is unavailable.
+            with self.ingestion._lock():
+                result = next(r for r in self.ingestion._read()['documents']
+                              if r['document_id'] == record['document_id'])
+                if not regions_for(self.ingestion, result):
+                    raise
         result['duplicate'] = record.get('duplicate', False)
         return result
 
@@ -72,8 +110,9 @@ class DocumentIndexer:
             _write_json(self.ingestion.manifest_path, manifest)
             try:
                 chunks = json.loads(path.read_text(encoding='utf-8'))
-                if not isinstance(chunks, list) or not chunks:
-                    raise IndexingError('Nessun chunk indicizzabile.')
+                if not isinstance(chunks, list):
+                    raise IndexingError('Chunk non validi.')
+                chunks.extend(manual_chunks(self.ingestion, record))
                 ids = set()
                 for chunk in chunks:
                     if (not isinstance(chunk, dict) or chunk.get('document_id') != document_id
@@ -92,7 +131,7 @@ class DocumentIndexer:
                     points.append({'id': point_id, 'vector': vector, 'payload': payload})
                 self.store.ensure_collection()
                 self.store.replace_document(document_id, points)
-                record.update(index_status='indexed', indexed_chunk_count=len(points), index_error=None,
+                record.update(index_status='indexed' if points else 'not_indexed', indexed_chunk_count=len(points), index_error=None,
                               indexed_at=_now(), updated_at=_now())
             except Exception as exc:
                 # Non esporre testo né messaggi arbitrari di servizi in manifest.

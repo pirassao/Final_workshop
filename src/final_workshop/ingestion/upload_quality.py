@@ -38,6 +38,42 @@ def overlap(a, b):
     return intersection.get_area() / min(a.get_area(), b.get_area()) if a.get_area() and b.get_area() else 0
 
 
+def evaluate_regions(ref, pages):
+    if 'unreadable_regions' not in ref:
+        return {}, {}, []
+    expected = ref['unreadable_regions']
+    actual = [(page['page'], area) for page in pages for area in page.get('unreadable_regions', [])]
+    page_map = {page['page']: page for page in pages}
+    used, found, unavailable, details = set(), 0, 0, []
+    for item in expected:
+        page = page_map.get(item['page'])
+        if not page or 'image_detection_failed' in page.get('reason_codes', []):
+            unavailable += 1
+            details.append({'check': 'unreadable_detection', 'page': item['page'], 'status': 'not_run'})
+            continue
+        choices = [(overlap(item['bbox'], area['bbox']), i) for i, (number, area) in enumerate(actual)
+                   if number == item['page'] and i not in used]
+        score, index = max(choices, default=(0, None))
+        if score >= .5:
+            used.add(index)
+            found += 1
+        else:
+            details.append({'check': 'unreadable_detection', 'page': item['page'],
+                            'expected': item['bbox'], 'status': 'failed'})
+    # Do not call detections on pages with failed image inspection false positives.
+    false_positives = sum(i not in used and 'image_detection_failed' not in page_map[number].get('reason_codes', [])
+                          for i, (number, _) in enumerate(actual))
+    result = metric(found, len(expected) - unavailable)
+    result['not_run'] = unavailable
+    if unavailable and not result['total']:
+        result['status'] = 'not_run'
+    eligible = sum('image_detection_failed' not in page_map[number].get('reason_codes', []) for number, _ in actual)
+    precision = metric(eligible - false_positives, eligible)
+    return {'unreadable_detection': result, 'unreadable_precision': precision}, {
+        'expected': len(expected), 'recognized': found, 'missed': len(expected) - unavailable - found,
+        'not_run': unavailable, 'false_positives': false_positives}, details
+
+
 def evaluate(ref, pages, chunks, document_id, max_tokens, encoding):
     metrics, details = {}, []
     page_map = {p['page']: p for p in pages}
@@ -79,6 +115,8 @@ def evaluate(ref, pages, chunks, document_id, max_tokens, encoding):
         'chunk_tokens': lambda c: len(encoding.encode(c.get('text',''))) <= max_tokens,
         'chunk_provenance': lambda c: c.get('document_id') == document_id and bool(c.get('pages')) and all(type(p) is int and 1 <= p <= ref['pages'] for p in c['pages']),
         'chunk_uncertainty': lambda c: not any(set(page_map.get(p, {}).get('reason_codes', [])) - {'table_structure_unverified', 'table_value_conflict'} and chunk_usage(c) != 'review_required' for p in c.get('pages', [])),
+        'chunk_table_uncertainty': lambda c: (c.get('type') != 'unstructured_table' and not c.get('conflicts')) or
+            (chunk_usage(c) == 'review_required' and bool(c.get('reason_codes')) and bool(c.get('warnings'))),
     }
     for name, check in checks.items():
         values = [check(c) for c in chunks]; metrics[name] = metric(sum(values), len(values))
@@ -124,10 +162,12 @@ def evaluate(ref, pages, chunks, document_id, max_tokens, encoding):
             if not ok:
                 details.append({'check': 'chunk_table_headers', 'chunk_id': chunk.get('chunk_id'), 'status': 'failed'})
     metrics['chunk_table_headers'] = metric(header_passed, header_total)
-    return {'metrics':metrics,'tables':tables,'details':details}
+    area_metrics, areas, area_details = evaluate_regions(ref, pages)
+    metrics.update(area_metrics); details.extend(area_details)
+    return {'metrics':metrics,'tables':tables,'unreadable_areas':areas,'details':details}
 
 
-CATEGORY_LABELS = {'native_text': 'Testo digitale', 'native_tables': 'Tabelle digitali',
+CATEGORY_LABELS = {'unreadable': 'Pagine sintetiche senza testo', 'native_text': 'Testo digitale', 'native_tables': 'Tabelle digitali',
                    'scanner_text': 'Testo scannerizzato', 'table_foto': 'Foto di tabelle simulate'}
 METRIC_LABELS = {
     'extraction_facts': 'Informazioni attese trovate nell’estrazione',
@@ -136,10 +176,16 @@ METRIC_LABELS = {
     'chunk_nonempty': 'Chunk con testo', 'chunk_tokens': 'Chunk entro il limite di token',
     'chunk_provenance': 'Provenienza dei chunk', 'chunk_uncertainty': 'Segnalazione di incertezza nei chunk',
     'chunk_table_headers': 'Intestazioni conservate nei chunk tabellari',
+    'chunk_table_uncertainty': 'Incertezza tabellare presente nei chunk',
+    'unreadable_detection': 'Aree illeggibili annotate individuate',
+    'unreadable_precision': 'Aree segnalate corrispondenti alle annotazioni',
+    'expected_status': 'Esito di caricamento atteso',
+    'unreadable_count': 'Numero di aree illeggibili atteso',
 }
 GROUPS = [('Estrazione', ('extraction_facts', 'reading_order', 'table_recognition')),
           ('Chunking', ('chunk_facts', 'chunk_context', 'chunk_nonempty', 'chunk_tokens',
-                        'chunk_provenance', 'chunk_uncertainty', 'chunk_table_headers'))]
+                        'chunk_provenance', 'chunk_uncertainty', 'chunk_table_uncertainty', 'chunk_table_headers')),
+          ('Aree illeggibili', ('unreadable_detection', 'unreadable_precision', 'unreadable_count', 'expected_status'))]
 
 
 def format_metric(value):
@@ -163,6 +209,14 @@ def format_tables(tables):
             f"{tables.get('association_wrong', 0)} errate, {tables.get('association_unverifiable', 0)} non verificabili"]
 
 
+def format_areas(areas):
+    if not areas:
+        return []
+    return [f"    Attese: {areas.get('expected', 0)} | Riconosciute: {areas.get('recognized', 0)} | "
+            f"Mancate: {areas.get('missed', 0)} | Non valutate: {areas.get('not_run', 0)} | "
+            f"Falsi positivi: {areas.get('false_positives', 0)}"]
+
+
 def render_report(report):
     lines = ['CONTROLLO QUALITÀ — UPLOAD, ESTRAZIONE E CHUNKING', '=' * 58,
              f"Esecuzione (UTC): {report['created_at']}",
@@ -182,11 +236,14 @@ def render_report(report):
                     lines.append(f"    {METRIC_LABELS[name]}: {format_metric(category['metrics'][name])}")
         lines.append('  Dettaglio tabelle:')
         lines.extend(format_tables(category['tables']))
+        lines.append('  Dettaglio aree illeggibili annotate:')
+        lines.extend(format_areas(category.get('unreadable_areas', {})))
+        lines.append('  Stati: ' + ', '.join(f'{name}: {count}' for name, count in category.get('statuses', {}).items()))
     lines += ['', 'RISULTATI PER PDF', '=' * 58]
     for key in report['categories']:
         lines += ['', f"--- {CATEGORY_LABELS.get(key, key)} ---"]
         for doc in (d for d in report['documents'] if d['category'] == key):
-            status = {'completed': 'completato', 'needs_review': 'da revisionare', 'failed': 'fallito'}.get(doc.get('ingestion_status'), 'non elaborato')
+            status = {'completed': 'completato', 'needs_review': 'da revisionare', 'failed': 'fallito', 'rejected': 'rifiutato'}.get(doc.get('ingestion_status'), 'non elaborato')
             lines += ['', f"PDF: {Path(doc['path']).name}", f"  Percorso: {doc['path']}", f'  Stato ingestion: {status}']
             if doc.get('notes'): lines.append(f"  Nota: {doc['notes']}")
             if doc.get('error'): lines.append(f"  Errore: {doc['error']}")
@@ -199,6 +256,8 @@ def render_report(report):
                         lines.append(f"    {METRIC_LABELS[name]}: {format_metric(doc['metrics'][name])}")
             lines.append('  Dettaglio tabelle:')
             lines.extend(format_tables(doc['tables']))
+            lines.append('  Dettaglio aree illeggibili annotate:')
+            lines.extend(format_areas(doc.get('unreadable_areas', {})))
             if doc['details']:
                 lines.append('  Controlli da verificare:')
                 for detail in doc['details']:
@@ -234,30 +293,58 @@ def main():
     except (OSError, subprocess.SubprocessError): commit, dirty = None, None
     report = {'created_at':datetime.now(timezone.utc).isoformat(),'reference_sha256':digest(REFERENCES),'config_sha256':digest(config_path),'commit':commit,'dirty':dirty,'documents':[],'categories':{}}
     service = UploadIngestion(run/'storage', root=ROOT)
+    report['unreadable_region_limit'] = service.max_unreadable_regions
     for ref in references['documents']:
         path = ROOT/ref['path']; entry = {'path':ref['path'],'category':ref['category'],'notes':ref['notes'],'sha256':digest(path),'upload':{},'metrics':{},'tables':{},'details':[]}
         report['documents'].append(entry)
         if entry['sha256'] != ref['sha256']:
             entry['error'] = 'Impronta del PDF diversa dal riferimento'; continue
         try:
-            record = service.ingest_document(path); entry['upload']['accepted'] = record['status'] != 'failed'
+            record = service.ingest_document(path)
+            entry['ingestion_status'] = record['status']
+            entry['upload']['accepted'] = record['status'] in {'completed', 'needs_review'}
+            if 'expected_status' in ref:
+                ok = record['status'] == ref['expected_status']
+                entry['metrics']['expected_status'] = metric(int(ok), 1)
+                if not ok: entry['details'].append({'check': 'expected_status', 'expected': ref['expected_status'], 'status': 'failed'})
+            if 'unreadable_regions' in ref:
+                expected_count = len(ref['unreadable_regions'])
+                ok = record.get('unreadable_region_count') == expected_count
+                entry['metrics']['unreadable_count'] = metric(int(ok), 1)
+                if not ok: entry['details'].append({'check': 'unreadable_count', 'expected': expected_count, 'status': 'failed'})
+            if record['status'] == 'rejected':
+                if ref.get('expected_status') != 'rejected':
+                    entry['error'] = 'Documento rifiutato inatteso'
+                if 'unreadable_regions' in ref:
+                    count = len(ref['unreadable_regions'])
+                    entry['metrics']['unreadable_detection'] = {**metric(0, 0), 'status': 'not_run', 'not_run': count}
+                    entry['unreadable_areas'] = {'expected': count, 'recognized': 0, 'missed': 0,
+                                                 'not_run': count, 'false_positives': 0}
+                    entry['details'].append({'check': 'unreadable_detection', 'status': 'not_run'})
+                continue
             entry['upload']['integrity'] = digest(service.storage/record['original_path']) == ref['sha256']
             duplicate = service.ingest_document(path, 'altro-nome.pdf'); entry['upload']['duplicate'] = duplicate['duplicate'] and duplicate['document_id'] == record['document_id']
             if not record.get('artifacts'): entry['error'] = 'Elaborazione fallita'; continue
             pages = json.loads((service.storage/record['artifacts']['pages']).read_text()); chunks = json.loads((service.storage/record['artifacts']['chunks']).read_text())
-            entry.update(evaluate(ref,pages,chunks,record['document_id'],config.chunking.max_tokens,encoding)); entry['ingestion_status'] = record['status']
+            result = evaluate(ref,pages,chunks,record['document_id'],config.chunking.max_tokens,encoding)
+            entry['metrics'].update(result['metrics']); entry['details'].extend(result['details'])
+            entry['tables'] = result['tables']; entry['unreadable_areas'] = result['unreadable_areas']
         except Exception as exc: entry['error'] = f'{type(exc).__name__}: {exc}'
     for category in sorted({d['category'] for d in report['documents']}):
-        docs = [d for d in report['documents'] if d['category']==category]; aggregate = {'documents':len(docs),'errors':sum('error' in d for d in docs),'upload':{},'metrics':{},'tables':{}}
+        docs = [d for d in report['documents'] if d['category']==category]; aggregate = {'documents':len(docs),'errors':sum('error' in d for d in docs),'upload':{},'metrics':{},'tables':{},'unreadable_areas':{},'statuses':{}}
+        for doc in docs:
+            state = doc.get('ingestion_status', 'not_processed')
+            aggregate['statuses'][state] = aggregate['statuses'].get(state, 0) + 1
         for key in ('accepted','integrity','duplicate'):
             vals = [d['upload'][key] for d in docs if key in d['upload']]; aggregate['upload'][key] = metric(sum(vals),len(vals))
         for key in sorted({k for d in docs for k in d['metrics']}):
             vals = [d['metrics'][key] for d in docs if key in d['metrics']]; aggregate['metrics'][key] = metric(sum(v['passed'] for v in vals),sum(v['total'] for v in vals)); aggregate['metrics'][key]['not_run'] = sum(v.get('not_run',0) for v in vals)
             if aggregate['metrics'][key]['not_run'] and not aggregate['metrics'][key]['total']: aggregate['metrics'][key]['status'] = 'not_run'
         for key in sorted({k for d in docs for k in d['tables']}): aggregate['tables'][key] = sum(d['tables'].get(key,0) for d in docs)
+        for key in sorted({k for d in docs for k in d.get('unreadable_areas', {})}): aggregate['unreadable_areas'][key] = sum(d.get('unreadable_areas', {}).get(key, 0) for d in docs)
         report['categories'][category] = aggregate
     if args.compare:
-        previous = json.loads(args.compare.read_text()); report['comparison'] = {'comparable':previous.get('reference_sha256') == report['reference_sha256'] and [(d['path'],d['sha256']) for d in previous['documents']] == [(d['path'],d['sha256']) for d in report['documents']]}
+        previous = json.loads(args.compare.read_text()); report['comparison'] = {'comparable':previous.get('reference_sha256') == report['reference_sha256'] and previous.get('config_sha256') == report['config_sha256'] and previous.get('unreadable_region_limit') == report['unreadable_region_limit'] and [(d['path'],d['sha256']) for d in previous['documents']] == [(d['path'],d['sha256']) for d in report['documents']]}
         if report['comparison']['comparable']: report['comparison']['previous_categories'] = previous['categories']
     complete = all('error' not in d and all(not m.get('not_run', 0) for m in d['metrics'].values())
                    and not d['tables'].get('detection_not_run', 0) for d in report['documents'])

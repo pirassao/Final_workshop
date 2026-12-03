@@ -23,12 +23,20 @@
       </section>
       <aside class="sidebar">
         <section class="panel documents"><div class="section-top"><div><span class="kicker">DOCUMENT LIBRARY</span><h2>Your documents</h2></div><span class="folder-icon" aria-hidden="true">▤</span></div><p>Upload a PDF to make it available to the assistant.</p>
-          <form id="upload-form"><label class="dropzone" id="dropzone" for="file"><span class="upload-icon" aria-hidden="true">↑</span><strong>Select a document</strong><span>or drag it here</span><small>PDF</small><input id="file" class="sr-only" name="file" type="file" accept=".pdf,application/pdf"></label><div id="selected" class="selected" hidden></div><button class="upload-button" id="upload" type="submit" disabled>Upload document <span>＋</span></button></form><div id="upload-result" class="upload-result" role="status" aria-live="polite"></div>
+          <form id="upload-form"><label class="dropzone" id="dropzone" for="file"><span class="upload-icon" aria-hidden="true">↑</span><strong>Select a document</strong><span>or drag it here</span><small>PDF</small><input id="file" class="sr-only" name="file" type="file" accept=".pdf,application/pdf"></label><div id="selected" class="selected" hidden></div><button class="upload-button" id="upload" type="submit" disabled>Upload document <span>＋</span></button></form><div id="upload-result" class="upload-result" role="status" aria-live="polite"></div><button type="button" id="review-open" hidden>Review unreadable areas</button>
+          <div class="document-list"><h3>Uploaded documents</h3><div id="document-list" aria-live="polite">Loading documents…</div></div>
         </section>
         <section class="help-card"><div class="help-symbol" aria-hidden="true">✦</div><div><h3>A quick reminder</h3><p>The assistant will always ask for confirmation before saving a case or a note.</p></div></section>
         <div class="side-footer"><span>CIVIC DESK</span><span>TOOLS FOR YOUR WORK</span></div>
       </aside>
     </div>
   </main>
+  <dialog id="review-dialog" aria-labelledby="review-title">
+    <h2 id="review-title">Unreadable areas</h2>
+    <p id="review-summary" role="status"></p>
+    <div id="review-content"></div>
+    <p id="review-error" role="alert"></p>
+    <button type="button" id="review-close">Close</button>
+  </dialog>
 </body>
 </html>

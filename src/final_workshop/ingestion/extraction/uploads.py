@@ -38,6 +38,7 @@ def extract_uploaded_pdf(original, document_id, *, root):
                 table_chunks = []
                 excluded_blocks = set()
                 image_results = []
+                unreadable = []
                 try:
                     table_candidates, table_chunks, excluded_blocks, table_warnings = process_native_tables(
                         page, native, document_id, encoding, config.chunking)
@@ -64,9 +65,10 @@ def extract_uploaded_pdf(original, document_id, *, root):
                         texts, boxes, scores = result['txts'], result['boxes'], result['scores']
                         if not (len(texts) == len(boxes) == len(scores)):
                             raise ValueError('Risposta OCR incompleta')
-                        if not texts:
+                        if not any(str(text).strip() for text in texts):
                             page_warnings.append(f'Pagina {number}, immagine {idx}: nessun testo OCR; contenuto visivo non interpretato.')
                             page_reasons.append('image_text_unverified')
+                            unreadable.append({'bbox': list(rect), 'reason': 'image_text_unverified'})
                         scale_x, scale_y = rect.width / pix.width, rect.height / pix.height
                         for text, box, score in zip(texts, boxes, scores):
                             xs, ys = [p[0] for p in box], [p[1] for p in box]
@@ -85,9 +87,12 @@ def extract_uploaded_pdf(original, document_id, *, root):
                     except Exception as exc:
                         page_warnings.append(f'Pagina {number}, immagine {idx}: OCR fallito: {exc}')
                         page_reasons.append('ocr_failed')
+                        unreadable.append({'bbox': list(rect), 'reason': 'ocr_failed'})
                 if not elements:
                     page_warnings.append(f'Pagina {number}: nessun testo estratto; verificare la pagina.')
                     page_reasons.append('no_usable_text')
+                    if not unreadable:
+                        unreadable.append({'bbox': list(page.rect), 'reason': 'no_usable_text'})
                 page_reasons = list(dict.fromkeys(page_reasons))
                 elements.sort(key=lambda e: (e['bbox'][1], e['bbox'][0]))
                 recorded_reasons = list(page_reasons)
@@ -96,7 +101,7 @@ def extract_uploaded_pdf(original, document_id, *, root):
                 if any(t.get('conflicts') for t in table_candidates):
                     recorded_reasons.append('table_value_conflict')
                 pages.append({'page': number, 'elements': elements, 'tables': table_candidates,
-                              'images': image_results, 'warnings': page_warnings,
+                              'images': image_results, 'unreadable_regions': unreadable, 'warnings': page_warnings,
                               'reason_codes': recorded_reasons})
                 warnings.extend(page_warnings)
                 # Chunk separati per pagina per mantenere una citazione precisa.

@@ -107,3 +107,22 @@ Aprire `http://127.0.0.1:8000/` per usare l'interfaccia operatore: permette di i
 L’upload è sincrono dal punto di vista del client: può richiedere tempo per OCR ed embedding. La risposta indica separatamente `status` e `index_status`; solo `indexed` rende il documento ricercabile. Per domande sui documenti l’agente cerca i passaggi nell’indice e restituisce `citations`. La qualità dei chunk viene controllata, ma l’accuratezza del testo OCR e delle risposte va verificata. Per pratiche e note rimangono in uso il servizio dummy e la conferma prima delle scritture. Il dummy conserva i dati solo in memoria.
 
 Nel container montare il file `.env` in `/app/.env`, montare uno storage persistente in `/app/work` e configurare URL raggiungibili dal container per Qdrant, embedding e servizio pratiche. OCR e tokenizer possono richiedere modelli o dati scaricati.
+
+### Rimuovere documenti dall’indice
+
+L'interfaccia elenca i documenti caricati e permette di rimuoverli dall'indice
+configurato dopo una conferma. La rimozione elimina i vettori di quel documento
+dall'indice corrente, ma conserva PDF originale, risultati e decisioni locali.
+Il documento non sarà disponibile alla ricerca finché non viene reindicizzato;
+caricare nuovamente lo stesso PDF avvia la reindicizzazione del duplicato.
+
+Da terminale, dalla radice del progetto e con la stessa configurazione `.env`:
+
+```sh
+uv run --frozen python -m final_workshop.ingestion.indexing.manage list
+uv run --frozen python -m final_workshop.ingestion.indexing.manage remove doc-IDENTIFICATIVO
+```
+
+La rimozione agisce sulla collection configurata; se il documento risulta
+indicizzato in un'altra collection, ripristinare la configurazione originale.
+Un errore marca il documento non ricercabile e la rimozione può essere ritentata.

@@ -563,3 +563,54 @@ contenuti e baseline invariati; validatore con --check-sources senza problemi.
 Riuso L12.3/L13.2/L13.6/L13.7/L13.8 con gli stessi contratti e dipendenze.
 La pagina didattica e il pacchetto iniziale degli studenti derivano da questa
 soluzione verificata; embedding e RAG sono successivi.
+
+## Revisione delle aree non leggibili negli upload
+
+Per gli upload, un'immagine senza testo OCR o con OCR fallito genera un'area da
+revisionare; una pagina senza alcun testo e senza area immagine già segnalata
+usa l'intera pagina. L'interfaccia propone una revisione per ogni area, con
+anteprima e pagina intera. Le decisioni `needed` e `not_needed` sono salvate
+separatamente dagli artefatti di estrazione, legate a hash del PDF, pagina,
+coordinate e motivo. Chiudere la finestra lascia le aree non risolte. Si può
+riaprire la revisione caricando nuovamente lo stesso PDF, riconosciuto come
+duplicato, e usando il pulsante di revisione.
+
+Per `needed`, descrizione o trascrizione sono obbligatorie; le note sono
+facoltative. I campi vengono distinti nel testo indicizzato e il chunk rimane
+`review_required` con motivo `operator_supplied_content` e riferimento all'area.
+Una descrizione non prova i dati della zona. `not_needed` non crea chunk manuali.
+Ogni modifica aggiorna l'indice dell'intero documento; in caso di errore la
+scelta rimane salvata, l'indice viene marcato non pronto e si può ritentare
+salvando la scelta. Le aree che la pipeline non rileva non possono essere
+proposte automaticamente per la revisione.
+
+Un nuovo upload con più di 3 aree non leggibili viene rifiutato prima
+dell'indicizzazione: il messaggio mostra quantità e limite e la copia temporanea
+del nuovo documento viene rimossa. Il limite è inclusivo (3 aree sono ancora
+revisionabili) e può essere configurato tramite `MAX_UNREADABLE_REGIONS`, intero
+non negativo. La soglia conta le aree rilevate, non i chunk testuali incerti.
+
+### Qualità degli upload e aree non leggibili
+
+`uv run --frozen python -m final_workshop.ingestion.upload_quality` genera un
+report JSON e testuale in `output/upload-quality/`. Le annotazioni opzionali
+`unreadable_regions` in `example/quality/references.json` definiscono pagina e
+bbox attese: solo i documenti annotati entrano nei conteggi di rilevamento e
+falsi positivi. Il report separa aree riconosciute, mancate e non valutabili,
+controlla la propagazione dell'incertezza tabellare nei chunk e riporta il
+confronto fra stato atteso ed effettivo quando annotato. Il confronto con un
+report precedente richiede anche lo stesso limite delle aree e configurazione.
+
+Gli esempi sintetici in `example/unreadable/` hanno una, tre o quattro pagine
+senza testo; il quarto verifica il rifiuto prima della revisione. Simulano
+l'assenza di testo, non l'accuratezza su immagini illeggibili. Poiché il rifiuto
+elimina gli artefatti, le singole coordinate delle quattro aree non sono
+valutabili nel report e risultano `not_run`; si verificano separatamente numero
+ed esito del rifiuto. Un'esecuzione con controlli non eseguiti non viene
+indicata come completa né crea automaticamente una baseline.
+
+Le prove automatiche in `tests/ingestion/test_unreadable_review.py` e
+`tests/test_rag_integration.py` coprono revisione, indicizzazione, provenienza,
+anteprima e ripetizione dopo errore. I controlli delle API e l'LLM simulato non
+sostituiscono una prova dell'interfaccia in un browser o una valutazione delle
+risposte di un modello reale.

@@ -145,3 +145,14 @@ class QdrantStore:
         count = self._request('POST', self._base + '/points/count', {'filter': selector, 'exact': True})
         if not isinstance(count, dict) or count.get('count') != len(points):
             raise IndexingError('Numero di punti Qdrant diverso dai chunk attesi.')
+
+    def delete_document(self, document_id):
+        if self._request('GET', self._base, allow_missing=True) is None:
+            return
+        selector = {'must': [{'key': 'document_id', 'match': {'value': document_id}}]}
+        deleted = self._request('POST', self._base + '/points/delete?wait=true', {'filter': selector})
+        if not isinstance(deleted, dict) or deleted.get('status') != 'completed':
+            raise IndexingError('Eliminazione punti Qdrant non completata.')
+        count = self._request('POST', self._base + '/points/count', {'filter': selector, 'exact': True})
+        if not isinstance(count, dict) or count.get('count') != 0:
+            raise IndexingError('Eliminazione punti Qdrant non verificata.')

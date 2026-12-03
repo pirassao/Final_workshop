@@ -55,3 +55,55 @@ def test_search_filters_manifest_and_preserves_quality_and_citations():
     assert agent.citations == [{'document_id': 'ready', 'page': 2}]
     store.search.return_value = [{'payload': {**payload, 'usage_status': 'unknown'}}]
     assert retriever.search('question') == []
+
+
+def test_uncertain_example_reaches_agent_and_original_preview(tmp_path):
+    import json
+    from pathlib import Path
+    from final_workshop.ingestion.uploads import UploadIngestion
+
+    root = Path(__file__).resolve().parents[1]
+    ingestion = UploadIngestion(tmp_path / 'store', root=root)
+    record = ingestion.ingest_document(root / 'example/native_tables/11_tabella_matrice_senza_bordi.pdf')
+    chunks = json.loads((ingestion.storage / record['artifacts']['chunks']).read_text())
+    uncertain = next(c for c in chunks if c['type'] == 'unstructured_table')
+    search = Mock()
+    search.search.return_value = [{'payload': uncertain, 'score': 0.9}]
+    retriever = QdrantPolicyRetriever(search)
+    recognizer = Mock()
+    recognizer.recognize.return_value = IntentResult(Intent.POLICY_QUESTION, 'Communal pipes?')
+    recognizer.llm_client.generate.return_value = 'The passage may concern communal pipes.'
+    agent = Orchestrator(Mock(), ConversationManager(), recognizer, retriever)
+    reply = agent.handle_message('conversation', 'Communal pipes?')
+    assert 'require review' in reply
+    prompt = json.loads(recognizer.llm_client.generate.call_args.kwargs['prompt'])
+    assert prompt['passages'][0]['usage_status'] == 'review_required'
+    assert 'table_structure_unverified' in prompt['passages'][0]['reason_codes']
+    citation = agent.citations[0]
+    assert citation['table_id'] in uncertain['table_ids']
+
+    app = FastAPI()
+    app.include_router(router)
+    app.state.document_indexer = SimpleNamespace(_indexer=lambda: SimpleNamespace(ingestion=ingestion))
+    with TestClient(app) as client:
+        url = f"/documents/{record['document_id']}/pages/1/preview"
+        page = client.get(url)
+        crop = client.get(url, params={'table_id': citation['table_id']})
+        missing = client.get(url, params={'table_id': 'other'})
+    assert page.status_code == crop.status_code == 200
+    assert crop.headers['content-type'] == 'image/png'
+    assert len(crop.content) > 0 and missing.status_code == 404
+
+
+def test_list_and_remove_index_endpoints():
+    indexer = Mock()
+    indexer.list_documents.return_value = [{'document_id': 'doc-1', 'original_filename': 'a.pdf',
+                                             'page_count': 3, 'index_status': 'indexed'}]
+    indexer.remove_from_index.return_value = {'document_id': 'doc-1', 'index_status': 'not_indexed'}
+    app = FastAPI(); app.include_router(router)
+    app.state.document_indexer = SimpleNamespace(_indexer=lambda: indexer)
+    with TestClient(app) as client:
+        assert client.get('/documents').json()['documents'][0]['original_filename'] == 'a.pdf'
+        response = client.delete('/documents/doc-1/index')
+    assert response.status_code == 200 and response.json()['index_status'] == 'not_indexed'
+    indexer.remove_from_index.assert_called_once_with('doc-1')

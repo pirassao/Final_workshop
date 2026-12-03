@@ -11,6 +11,10 @@ class RetrievedChunk:
     score: float | None = None
     pages: tuple[int, ...] = ()
     warnings: tuple[str, ...] = ()
+    usage_status: str = 'usable_with_checks'
+    reason_codes: tuple[str, ...] = ()
+    table_ids: tuple[str, ...] = ()
+    region_id: str | None = None
 
 
 class PolicyRetrievalError(Exception):
@@ -50,8 +54,8 @@ class QdrantPolicyRetriever:
             chunks = []
             for point in points:
                 payload = point.get('payload', {})
-                # Only expose chunks whose quality contract is understood.
-                if chunk_usage(payload) != 'usable_with_checks':
+                usage = chunk_usage(payload)
+                if usage not in {'usable_with_checks', 'review_required'}:
                     continue
                 pages = payload.get('pages')
                 if (not isinstance(pages, list) or not pages
@@ -61,7 +65,11 @@ class QdrantPolicyRetriever:
                     continue
                 chunks.append(RetrievedChunk(payload['document_id'], pages[0], payload['text'],
                                              point.get('score'), tuple(pages),
-                                             tuple(payload.get('warnings', []))))
+                                             tuple(payload.get('warnings', [])), usage,
+                                             tuple(payload.get('reason_codes', [])),
+                                             tuple(payload.get('table_ids', [])) or
+                                             ((payload['table_id'],) if payload.get('table_id') else ()),
+                                             payload.get('region_id')))
             return chunks
         except Exception as exc:
             raise PolicyRetrievalError('Policy retrieval unavailable.') from exc
