@@ -1,0 +1,719 @@
+{
+  "schema_version": "1.0",
+  "annotations": [
+    {
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "page_number": 12,
+      "image_md5": "93b885adfe0da089cdf634904fd59f71",
+      "image_bbox": [
+        56.70000076293945,
+        60.74993896484375,
+        186.4499969482422,
+        125.25
+      ],
+      "reason": "Logo Civic Services.",
+      "evidence": "Adattamento a geometria invariata dal corpus Fife; verificare sul PDF Latentia data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=12.",
+      "regions": [
+        {
+          "bbox": [
+            56.700001,
+            60.749939,
+            186.449997,
+            125.25
+          ],
+          "role": "logo",
+          "reason": "Marchio istituzionale."
+        }
+      ]
+    },
+    {
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "page_number": 12,
+      "image_md5": "422f6516a3142c0f777642963c78b5e3",
+      "image_bbox": [
+        56.70000076293945,
+        340.8299560546875,
+        547.2000122070312,
+        705.3299560546875
+      ],
+      "reason": "Pannello raster informativo sui formati accessibili e Language Lines; il testo nativo sovrastante non lo sostituisce.",
+      "evidence": "Adattamento a geometria invariata dal corpus Fife; verificare sul PDF Latentia data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=12.",
+      "regions": [
+        {
+          "bbox": [
+            56.700001,
+            340.829956,
+            547.200012,
+            425
+          ],
+          "role": "decorative",
+          "reason": "Skyline sopra il pannello dei contatti."
+        },
+        {
+          "bbox": [
+            56.700001,
+            425,
+            547.200012,
+            705.329956
+          ],
+          "role": "informative_text",
+          "reason": "Formati accessibili e contatti multilingue: OCR obbligatorio; ignorare i pittogrammi senza perdere etichette e numeri."
+        }
+      ]
+    },
+    {
+      "document_id": "housing-repairs",
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "page_number": 1,
+      "image_md5": "038809f22d533d90fb987b5aa7c316c2",
+      "image_bbox": [
+        520.5,
+        163.5,
+        570.75,
+        212.25
+      ],
+      "reason": "Pulsante flottante della chat, elemento dell'interfaccia.",
+      "evidence": "Adattamento a geometria invariata dal corpus Fife; verificare sul PDF Latentia data/latentia/documents/Housing repairs - Latentia.pdf#page=1.",
+      "regions": [
+        {
+          "bbox": [
+            520.5,
+            163.5,
+            570.75,
+            212.25
+          ],
+          "role": "interface_icon",
+          "reason": "Icona chat: nessun contenuto del servizio da trascrivere."
+        }
+      ]
+    },
+    {
+      "document_id": "housing-repairs",
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "page_number": 2,
+      "image_md5": "038809f22d533d90fb987b5aa7c316c2",
+      "image_bbox": [
+        520.5,
+        163.5,
+        570.75,
+        212.25
+      ],
+      "reason": "Pulsante flottante della chat, elemento dell'interfaccia.",
+      "evidence": "Adattamento a geometria invariata dal corpus Fife; verificare sul PDF Latentia data/latentia/documents/Housing repairs - Latentia.pdf#page=2.",
+      "regions": [
+        {
+          "bbox": [
+            520.5,
+            163.5,
+            570.75,
+            212.25
+          ],
+          "role": "interface_icon",
+          "reason": "Icona chat: nessun contenuto del servizio da trascrivere."
+        }
+      ]
+    },
+    {
+      "document_id": "housing-repairs",
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "page_number": 3,
+      "image_md5": "f6f51f8c80bbe9ec0f10d38644b71bc0",
+      "image_bbox": [
+        198.0,
+        258.0,
+        225.0,
+        285.0
+      ],
+      "reason": "Icona del servizio video BSL; didascalia informativa già presente nel testo nativo.",
+      "evidence": "Adattamento a geometria invariata dal corpus Fife; verificare sul PDF Latentia data/latentia/documents/Housing repairs - Latentia.pdf#page=3.",
+      "regions": [
+        {
+          "bbox": [
+            198,
+            258,
+            225,
+            285
+          ],
+          "role": "interface_icon",
+          "reason": "Pittogramma BSL del player, conservare la didascalia nativa separata."
+        }
+      ]
+    },
+    {
+      "document_id": "housing-repairs",
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "page_number": 3,
+      "image_md5": "038809f22d533d90fb987b5aa7c316c2",
+      "image_bbox": [
+        520.5,
+        163.5,
+        570.75,
+        212.25
+      ],
+      "reason": "Pulsante flottante della chat, elemento dell'interfaccia.",
+      "evidence": "Adattamento a geometria invariata dal corpus Fife; verificare sul PDF Latentia data/latentia/documents/Housing repairs - Latentia.pdf#page=3.",
+      "regions": [
+        {
+          "bbox": [
+            520.5,
+            163.5,
+            570.75,
+            212.25
+          ],
+          "role": "interface_icon",
+          "reason": "Icona chat: nessun contenuto del servizio da trascrivere."
+        }
+      ]
+    },
+    {
+      "document_id": "factoring-written-statement",
+      "page_number": 1,
+      "reason": "Stemma istituzionale Latentia nella testata.",
+      "regions": [
+        {
+          "bbox": [
+            58.0,
+            63.66434097290039,
+            106.75,
+            121.33563232421875
+          ],
+          "role": "logo",
+          "reason": "Stemma istituzionale; contenuto grafico decorativo."
+        }
+      ],
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "image_md5": "47e983bb48c0e43a7e3808742ec7e8c4",
+      "image_bbox": [
+        58.0,
+        63.66434097290039,
+        106.75,
+        121.33563232421875
+      ],
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=1; geometrie del PDF didattico adattato."
+    },
+    {
+      "document_id": "factoring-written-statement",
+      "page_number": 12,
+      "reason": "Stemma istituzionale Latentia nella testata.",
+      "regions": [
+        {
+          "bbox": [
+            56.69999694824219,
+            68.20133972167969,
+            98.625,
+            117.79864501953125
+          ],
+          "role": "logo",
+          "reason": "Stemma istituzionale; contenuto grafico decorativo."
+        }
+      ],
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "image_md5": "47e983bb48c0e43a7e3808742ec7e8c4",
+      "image_bbox": [
+        56.69999694824219,
+        68.20133972167969,
+        98.625,
+        117.79864501953125
+      ],
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=12; geometrie del PDF didattico adattato."
+    },
+    {
+      "document_id": "phone-contacts",
+      "source_sha256": "a9329fac224e5e2fd211ea18e6132359110881d48716a915339bb1eb66c31133",
+      "page_number": 1,
+      "image_md5": "4772b698e8777484ba54750eaa085b95",
+      "image_bbox": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "reason": "Cattura raster: contatti e orari sono informativi, header e footer sono interfaccia.",
+      "evidence": "data/latentia/documents/Contact us by phone - Latentia - scanned.pdf#page=1; geometrie del PDF didattico adattato.",
+      "regions": [
+        {
+          "bbox": [
+            20,
+            20,
+            592,
+            90
+          ],
+          "role": "decorative",
+          "reason": "Intestazione del sito, logo, ricerca e navigazione."
+        },
+        {
+          "bbox": [
+            20,
+            90,
+            592,
+            640
+          ],
+          "role": "informative_text",
+          "reason": "Titolo, telefoni, servizi, orari e contatti fuori orario."
+        },
+        {
+          "bbox": [
+            20,
+            640,
+            592,
+            771.8671875
+          ],
+          "role": "footer",
+          "reason": "Footer istituzionale, link legali/social e chat."
+        },
+        {
+          "bbox": [
+            0.0,
+            0.0,
+            612.0,
+            20
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            20,
+            20,
+            771.8671875
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            592,
+            20,
+            612.0,
+            771.8671875
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            771.8671875,
+            612.0,
+            792.0
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        }
+      ]
+    },
+    {
+      "document_id": "phone-contacts",
+      "source_sha256": "a9329fac224e5e2fd211ea18e6132359110881d48716a915339bb1eb66c31133",
+      "page_number": 2,
+      "image_md5": "e279ecbba56750a244ea4ba8dc46a65a",
+      "image_bbox": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "reason": "Pagina raster contenente esclusivamente footer.",
+      "evidence": "data/latentia/documents/Contact us by phone - Latentia - scanned.pdf#page=2; geometrie del PDF didattico adattato.",
+      "regions": [
+        {
+          "bbox": [
+            20,
+            20,
+            592,
+            79.2109375
+          ],
+          "role": "footer",
+          "reason": "Link legali/accessibilità, social e chat; nessuna informazione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            0.0,
+            612.0,
+            20
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            20,
+            20,
+            79.2109375
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            592,
+            20,
+            612.0,
+            79.2109375
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            79.2109375,
+            612.0,
+            792.0
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        }
+      ]
+    },
+    {
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_number": 1,
+      "image_md5": "0b353e34bc437b29f9dc24e6515ff9fc",
+      "image_bbox": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "reason": "Cattura raster con indirizzo, orari, prenotazione e prima parte della tabella dei materiali accettati.",
+      "evidence": "data/latentia/documents/Central Latentia Recycling Centre - scanned.pdf#page=1; geometrie del PDF didattico adattato.",
+      "regions": [
+        {
+          "bbox": [
+            20,
+            20,
+            592,
+            90
+          ],
+          "role": "decorative",
+          "reason": "Intestazione, ricerca e navigazione del sito."
+        },
+        {
+          "bbox": [
+            20,
+            90,
+            592,
+            350
+          ],
+          "role": "informative_text",
+          "reason": "Titolo, posizione, orari, prenotazione e titolo della tabella."
+        },
+        {
+          "bbox": [
+            20,
+            350,
+            592,
+            771.8671875
+          ],
+          "role": "table",
+          "reason": "Tabella materiali accettati; prosegue nella pagina 2."
+        },
+        {
+          "bbox": [
+            0.0,
+            0.0,
+            612.0,
+            20
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            20,
+            20,
+            771.8671875
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            592,
+            20,
+            612.0,
+            771.8671875
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            771.8671875,
+            612.0,
+            792.0
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        }
+      ]
+    },
+    {
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_number": 2,
+      "image_md5": "3c3743e0d5a8ce650f17e0e031b95c6f",
+      "image_bbox": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "reason": "Cattura raster con continuazione tabella, indicazioni, tabella materiali non accettati e note.",
+      "evidence": "data/latentia/documents/Central Latentia Recycling Centre - scanned.pdf#page=2; geometrie del PDF didattico adattato.",
+      "regions": [
+        {
+          "bbox": [
+            20,
+            20,
+            592,
+            374
+          ],
+          "role": "table",
+          "reason": "Continuazione dei materiali accettati da pagina 1."
+        },
+        {
+          "bbox": [
+            20,
+            374,
+            592,
+            515
+          ],
+          "role": "informative_text",
+          "reason": "Indicazioni e titolo dei materiali non accettati."
+        },
+        {
+          "bbox": [
+            20,
+            515,
+            592,
+            715
+          ],
+          "role": "table",
+          "reason": "Tabella dei materiali non accettati."
+        },
+        {
+          "bbox": [
+            20,
+            715,
+            592,
+            771.8671875
+          ],
+          "role": "informative_text",
+          "reason": "Note e condizioni sotto la tabella."
+        },
+        {
+          "bbox": [
+            0.0,
+            0.0,
+            612.0,
+            20
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            20,
+            20,
+            771.8671875
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            592,
+            20,
+            612.0,
+            771.8671875
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            771.8671875,
+            612.0,
+            792.0
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        }
+      ]
+    },
+    {
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_number": 3,
+      "image_md5": "8dd5d7eacd124752e438305f5ab77d03",
+      "image_bbox": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "reason": "Cattura raster con tabella dei veicoli, istruzioni e footer.",
+      "evidence": "data/latentia/documents/Central Latentia Recycling Centre - scanned.pdf#page=3; geometrie del PDF didattico adattato.",
+      "regions": [
+        {
+          "bbox": [
+            20,
+            20,
+            592,
+            140
+          ],
+          "role": "informative_text",
+          "reason": "Titolo e introduzione alla guida per veicoli."
+        },
+        {
+          "bbox": [
+            20,
+            140,
+            592,
+            515
+          ],
+          "role": "table",
+          "reason": "Tabella veicoli, condizioni di accesso e prenotazione."
+        },
+        {
+          "bbox": [
+            20,
+            515,
+            592,
+            620
+          ],
+          "role": "informative_text",
+          "reason": "Guida pedoni/ciclisti e link di prenotazione/cancellazione."
+        },
+        {
+          "bbox": [
+            20,
+            620,
+            592,
+            771.8671875
+          ],
+          "role": "footer",
+          "reason": "Footer istituzionale e interfaccia."
+        },
+        {
+          "bbox": [
+            0.0,
+            0.0,
+            612.0,
+            20
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            20,
+            20,
+            771.8671875
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            592,
+            20,
+            612.0,
+            771.8671875
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            771.8671875,
+            612.0,
+            792.0
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        }
+      ]
+    },
+    {
+      "document_id": "dunfermline-recycling",
+      "source_sha256": "964fa1ef94a0596df5d79fef99ed33e0cded00c6e1e8033fd73aeaf9b8cfa436",
+      "page_number": 4,
+      "image_md5": "e279ecbba56750a244ea4ba8dc46a65a",
+      "image_bbox": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "reason": "Pagina raster con soli link di footer.",
+      "evidence": "data/latentia/documents/Central Latentia Recycling Centre - scanned.pdf#page=4; geometrie del PDF didattico adattato.",
+      "regions": [
+        {
+          "bbox": [
+            20,
+            20,
+            592,
+            59.1015625
+          ],
+          "role": "footer",
+          "reason": "Footer legale e chat, esclusi con motivazione esplicita."
+        },
+        {
+          "bbox": [
+            0.0,
+            0.0,
+            612.0,
+            20
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            20,
+            20,
+            59.1015625
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            592,
+            20,
+            612.0,
+            59.1015625
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        },
+        {
+          "bbox": [
+            0.0,
+            59.1015625,
+            612.0,
+            792.0
+          ],
+          "role": "footer",
+          "reason": "Margine della pagina e dicitura di materiale didattico; nessuna istruzione operativa."
+        }
+      ]
+    }
+  ]
+}

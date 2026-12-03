@@ -1,18 +1,8 @@
-# Python virtual environment
 .venv/
-
-# Python cache
 __pycache__/
-*.py[cod]
-
-# Environment variables
 .env
-
-# Data for RAG
-data
-
-# Cookies
+*.py[cod]
+output/
+work/
+.pytest_cache/
 cookies.txt
-
-# Tests
-test.pdf

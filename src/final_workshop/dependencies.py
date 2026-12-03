@@ -24,4 +24,5 @@ def get_orchestrator(request: Request) -> Orchestrator:
         case_client=get_case_client(request),
         conversation_manager=get_conversation_manager(request),
         intent_recognizer=get_intent_recognizer(request),
+        policy_retriever=request.app.state.policy_retriever,
     )

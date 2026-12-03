@@ -1,0 +1,471 @@
+{
+  "schema_version": "1.0",
+  "annotations": [
+    {
+      "annotation_id": "latentia-native.6ab1a1b4c94741937f027cd7",
+      "document_id": "booking-bulky-uplift",
+      "source_sha256": "0420bbda5f5f23db2f762f10edf91e9ad1dee888ad54a75e622e42966cdb94d5",
+      "element_id": "native.6ab1a1b4c94741937f027cd7",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Booking a bulky uplift - Latentia.pdf#page=1"
+    },
+    {
+      "annotation_id": "latentia-native.ac889c4db3fb1832a5975095",
+      "document_id": "booking-bulky-uplift",
+      "source_sha256": "0420bbda5f5f23db2f762f10edf91e9ad1dee888ad54a75e622e42966cdb94d5",
+      "element_id": "native.ac889c4db3fb1832a5975095",
+      "action": "exclude",
+      "expected_text": "Related content",
+      "reason": "Etichetta di navigazione senza istruzioni o destinazione propria; i collegamenti restano conservati.",
+      "evidence": "data/latentia/documents/Booking a bulky uplift - Latentia.pdf#page=2"
+    },
+    {
+      "annotation_id": "latentia-native.f660f3bf63dd98c6f5f68821",
+      "document_id": "booking-bulky-uplift",
+      "source_sha256": "0420bbda5f5f23db2f762f10edf91e9ad1dee888ad54a75e622e42966cdb94d5",
+      "element_id": "native.f660f3bf63dd98c6f5f68821",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Booking a bulky uplift - Latentia.pdf#page=2"
+    },
+    {
+      "annotation_id": "latentia-native.9c285d7913ce1ff5dd58684e",
+      "document_id": "complaints-procedure",
+      "source_sha256": "df16e576096d6a3ec98f5cd46a2a5648326ebfb6170ac17a1b1073b0623faccf",
+      "element_id": "native.9c285d7913ce1ff5dd58684e",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Complaints procedure - Latentia.pdf#page=1"
+    },
+    {
+      "annotation_id": "latentia-native.170cdbd85241d6acc888fa1e",
+      "document_id": "complaints-procedure",
+      "source_sha256": "df16e576096d6a3ec98f5cd46a2a5648326ebfb6170ac17a1b1073b0623faccf",
+      "element_id": "native.170cdbd85241d6acc888fa1e",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Complaints procedure - Latentia.pdf#page=2"
+    },
+    {
+      "annotation_id": "latentia-native.b39dd4ff8fcd5b24fb144f4e",
+      "document_id": "council-repairs-responsibility",
+      "source_sha256": "ed893a34e878e39332ec12000d4a98e8e5be98e5744e2c15b6258fb7e2621133",
+      "element_id": "native.b39dd4ff8fcd5b24fb144f4e",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Public housing repairs - responsibilities - Latentia.pdf#page=1"
+    },
+    {
+      "annotation_id": "latentia-native.b211be9eb12dc967650086ed",
+      "document_id": "council-repairs-responsibility",
+      "source_sha256": "ed893a34e878e39332ec12000d4a98e8e5be98e5744e2c15b6258fb7e2621133",
+      "element_id": "native.b211be9eb12dc967650086ed",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Public housing repairs - responsibilities - Latentia.pdf#page=2"
+    },
+    {
+      "annotation_id": "latentia-native.e5c0b220b5003adbea842ccd",
+      "document_id": "council-repairs-responsibility",
+      "source_sha256": "ed893a34e878e39332ec12000d4a98e8e5be98e5744e2c15b6258fb7e2621133",
+      "element_id": "native.e5c0b220b5003adbea842ccd",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Public housing repairs - responsibilities - Latentia.pdf#page=3"
+    },
+    {
+      "annotation_id": "latentia-native.e95f7e4c8a4ad5b41f065252",
+      "document_id": "council-repairs-responsibility",
+      "source_sha256": "ed893a34e878e39332ec12000d4a98e8e5be98e5744e2c15b6258fb7e2621133",
+      "element_id": "native.e95f7e4c8a4ad5b41f065252",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Public housing repairs - responsibilities - Latentia.pdf#page=4"
+    },
+    {
+      "annotation_id": "latentia-native.c24fa5bd3d18061599331db0",
+      "document_id": "council-repairs-responsibility",
+      "source_sha256": "ed893a34e878e39332ec12000d4a98e8e5be98e5744e2c15b6258fb7e2621133",
+      "element_id": "native.c24fa5bd3d18061599331db0",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Public housing repairs - responsibilities - Latentia.pdf#page=5"
+    },
+    {
+      "annotation_id": "latentia-native.69a2fede39899eafdd9981c8",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.69a2fede39899eafdd9981c8",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=1"
+    },
+    {
+      "annotation_id": "latentia-native.cfb6dacbac3c40e9f669b804",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.cfb6dacbac3c40e9f669b804",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=2"
+    },
+    {
+      "annotation_id": "latentia-native.d697ff41145f6f124a6d56f9",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.d697ff41145f6f124a6d56f9",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=3"
+    },
+    {
+      "annotation_id": "latentia-native.2b1c561b242b3f227222ef93",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.2b1c561b242b3f227222ef93",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=4"
+    },
+    {
+      "annotation_id": "latentia-native.7c96017f89d37da90023f113",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.7c96017f89d37da90023f113",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=5"
+    },
+    {
+      "annotation_id": "latentia-native.242e9c9236e9fe64ed8460c5",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.242e9c9236e9fe64ed8460c5",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=6"
+    },
+    {
+      "annotation_id": "latentia-native.42816eac0db5ecb6e8a5cacf",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.42816eac0db5ecb6e8a5cacf",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=7"
+    },
+    {
+      "annotation_id": "latentia-native.65f6911a8047b36895afb3ed",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.65f6911a8047b36895afb3ed",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=8"
+    },
+    {
+      "annotation_id": "latentia-native.d7f8db01277d11e352440c08",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.d7f8db01277d11e352440c08",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=9"
+    },
+    {
+      "annotation_id": "latentia-native.54c0353c6a3dd1fbc0d02ff4",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.54c0353c6a3dd1fbc0d02ff4",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=10"
+    },
+    {
+      "annotation_id": "latentia-native.a0975a9d287f48053210a468",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.a0975a9d287f48053210a468",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=11"
+    },
+    {
+      "annotation_id": "latentia-native.4730837185ee311e6fbaaf3d",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "element_id": "native.4730837185ee311e6fbaaf3d",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=12"
+    },
+    {
+      "annotation_id": "latentia-native.084477b79f7894f6f9d8ca17",
+      "document_id": "housing-repairs",
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "element_id": "native.084477b79f7894f6f9d8ca17",
+      "action": "keep",
+      "expected_text": "Recharges",
+      "reason": "Collegamento operativo del servizio Recharges.",
+      "evidence": "data/latentia/documents/Housing repairs - Latentia.pdf#page=1"
+    },
+    {
+      "annotation_id": "latentia-native.ea50d8f429d205c819c0f2ed",
+      "document_id": "housing-repairs",
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "element_id": "native.ea50d8f429d205c819c0f2ed",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Housing repairs - Latentia.pdf#page=1"
+    },
+    {
+      "annotation_id": "latentia-native.9ba891c94fb441118a8de6fb",
+      "document_id": "housing-repairs",
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "element_id": "native.9ba891c94fb441118a8de6fb",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Housing repairs - Latentia.pdf#page=2"
+    },
+    {
+      "annotation_id": "latentia-native.aaca2b5f7c661bf43249fbc2",
+      "document_id": "housing-repairs",
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "element_id": "native.aaca2b5f7c661bf43249fbc2",
+      "action": "exclude",
+      "expected_text": "FC Home repairs and gas se",
+      "reason": "Seconda sovrastampa della stessa didascalia; il rendering mostra una sola occorrenza.",
+      "evidence": "data/latentia/documents/Housing repairs - Latentia.pdf#page=3"
+    },
+    {
+      "annotation_id": "latentia-native.1ef89a59b3a6a70cf2b99f74",
+      "document_id": "housing-repairs",
+      "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+      "element_id": "native.1ef89a59b3a6a70cf2b99f74",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Housing repairs - Latentia.pdf#page=3"
+    },
+    {
+      "annotation_id": "latentia-native.ef467314c04a209d561e2eb2",
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "element_id": "native.ef467314c04a209d561e2eb2",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Items we collect - Latentia.pdf#page=1"
+    },
+    {
+      "annotation_id": "latentia-native.06b376ca343bda439e7cbfe8",
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "element_id": "native.06b376ca343bda439e7cbfe8",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Items we collect - Latentia.pdf#page=2"
+    },
+    {
+      "annotation_id": "latentia-native.488087211fc5db573841569c",
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "element_id": "native.488087211fc5db573841569c",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Items we collect - Latentia.pdf#page=3"
+    },
+    {
+      "annotation_id": "latentia-native.cbc225e0ff091a1831d4424a",
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "element_id": "native.cbc225e0ff091a1831d4424a",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Items we collect - Latentia.pdf#page=4"
+    },
+    {
+      "annotation_id": "latentia-native.87969b1c6653dfdc7159199e",
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "element_id": "native.87969b1c6653dfdc7159199e",
+      "action": "exclude",
+      "expected_text": "Related content",
+      "reason": "Etichetta di navigazione senza istruzioni o destinazione propria; i collegamenti restano conservati.",
+      "evidence": "data/latentia/documents/Items we collect - Latentia.pdf#page=5"
+    },
+    {
+      "annotation_id": "latentia-native.ad0027f708981e12db9a0e38",
+      "document_id": "bulky-items",
+      "source_sha256": "cb80ae2f8c210dec345361bc4bfc1fa65ea7373ba59cb7c104032109a3ac5ec4",
+      "element_id": "native.ad0027f708981e12db9a0e38",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Items we collect - Latentia.pdf#page=5"
+    },
+    {
+      "annotation_id": "latentia-native.7e8c33fe50b5c56bac8587d6",
+      "document_id": "make-complaint",
+      "source_sha256": "1f1ec8cc611e5254fac277ff154b9b175c8dd0752b7ed5c68dfac7b6d33e779c",
+      "element_id": "native.7e8c33fe50b5c56bac8587d6",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Make a complaint - Latentia.pdf#page=1"
+    },
+    {
+      "annotation_id": "latentia-native.574bbf51a974a797a4ad7210",
+      "document_id": "make-complaint",
+      "source_sha256": "1f1ec8cc611e5254fac277ff154b9b175c8dd0752b7ed5c68dfac7b6d33e779c",
+      "element_id": "native.574bbf51a974a797a4ad7210",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Make a complaint - Latentia.pdf#page=2"
+    },
+    {
+      "annotation_id": "latentia-native.dc96fb29fa4473ca4487cecd",
+      "document_id": "make-complaint",
+      "source_sha256": "1f1ec8cc611e5254fac277ff154b9b175c8dd0752b7ed5c68dfac7b6d33e779c",
+      "element_id": "native.dc96fb29fa4473ca4487cecd",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Make a complaint - Latentia.pdf#page=3"
+    },
+    {
+      "annotation_id": "latentia-native.2a805a893420511547587d73",
+      "document_id": "make-complaint",
+      "source_sha256": "1f1ec8cc611e5254fac277ff154b9b175c8dd0752b7ed5c68dfac7b6d33e779c",
+      "element_id": "native.2a805a893420511547587d73",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Make a complaint - Latentia.pdf#page=4"
+    },
+    {
+      "annotation_id": "latentia-native.4cc42cf1e9253e2f14eff120",
+      "document_id": "make-complaint",
+      "source_sha256": "1f1ec8cc611e5254fac277ff154b9b175c8dd0752b7ed5c68dfac7b6d33e779c",
+      "element_id": "native.4cc42cf1e9253e2f14eff120",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Make a complaint - Latentia.pdf#page=5"
+    },
+    {
+      "annotation_id": "latentia-native.509159eb84e65133491f0716",
+      "document_id": "missed-bin",
+      "source_sha256": "344de42650f9ca4fb7ab6ee1117390be855285ee50cbb35c6d7b9e5f37618802",
+      "element_id": "native.509159eb84e65133491f0716",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Report a missed bin - Latentia.pdf#page=1"
+    },
+    {
+      "annotation_id": "latentia-native.3b0a8c8d2b3e0181d10ce899",
+      "document_id": "missed-bin",
+      "source_sha256": "344de42650f9ca4fb7ab6ee1117390be855285ee50cbb35c6d7b9e5f37618802",
+      "element_id": "native.3b0a8c8d2b3e0181d10ce899",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Report a missed bin - Latentia.pdf#page=2"
+    },
+    {
+      "annotation_id": "latentia-native.59df942c19d936dd7effda6d",
+      "document_id": "road-maintenance",
+      "source_sha256": "d17d5a1f070727872078dfe0b6fecaa653f8faf6e9ce941aa4f2404ab243f82a",
+      "element_id": "native.59df942c19d936dd7effda6d",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Road maintenance and reporting - Latentia.pdf#page=1"
+    },
+    {
+      "annotation_id": "latentia-native.889e22286354e356bb37bbbc",
+      "document_id": "road-maintenance",
+      "source_sha256": "d17d5a1f070727872078dfe0b6fecaa653f8faf6e9ce941aa4f2404ab243f82a",
+      "element_id": "native.889e22286354e356bb37bbbc",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Road maintenance and reporting - Latentia.pdf#page=2"
+    },
+    {
+      "annotation_id": "latentia-native.f01a10bd0b449fc81e2a8a83",
+      "document_id": "road-maintenance",
+      "source_sha256": "d17d5a1f070727872078dfe0b6fecaa653f8faf6e9ce941aa4f2404ab243f82a",
+      "element_id": "native.f01a10bd0b449fc81e2a8a83",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Road maintenance and reporting - Latentia.pdf#page=3"
+    },
+    {
+      "annotation_id": "latentia-native.46e3ace5d0e7df138d28ed55",
+      "document_id": "street-lighting",
+      "source_sha256": "c91d6ce297b39d18eddbcec61adbdba7c6c9be6abec5603a1f951fe0b0a6fbc9",
+      "element_id": "native.46e3ace5d0e7df138d28ed55",
+      "action": "exclude",
+      "expected_text": "Latentia workshop scenario - adapted educational material",
+      "reason": "Dicitura editoriale del corpus didattico nel margine; non contiene istruzioni municipali.",
+      "evidence": "data/latentia/documents/Street lighting and permanent traffic signals - Latentia.pdf#page=1"
+    },
+    {
+      "annotation_id": "latentia-topic-factoring-written-statement",
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "section_id": "factoring-written-statement.section.c58f275eb59bd725",
+      "action": "metadata",
+      "expected_text": "13.0 Complaints and Dispute Resolution",
+      "metadata": {
+        "topic": "factoring_complaints"
+      },
+      "reason": "Argomento esplicito della sezione verificato nel PDF.",
+      "evidence": "data/latentia/documents/Written Statement of Services 2025 - Latentia.pdf#page=8"
+    },
+    {
+      "annotation_id": "latentia-topic-road-maintenance",
+      "document_id": "road-maintenance",
+      "source_sha256": "d17d5a1f070727872078dfe0b6fecaa653f8faf6e9ce941aa4f2404ab243f82a",
+      "section_id": "road-maintenance.section.563a6ffd1c36e8b4",
+      "action": "metadata",
+      "expected_text": "Abnormal loads",
+      "metadata": {
+        "topic": "abnormal_loads"
+      },
+      "reason": "Argomento esplicito della sezione verificato nel PDF.",
+      "evidence": "data/latentia/documents/Road maintenance and reporting - Latentia.pdf#page=2"
+    }
+  ]
+}

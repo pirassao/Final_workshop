@@ -2,7 +2,7 @@ import logging
 import re
 from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, ValidationError
 
 from .conversation import ConversationMessage
 from .intent import Intent, IntentResult

@@ -10,7 +10,8 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 
 UPLOAD_DIR = PROJECT_ROOT / "data"
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+RAG_STORAGE = Path(os.getenv("RAG_STORAGE", str(PROJECT_ROOT / "work/uploads")))
+RAG_CONFIG = Path(os.getenv("RAG_CONFIG", str(PROJECT_ROOT / ".env")))
 
 CASE_SERVICE_URL = os.getenv("CASE_SERVICE_URL")
 CASE_SERVICE_TOKEN = os.getenv("CASE_SERVICE_TOKEN")

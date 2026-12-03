@@ -1,0 +1,844 @@
+{
+  "version": "1.0",
+  "documents": [
+    {
+      "path": "example/native_text/01_testo_digitale.pdf",
+      "category": "native_text",
+      "sha256": "6db61e31887e7328082c4f5ef942a8f65aaf90d6141297b0f74d69863397e25a",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "The Housing Directorate is responsible for repairing communal water pipes."
+        }
+      ],
+      "tables": [],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_text/02_elenchi_puntati_e_numerati.pdf",
+      "category": "native_text",
+      "sha256": "c09083f0d2ae17502fce47a37b7ed68cc3df467a89f4ef20d8f2b5a83d9e843d",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "Do not promise an appointment date."
+        }
+      ],
+      "tables": [],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_text/03_testo_lungo_multipagina.pdf",
+      "category": "native_text",
+      "sha256": "1b6c5e6d6007c51fcbcdebe79670c81e5e13b0f0bd2fa70e6a08e1e8c4b1cb63",
+      "pages": 3,
+      "facts": [
+        {
+          "page": 2,
+          "text": "An inspection records what the inspector observed"
+        }
+      ],
+      "tables": [],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_text/04_numeri_date_negazioni.pdf",
+      "category": "native_text",
+      "sha256": "fc5289d5a27e1997c638474d7ccc2081212d8fe8044287eef2923af93d7dde34",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "CASE-0100"
+        },
+        {
+          "page": 1,
+          "text": "020 5550 0182"
+        },
+        {
+          "page": 1,
+          "text": "10 days, not 10 hours"
+        },
+        {
+          "page": 1,
+          "text": "GBP 100.50, not GBP 10.50"
+        }
+      ],
+      "tables": [],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_text/05_testo_due_colonne.pdf",
+      "category": "native_text",
+      "sha256": "665f4968080dbc7534d3f4d9eca0bd9529ba8fdd68a0fe172d4c04e8c72eb740",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "LEFT 1: Register the resident report."
+        },
+        {
+          "page": 1,
+          "text": "RIGHT 5: Do not promise a target date."
+        }
+      ],
+      "tables": [],
+      "order": [
+        {
+          "page": 1,
+          "items": [
+            "LEFT 1:",
+            "LEFT 5:",
+            "RIGHT 1:",
+            "RIGHT 5:"
+          ]
+        }
+      ],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_text/06_titoli_paragrafi_eccezioni.pdf",
+      "category": "native_text",
+      "sha256": "d85ce0fd6e2d93e94d0fb19f278ef50a22c311cf7132466dc9e639cae0362436",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "This rule does not apply to a private internal door"
+        }
+      ],
+      "tables": [],
+      "order": [],
+      "context": [
+        {
+          "page": 1,
+          "items": [
+            "The Directorate maintains the communal entrance",
+            "This rule does not apply to a private internal door"
+          ]
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "path": "example/native_text/07_pagine_con_testo_breve.pdf",
+      "category": "native_text",
+      "sha256": "85e5373e1df8287de092bd07b83092a2c27b6f6daced3a7c5ced699928f0b343",
+      "pages": 2,
+      "facts": [
+        {
+          "page": 1,
+          "text": "A resident reports a damaged gate hinge."
+        }
+      ],
+      "tables": [],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_tables/02_tabella_digitale.pdf",
+      "category": "native_tables",
+      "sha256": "18b88f4893af97c902e1135a772f4a5d9e0764981ef205cd5646af51a17ddf48",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "Emergency"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            55,
+            115,
+            540,
+            267
+          ],
+          "headers": [
+            "Priority",
+            "Example",
+            "Target"
+          ],
+          "rows": [
+            [
+              "Emergency",
+              "Major water leak",
+              "4 hours"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_tables/03_scansione_e_tabella_foto_simulata.pdf",
+      "category": "native_tables",
+      "sha256": "d919363f0b30710868eddc466ec6c18bd88f7ff2b865379932bf8d29732f0b56",
+      "pages": 2,
+      "facts": [
+        {
+          "page": 2,
+          "text": "Gate hinge"
+        }
+      ],
+      "tables": [
+        {
+          "page": 2,
+          "bbox": [
+            0,
+            0,
+            595,
+            842
+          ],
+          "headers": [
+            "Item",
+            "Quantity",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Gate hinge",
+              "2",
+              "Ordered"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": "Contiene scansione e tabella raster simulata."
+    },
+    {
+      "path": "example/native_tables/04_tabella_breve_con_nota.pdf",
+      "category": "native_tables",
+      "sha256": "291e17af493c09a097f6fb783fed093f05c0686aab89e05ea1fb9effac828849",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "Emergency"
+        },
+        {
+          "page": 1,
+          "text": "Note: Times start when the report is registered."
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            45,
+            112,
+            550,
+            240
+          ],
+          "headers": [
+            "Priority",
+            "Example",
+            "Target"
+          ],
+          "rows": [
+            [
+              "Emergency",
+              "Major water leak",
+              "4 hours"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_tables/05_tabella_senza_bordi_verticali.pdf",
+      "category": "native_tables",
+      "sha256": "19d7dc344343aef034e9484c9e4ae2db608b8ae0d6e696eac23f78900ee3e3f0",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "Repairs"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            45,
+            112,
+            550,
+            304
+          ],
+          "headers": [
+            "Service",
+            "Channel",
+            "Availability",
+            "Reference"
+          ],
+          "rows": [
+            [
+              "Repairs",
+              "Phone",
+              "Mon-Fri",
+              "REP-01"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_tables/06_tabella_celle_vuote.pdf",
+      "category": "native_tables",
+      "sha256": "829ab716e967ad8fcea1855fb6e73327797da84df198ba1b40b013121c6de3b1",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "CASE-102"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            45,
+            112,
+            550,
+            272
+          ],
+          "headers": [
+            "Case",
+            "Location",
+            "Appointment",
+            "Status"
+          ],
+          "rows": [
+            [
+              "CASE-102",
+              "South block",
+              "",
+              "Reported"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_tables/07_due_tabelle_con_testo.pdf",
+      "category": "native_tables",
+      "sha256": "982d32fc77a36f179c2f94753942989cb9b2a544c8210e9fa6f8d717eb2eeacb",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "CASE-201"
+        },
+        {
+          "page": 1,
+          "text": "CASE-203"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            45,
+            112,
+            550,
+            208
+          ],
+          "headers": [
+            "Case",
+            "Repair",
+            "Status"
+          ],
+          "rows": [
+            [
+              "CASE-201",
+              "Gate hinge",
+              "Pending"
+            ]
+          ]
+        },
+        {
+          "page": 1,
+          "bbox": [
+            45,
+            300,
+            550,
+            396
+          ],
+          "headers": [
+            "Case",
+            "Follow-up",
+            "Owner"
+          ],
+          "rows": [
+            [
+              "CASE-203",
+              "Check access",
+              "Housing team"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_tables/08_tabella_lunga_multipagina.pdf",
+      "category": "native_tables",
+      "sha256": "e569f96a8a5da80d210dba7c63d12351fdfc94a01a036f309e606c22172a135c",
+      "pages": 3,
+      "facts": [
+        {
+          "page": 1,
+          "text": "REP-001"
+        },
+        {
+          "page": 2,
+          "text": "REP-021"
+        },
+        {
+          "page": 3,
+          "text": "REP-041"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            45,
+            100,
+            550,
+            730
+          ],
+          "headers": [
+            "Reference",
+            "Location",
+            "Description",
+            "Target"
+          ],
+          "rows": [
+            [
+              "REP-001",
+              "Block 1",
+              "Repair task 01",
+              "2 days"
+            ]
+          ]
+        },
+        {
+          "page": 2,
+          "bbox": [
+            45,
+            100,
+            550,
+            730
+          ],
+          "headers": [
+            "Reference",
+            "Location",
+            "Description",
+            "Target"
+          ],
+          "rows": [
+            [
+              "REP-021",
+              "Block 3",
+              "Repair task 21",
+              "2 days"
+            ]
+          ]
+        },
+        {
+          "page": 3,
+          "bbox": [
+            45,
+            100,
+            550,
+            730
+          ],
+          "headers": [
+            "Reference",
+            "Location",
+            "Description",
+            "Target"
+          ],
+          "rows": [
+            [
+              "REP-041",
+              "Block 5",
+              "Repair task 41",
+              "2 days"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_tables/09_testo_nativo_e_tabella_celle_vuote.pdf",
+      "category": "native_tables",
+      "sha256": "de0b559617d0b453fc49d84fa41dc9ba983292e0464dbc73059bd6331dc8c280",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "SAMPLE-11"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            45,
+            480,
+            550,
+            608
+          ],
+          "headers": [
+            "Case",
+            "Location",
+            "Appointment",
+            "Status"
+          ],
+          "rows": [
+            [
+              "SAMPLE-11",
+              "North block",
+              "",
+              "Pending"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_tables/10_tabella_fattura_griglia.pdf",
+      "category": "native_tables",
+      "sha256": "31569846ac69505bd36badadaaeb5b5aff5ce5660a83bc1f3d7def284f26d79b",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "Gate hinge"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            45,
+            120,
+            550,
+            342
+          ],
+          "headers": [
+            "Description",
+            "Quantity",
+            "Unit",
+            "Price",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Gate hinge",
+              "2",
+              "each",
+              "12.00",
+              "24.00"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/native_tables/11_tabella_matrice_senza_bordi.pdf",
+      "category": "native_tables",
+      "sha256": "8b8a6d52c9fcc6c66e38b5fe8ff89e0bc725d93567ea19e48a41854e2fb06536",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "Communal pipes"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            45,
+            120,
+            550,
+            342
+          ],
+          "headers": [
+            "Repair",
+            "Directorate",
+            "Resident",
+            "Contractor"
+          ],
+          "rows": [
+            [
+              "Communal pipes",
+              "Yes",
+              "No",
+              "When assigned"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/scanner_text/01_testo_semplice.pdf",
+      "category": "scanner_text",
+      "sha256": "1ee56f1c8d766e4773a7cf7c2fbc7b9ea9ae55195f5d60379b788c8eb5771424",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "La biblioteca comunale riapre dopo i lavori."
+        }
+      ],
+      "tables": [],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/scanner_text/02_elenchi.pdf",
+      "category": "scanner_text",
+      "sha256": "e85eb3606857bd398c03b9ff26c194402dc78ae9b1e9dd5c2451589ed19bc1c6",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "un documento di identità valido"
+        },
+        {
+          "page": 1,
+          "text": "Conservare la ricevuta di invio."
+        }
+      ],
+      "tables": [],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/scanner_text/03_date_numeri_negazioni.pdf",
+      "category": "scanner_text",
+      "sha256": "330db98c33cc6350ef0fa52a16f89f15534dffec2f2003bd908645835d857beb",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "004217"
+        },
+        {
+          "page": 1,
+          "text": "125,50 euro"
+        },
+        {
+          "page": 1,
+          "text": "30 aprile 2026"
+        },
+        {
+          "page": 1,
+          "text": "Il pagamento non è richiesto prima della scadenza."
+        }
+      ],
+      "tables": [],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/table_foto/01_orari.pdf",
+      "category": "table_foto",
+      "sha256": "386b1d522ef511a6d7a1e0ac62b6bc4cbcb800ccf138362fb55c42d7852f5eab",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "Lunedì"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            20,
+            200,
+            575,
+            470
+          ],
+          "headers": [
+            "Giorno",
+            "Apertura",
+            "Chiusura"
+          ],
+          "rows": [
+            [
+              "Lunedì",
+              "09:00",
+              "12:30"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/table_foto/02_materiali.pdf",
+      "category": "table_foto",
+      "sha256": "e8e9e7de2ab401912ceab74bf7ef3f07da31de7398d46143cb4a270c9723132c",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "Carta"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            20,
+            200,
+            575,
+            470
+          ],
+          "headers": [
+            "Materiale",
+            "Quantità",
+            "Stato"
+          ],
+          "rows": [
+            [
+              "Carta",
+              "120",
+              "Disponibile"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/table_foto/03_spese.pdf",
+      "category": "table_foto",
+      "sha256": "257f4fecc22f60f1ea3c8c4202b693b10fe3b2fc2b83d4ece8c27a6c030746cf",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "Manutenzione"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            20,
+            200,
+            575,
+            470
+          ],
+          "headers": [
+            "Voce",
+            "Importo",
+            "Scadenza"
+          ],
+          "rows": [
+            [
+              "Manutenzione",
+              "120,50 euro",
+              "15/04/2026"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    },
+    {
+      "path": "example/table_foto/04_tabella_inclinata.pdf",
+      "category": "table_foto",
+      "sha256": "4151219d8150122aa2e450b082527e9f11583a4115b021302f5465aa84a364ca",
+      "pages": 1,
+      "facts": [
+        {
+          "page": 1,
+          "text": "Nord"
+        }
+      ],
+      "tables": [
+        {
+          "page": 1,
+          "bbox": [
+            20,
+            190,
+            575,
+            480
+          ],
+          "headers": [
+            "Zona",
+            "Intervento",
+            "Giorno"
+          ],
+          "rows": [
+            [
+              "Nord",
+              "Illuminazione",
+              "Lunedì"
+            ]
+          ]
+        }
+      ],
+      "order": [],
+      "context": [],
+      "notes": ""
+    }
+  ]
+}

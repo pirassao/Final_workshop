@@ -1,0 +1,128 @@
+[
+  {
+    "case_id": "booking-frequency-and-points",
+    "document_id": "booking-bulky-uplift",
+    "source_sha256": "0420bbda5f5f23db2f762f10edf91e9ad1dee888ad54a75e622e42966cdb94d5",
+    "page_numbers": [
+      1
+    ],
+    "description": "Pagina 1 verificata visivamente: frequenza della prenotazione, limite di punti e necessità di più raccolte oltre il limite.",
+    "assertions": [
+      {
+        "kind": "text",
+        "terms": [
+          "one bulky uplift",
+          "every four weeks"
+        ]
+      },
+      {
+        "kind": "text",
+        "terms": [
+          "Each booking",
+          "maximum allocation of 18 units"
+        ]
+      },
+      {
+        "kind": "text",
+        "terms": [
+          "more than 18 units",
+          "more than one uplift"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "housing-non-emergency-appointment",
+    "document_id": "housing-repairs",
+    "source_sha256": "f959c3a2efc65d22f905630102940f7d5270c95cd8e892b82d421287ac901738",
+    "page_numbers": [
+      2
+    ],
+    "description": "Pagina 2 verificata visivamente: riparazioni non urgenti, canale online, SMS se disponibile un numero mobile, email altrimenti e cinque giorni lavorativi.",
+    "assertions": [
+      {
+        "kind": "text",
+        "terms": [
+          "not an emergency",
+          "report this online",
+          "text message",
+          "mobile number",
+          "If not",
+          "email",
+          "within five working days"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "complaint-definition-scope",
+    "document_id": "make-complaint",
+    "source_sha256": "1f1ec8cc611e5254fac277ff154b9b175c8dd0752b7ed5c68dfac7b6d33e779c",
+    "page_numbers": [
+      1
+    ],
+    "description": "Pagina 1 verificata visivamente: la definizione comprende azione, mancata azione e standard dei servizi forniti dal Directorate o per suo conto.",
+    "assertions": [
+      {
+        "kind": "text",
+        "terms": [
+          "expression of dissatisfaction",
+          "action or lack of action",
+          "standard of service",
+          "on our behalf"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "roads-contact-and-trunk-responsibility",
+    "document_id": "road-maintenance",
+    "source_sha256": "d17d5a1f070727872078dfe0b6fecaa653f8faf6e9ce941aa4f2404ab243f82a",
+    "page_numbers": [
+      1
+    ],
+    "description": "Pagina 1 verificata visivamente: contatti ordinari ed emergenze e responsabilità separata di Latentia Roads Authority per le trunk roads.",
+    "assertions": [
+      {
+        "kind": "text",
+        "terms": [
+          "+000 55 00 11",
+          "Monday to Friday",
+          "8am to 6pm",
+          "emergency",
+          "+000 55 00 99"
+        ]
+      },
+      {
+        "kind": "text",
+        "terms": [
+          "not responsible",
+          "trunk road",
+          "Latentia Roads Authority",
+          "+000 55 80 02"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "lighting-contact-hours-emergency",
+    "document_id": "street-lighting",
+    "source_sha256": "c91d6ce297b39d18eddbcec61adbdba7c6c9be6abec5603a1f951fe0b0a6fbc9",
+    "page_numbers": [
+      1
+    ],
+    "description": "Pagina 1 verificata visivamente: numero ordinario tra le 8 e le 18 e numero distinto per emergenze fuori orario.",
+    "assertions": [
+      {
+        "kind": "text",
+        "terms": [
+          "+000 55 00 11",
+          "8 am",
+          "6 pm",
+          "out of hours",
+          "+000 55 00 99"
+        ]
+      }
+    ]
+  }
+]

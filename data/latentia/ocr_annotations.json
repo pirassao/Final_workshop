@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "annotations": [
+    {
+      "document_id": "factoring-written-statement",
+      "source_sha256": "a204bd4edf93538e491f8067b39418a65bd7e931022ce1a0670eb86477b913b8",
+      "page_number": 12,
+      "region_id": "factoring-written-statement.p12.image2.r2",
+      "region_bbox": [
+        56.700001,
+        425,
+        547.200012,
+        705.329956
+      ],
+      "omitted_content_reason": "Perimetro concordato: testo inglese e recapiti; pittogrammi e le etichette nelle altre scritture restano nel rendering e non vengono trascritte.",
+      "evidence": "PDF didattico Latentia factoring-written-statement; controlli sulle geometrie e contenuti dell'adattamento.",
+      "crops": [
+        {
+          "crop_id": "english",
+          "bbox": [
+            103,
+            438,
+            295,
+            655
+          ],
+          "purpose": "Contenuto inglese: formati accessibili e contatti"
+        },
+        {
+          "crop_id": "language-title",
+          "bbox": [
+            300,
+            438,
+            545,
+            462
+          ],
+          "purpose": "Titolo inglese Language Lines"
+        },
+        {
+          "crop_id": "language-phone-1",
+          "bbox": [
+            300,
+            485,
+            545,
+            503
+          ],
+          "purpose": "Language Lines: recapito nella prima riga"
+        },
+        {
+          "crop_id": "language-phone-2",
+          "bbox": [
+            300,
+            527,
+            545,
+            547
+          ],
+          "purpose": "Language Lines: recapito nella seconda riga"
+        },
+        {
+          "crop_id": "language-phone-3",
+          "bbox": [
+            300,
+            567,
+            545,
+            585
+          ],
+          "purpose": "Language Lines: recapito nella terza riga"
+        },
+        {
+          "crop_id": "language-phone-4",
+          "bbox": [
+            300,
+            603,
+            545,
+            622
+          ],
+          "purpose": "Language Lines: recapito nella quarta riga"
+        },
+        {
+          "crop_id": "language-phone-5",
+          "bbox": [
+            300,
+            643,
+            545,
+            662
+          ],
+          "purpose": "Language Lines: recapito nella quinta riga"
+        }
+      ]
+    },
+    {
+      "document_id": "phone-contacts",
+      "source_sha256": "a9329fac224e5e2fd211ea18e6132359110881d48716a915339bb1eb66c31133",
+      "page_number": 1,
+      "region_id": "phone-contacts.p1.image1.r2",
+      "region_bbox": [
+        20.0,
+        90.0,
+        592.0,
+        640.0
+      ],
+      "crops": [
+        {
+          "crop_id": "full",
+          "bbox": [
+            20.0,
+            90.0,
+            592.0,
+            640.0
+          ],
+          "purpose": "Titolo, telefoni, servizi, orari e contatti fuori orario."
+        }
+      ],
+      "omitted_content_reason": "Nessun contenuto omesso: la selezione copre tutta la regione informativa.",
+      "evidence": "data/latentia/documents/Contact us by phone - Latentia - scanned.pdf#page=1; confronto visuale del rendering a 144 DPI.",
+      "reviewed_cache_key": "15b720790c16e0b3fa208b3623ed5b552d0f15292bc4aade8db76ccae1af13dd",
+      "reviews": [
+        {
+          "line_id": "phone-contacts.p1.image1.r2.15b720790c16.full.l4",
+          "raw_text": "(wdn o wg sujdn Gpinq/nbu uq bupnku!\"uwuouu∃   0r gg 0a+",
+          "replacement_text": "+000 55 00 22 - Environment, including bin enquiries/bulky uplifts (8am to 6pm)",
+          "reason": "Il classificatore di orientamento ha letto questa riga capovolta; numeri, servizio e orari sono stati confrontati con il PDF. Revisione associata al runtime ONNX 1.19.2 dopo verifica del testo OCR grezzo invariato.",
+          "evidence": "data/latentia/documents/Contact us by phone - Latentia - scanned.pdf#page=1; confronto visuale del rendering a 144 DPI.",
+          "reviewer": "Codex"
+        },
+        {
+          "line_id": "phone-contacts.p1.image1.r2.15b720790c16.full.l9",
+          "raw_text": "(wdn o wg s  se ee  ab  L 00 G 0a+",
+          "replacement_text": "+000 55 00 77 - Registration - Births, Deaths & Marriages (8am to 6pm)",
+          "reason": "Il classificatore di orientamento ha letto questa riga capovolta; numeri, servizio e orari sono stati confrontati con il PDF. Revisione associata al runtime ONNX 1.19.2 dopo verifica del testo OCR grezzo invariato.",
+          "evidence": "data/latentia/documents/Contact us by phone - Latentia - scanned.pdf#page=1; confronto visuale del rendering a 144 DPI.",
+          "reviewer": "Codex"
+        }
+      ]
+    }
+  ]
+}

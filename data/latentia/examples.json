@@ -1,0 +1,40 @@
+{
+  "documents": [
+    {
+      "document_id": "booking-bulky-uplift",
+      "title": "Booking a bulky uplift - Latentia",
+      "source_url": "https://civic.latentia.example/bins-and-recycling/bulky/requesting",
+      "source_path": "data/latentia/documents/Booking a bulky uplift - Latentia.pdf",
+      "publisher": "Civic Services Directorate - Principality of Latentia",
+      "language": "en",
+      "topic": "bulky_uplift",
+      "audience": [
+        "general_service_users"
+      ],
+      "geographic_scope": "Latentia",
+      "source_sha256": "0420bbda5f5f23db2f762f10edf91e9ad1dee888ad54a75e622e42966cdb94d5",
+      "document_version": "sha256:0420bbda5f5f23db2f762f10edf91e9ad1dee888ad54a75e622e42966cdb94d5",
+      "corpus_version": "latentia-workshop-5-v1",
+      "page_count": 2,
+      "published_at": null,
+      "updated_at": null,
+      "acquired_at": "2026-10-12T16:36:03.580425+00:00",
+      "acquired_at_source": "Copia verificata dei PDF didattici adattati dal progetto workshop_frontend; il timestamp descrive questa registrazione locale.",
+      "date_status": {
+        "published_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        },
+        "updated_at": {
+          "status": "unknown",
+          "source": null,
+          "reason": "Corpus didattico adattato: la data editoriale non è attestata dal manifest di consegna."
+        }
+      },
+      "status": "ok"
+    }
+  ],
+  "elements": [],
+  "chunks": []
+}

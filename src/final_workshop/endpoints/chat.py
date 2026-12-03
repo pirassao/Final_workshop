@@ -51,5 +51,5 @@ def chat(
 
     return {
         "reply": reply,
-        "citations": [],
+        "citations": orchestrator.citations,
     }

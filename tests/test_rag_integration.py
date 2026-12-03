@@ -1,0 +1,57 @@
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from final_workshop.agent.conversation import ConversationManager
+from final_workshop.agent.intent import Intent, IntentResult
+from final_workshop.agent.orchestrator import Orchestrator
+from final_workshop.endpoints.upload import router
+from final_workshop.ingestion.indexing.service import DocumentIndexer
+from final_workshop.retrieval.policy import QdrantPolicyRetriever
+from final_workshop.retrieval.search import DocumentSearch
+
+
+def test_upload_invokes_indexer_and_returns_actual_status():
+    app = FastAPI()
+    app.include_router(router)
+    app.state.document_indexer = Mock()
+    app.state.document_indexer.ingest_and_index.return_value = {
+        'document_id': 'doc-1', 'status': 'completed', 'index_status': 'indexed',
+        'duplicate': False, 'warnings': [], 'indexed_chunk_count': 1,
+    }
+    with TestClient(app) as client:
+        response = client.post('/documents', files={'file': ('test.pdf', b'%PDF-test', 'application/pdf')})
+        invalid = client.post('/documents', files={'file': ('test.pdf', b'not pdf', 'application/pdf')})
+    assert response.status_code == 201
+    assert response.json()['index_status'] == 'indexed'
+    assert invalid.status_code == 400
+    assert app.state.document_indexer.ingest_and_index.call_count == 1
+
+
+def test_search_filters_manifest_and_preserves_quality_and_citations():
+    from contextlib import nullcontext
+    ingestion = SimpleNamespace(_lock=lambda: nullcontext(), _read=lambda: {'documents': [
+        {'document_id': 'ready', 'status': 'completed', 'index_status': 'indexed',
+         'index_collection': 'current', 'indexed_chunk_count': 1},
+        {'document_id': 'stale', 'status': 'completed', 'index_status': 'stale',
+         'index_collection': 'current', 'indexed_chunk_count': 1},
+    ]})
+    embedding = Mock()
+    embedding.embed.return_value = [[0.1, 0.2]]
+    store = Mock(collection='current')
+    payload = {'document_id': 'ready', 'pages': [2], 'text': 'Relevant rule',
+               'usage_contract_version': '1.0', 'usage_status': 'usable_with_checks',
+               'needs_review': False, 'reason_codes': [], 'warnings': []}
+    store.search.return_value = [{'payload': payload, 'score': 0.9}]
+    retriever = QdrantPolicyRetriever(DocumentSearch(DocumentIndexer(ingestion, embedding, store)))
+    recognizer = Mock()
+    recognizer.recognize.return_value = IntentResult(Intent.POLICY_QUESTION, 'What is the rule?')
+    recognizer.llm_client.generate.return_value = 'The relevant rule applies.'
+    agent = Orchestrator(Mock(), ConversationManager(), recognizer, retriever)
+    assert agent.handle_message('conversation', 'What is the rule?') == 'The relevant rule applies.'
+    store.search.assert_called_once_with([0.1, 0.2], ['ready'], 5)
+    assert agent.citations == [{'document_id': 'ready', 'page': 2}]
+    store.search.return_value = [{'payload': {**payload, 'usage_status': 'unknown'}}]
+    assert retriever.search('question') == []

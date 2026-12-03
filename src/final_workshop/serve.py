@@ -2,12 +2,31 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 
 from .services.case_client import CaseClient
 from .services.llm_client import LLMClient
 from .agent.conversation import ConversationManager
 from .agent.llm_intent import LLMIntentRecognizer
 from .endpoints import chat, health, upload, cases
+from . import config
+from .ingestion.indexing.service import DocumentIndexer
+from .retrieval.policy import QdrantPolicyRetriever
+from .retrieval.search import DocumentSearch
+
+
+class LazyIndexer:
+    def _indexer(self):
+        return DocumentIndexer.from_env_file(config.RAG_STORAGE, root=config.PROJECT_ROOT,
+                                             config_path=config.RAG_CONFIG)
+
+    def search(self, query, limit=5):
+        return DocumentSearch(self._indexer()).search(query, limit)
+
+    def ingest_and_index(self, path, filename):
+        return self._indexer().ingest_and_index(path, filename)
 
 
 @asynccontextmanager
@@ -18,6 +37,8 @@ async def lifespan(app: FastAPI):
         app.state.llm_client
     )
     app.state.conversation_manager = ConversationManager()
+    app.state.document_indexer = LazyIndexer()
+    app.state.policy_retriever = QdrantPolicyRetriever(app.state.document_indexer)
 
     try:
         yield
@@ -37,3 +58,11 @@ app.include_router(health.router)
 app.include_router(upload.router)
 app.include_router(chat.router)
 app.include_router(cases.router)
+
+WEB_DIR = Path(__file__).parent / 'web'
+app.mount('/assets', StaticFiles(directory=WEB_DIR), name='assets')
+
+
+@app.get('/', include_in_schema=False)
+def operator_interface():
+    return FileResponse(WEB_DIR / 'index.html')
