@@ -85,7 +85,7 @@ def test_ocr_failure_creates_reviewable_image_area(tmp_path, monkeypatch):
     monkeypatch.setattr(uploads, 'model_manifest', lambda *args: {})
     monkeypatch.setattr(uploads, 'RapidOcrBackend', BrokenOCR)
     ingestion = UploadIngestion(tmp_path / 'store', root=ROOT)
-    record = ingestion.ingest_document(ROOT / 'example/scanner_text/01_testo_semplice.pdf')
+    record = ingestion.ingest_document(ROOT / 'StdForQuality_RAG/documents/scanner_text/01_testo_semplice.pdf')
     assert record['status'] == 'needs_review'
     from final_workshop.ingestion.reviews import regions_for
     areas = regions_for(ingestion, record)

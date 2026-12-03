@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
+from dotenv import dotenv_values
 
 from .services.case_client import CaseClient
 from .services.llm_client import LLMClient
@@ -13,6 +14,7 @@ from .agent.llm_intent import LLMIntentRecognizer
 from .endpoints import chat, health, upload, cases
 from . import config
 from .ingestion.indexing.service import DocumentIndexer
+from .ingestion.indexing.local_qdrant import ensure_local_qdrant
 from .retrieval.policy import QdrantPolicyRetriever
 from .retrieval.search import DocumentSearch
 
@@ -31,6 +33,9 @@ class LazyIndexer:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    values = dotenv_values(config.RAG_CONFIG)
+    if (values.get('RAG_INDEX_BACKEND') or 'local').lower() == 'qdrant':
+        ensure_local_qdrant(values.get('QDRANT_URL') or '', 'operational')
     app.state.case_client = CaseClient()
     app.state.llm_client = LLMClient()
     app.state.intent_recognizer = LLMIntentRecognizer(

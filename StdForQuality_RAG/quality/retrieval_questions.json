@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "questions": [
+    {
+      "id": "p1",
+      "question": "A che ora apre la biblioteca comunale?",
+      "source": "prepared",
+      "category": "chunk_preparati",
+      "chunk_ids": [
+        "quality-chunk-1"
+      ],
+      "review_required": false
+    },
+    {
+      "id": "p2",
+      "question": "Quando scade la pratica 004217?",
+      "source": "prepared",
+      "category": "chunk_preparati",
+      "chunk_ids": [
+        "quality-chunk-2"
+      ],
+      "review_required": false
+    },
+    {
+      "id": "p3",
+      "question": "Quali sono i passaggi per presentare la domanda?",
+      "source": "prepared",
+      "category": "chunk_preparati",
+      "chunk_ids": [
+        "quality-chunk-3"
+      ],
+      "review_required": false
+    },
+    {
+      "id": "p4",
+      "question": "Quali sono gli orari di apertura lunedì e martedì?",
+      "source": "prepared",
+      "category": "chunk_preparati",
+      "chunk_ids": [
+        "quality-chunk-4"
+      ],
+      "review_required": false
+    },
+    {
+      "id": "p5",
+      "question": "Quale valore della tabella richiede una verifica?",
+      "source": "prepared",
+      "category": "chunk_preparati",
+      "chunk_ids": [
+        "quality-chunk-8"
+      ],
+      "review_required": true
+    },
+    {
+      "id": "p6",
+      "question": "Quando apre la biblioteca e come si presenta la domanda?",
+      "source": "prepared",
+      "category": "chunk_preparati",
+      "chunk_ids": [
+        "quality-chunk-1",
+        "quality-chunk-3"
+      ],
+      "review_required": false
+    },
+    {
+      "id": "p7",
+      "question": "Qual è il numero di telefono del sindaco?",
+      "source": "prepared",
+      "category": "chunk_preparati",
+      "chunk_ids": [],
+      "review_required": false
+    },
+    {
+      "id": "d1",
+      "question": "Who repairs communal water pipes?",
+      "source": "pdf",
+      "category": "native_text",
+      "references": [
+        {
+          "path": "StdForQuality_RAG/documents/native_text/01_testo_digitale.pdf",
+          "page": 1,
+          "contains": "The Housing Directorate is responsible for repairing communal water pipes."
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "question": "Should staff promise an appointment date?",
+      "source": "pdf",
+      "category": "native_text",
+      "references": [
+        {
+          "path": "StdForQuality_RAG/documents/native_text/02_elenchi_puntati_e_numerati.pdf",
+          "page": 1,
+          "contains": "Do not promise an appointment date."
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "question": "What is the emergency repair response time for a major water leak?",
+      "source": "pdf",
+      "category": "native_tables",
+      "references": [
+        {
+          "path": "StdForQuality_RAG/documents/native_tables/02_tabella_digitale.pdf",
+          "page": 1,
+          "contains": "Emergency"
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "question": "Which repairs concern communal pipes?",
+      "source": "pdf",
+      "category": "native_tables",
+      "references": [
+        {
+          "path": "StdForQuality_RAG/documents/native_tables/11_tabella_matrice_senza_bordi.pdf",
+          "page": 1,
+          "contains": "Communal pipes"
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "question": "Cosa riapre dopo i lavori?",
+      "source": "pdf",
+      "category": "scanner_text",
+      "references": [
+        {
+          "path": "StdForQuality_RAG/documents/scanner_text/01_testo_semplice.pdf",
+          "page": 1,
+          "contains": "La biblioteca comunale riapre dopo i lavori."
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "question": "Quali sono gli orari di lunedì?",
+      "source": "pdf",
+      "category": "table_foto",
+      "references": [
+        {
+          "path": "StdForQuality_RAG/documents/table_foto/01_orari.pdf",
+          "page": 1,
+          "contains": "Lunedì"
+        }
+      ]
+    }
+  ]
+}

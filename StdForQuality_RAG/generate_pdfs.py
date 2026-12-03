@@ -5,7 +5,7 @@ from pathlib import Path
 import pymupdf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent / "documents"
 
 
 def font(size):

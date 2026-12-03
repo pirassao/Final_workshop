@@ -64,7 +64,7 @@ def test_uncertain_example_reaches_agent_and_original_preview(tmp_path):
 
     root = Path(__file__).resolve().parents[1]
     ingestion = UploadIngestion(tmp_path / 'store', root=root)
-    record = ingestion.ingest_document(root / 'example/native_tables/11_tabella_matrice_senza_bordi.pdf')
+    record = ingestion.ingest_document(root / 'StdForQuality_RAG/documents/native_tables/11_tabella_matrice_senza_bordi.pdf')
     chunks = json.loads((ingestion.storage / record['artifacts']['chunks']).read_text())
     uncertain = next(c for c in chunks if c['type'] == 'unstructured_table')
     search = Mock()

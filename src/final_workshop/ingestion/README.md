@@ -592,16 +592,16 @@ non negativo. La soglia conta le aree rilevate, non i chunk testuali incerti.
 
 ### Qualità degli upload e aree non leggibili
 
-`uv run --frozen python -m final_workshop.ingestion.upload_quality` genera un
-report JSON e testuale in `output/upload-quality/`. Le annotazioni opzionali
-`unreadable_regions` in `example/quality/references.json` definiscono pagina e
+`uv run --frozen python -m final_workshop.ingestion.ingestion_quality.upload_quality` genera un
+report JSON e testuale in una cartella `StdForQuality_RAG/results/run-*/`. Le annotazioni opzionali
+`unreadable_regions` in `StdForQuality_RAG/quality/references.json` definiscono pagina e
 bbox attese: solo i documenti annotati entrano nei conteggi di rilevamento e
 falsi positivi. Il report separa aree riconosciute, mancate e non valutabili,
 controlla la propagazione dell'incertezza tabellare nei chunk e riporta il
 confronto fra stato atteso ed effettivo quando annotato. Il confronto con un
 report precedente richiede anche lo stesso limite delle aree e configurazione.
 
-Gli esempi sintetici in `example/unreadable/` hanno una, tre o quattro pagine
+Gli esempi sintetici in `StdForQuality_RAG/documents/unreadable/` hanno una, tre o quattro pagine
 senza testo; il quarto verifica il rifiuto prima della revisione. Simulano
 l'assenza di testo, non l'accuratezza su immagini illeggibili. Poiché il rifiuto
 elimina gli artefatti, le singole coordinate delle quattro aree non sono
@@ -614,3 +614,10 @@ Le prove automatiche in `tests/ingestion/test_unreadable_review.py` e
 anteprima e ripetizione dopo errore. I controlli delle API e l'LLM simulato non
 sostituiscono una prova dell'interfaccia in un browser o una valutazione delle
 risposte di un modello reale.
+
+Il report degli upload controlla anche embedding e indicizzazione per PDF in
+uno SQLite isolato. Ogni cartella `StdForQuality_RAG/results/run-*/` contiene i riepiloghi
+`aggregate_results.txt` e `non_aggregate_results.txt` e i dettagli completi. Le
+run precedenti rimangono conservate. Per evitare chiamate al
+provider embedding usare `--skip-indexing`: le relative metriche verranno
+segnate come non eseguite, non come superate.

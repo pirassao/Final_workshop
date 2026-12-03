@@ -4,7 +4,7 @@ from textwrap import wrap
 
 import pymupdf
 
-OUT = Path(__file__).resolve().parent / 'native_text'
+OUT = Path(__file__).resolve().parent / "documents" / 'native_text'
 
 
 def title(page, value):
