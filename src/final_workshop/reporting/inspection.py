@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from final_workshop.ingestion.config import PipelineConfig
-from final_workshop.ingestion.inspection_schemas import (
+from final_workshop.ingestion.extraction.inspection_schemas import (
     InspectionReport,
     PageInspection,
 )

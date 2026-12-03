@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from final_workshop.ingestion.config import PipelineConfig
-from final_workshop.ingestion.native_schemas import NativeBundle
+from final_workshop.ingestion.extraction.native_schemas import NativeBundle
 from final_workshop.reporting.artifacts import (
     artifact_path,
     dump,

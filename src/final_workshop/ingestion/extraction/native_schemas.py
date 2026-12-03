@@ -5,7 +5,7 @@ from typing import Annotated, Literal, Self
 from pydantic import Field, model_validator
 
 from final_workshop.ingestion.config import NonEmpty, PositiveInt
-from final_workshop.ingestion.inspection_schemas import (
+from final_workshop.ingestion.extraction.inspection_schemas import (
     InspectionReport,
     PageInspection,
 )

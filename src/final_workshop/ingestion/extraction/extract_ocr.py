@@ -13,21 +13,21 @@ from datetime import UTC, datetime
 import pymupdf
 
 from final_workshop.ingestion.config import resolve_path
-from final_workshop.ingestion.extract_native import extract_native_corpus
-from final_workshop.ingestion.inspection import clipped_bbox
+from final_workshop.ingestion.extraction.extract_native import extract_native_corpus
+from final_workshop.ingestion.extraction.inspection import clipped_bbox
 from final_workshop.ingestion.inventory import hash_file
-from final_workshop.ingestion.ocr_backend import (
+from final_workshop.ingestion.extraction.ocr_backend import (
     OcrExecutionError,
     RapidOcrBackend,
     content_key,
     engine_parameters,
     model_manifest,
 )
-from final_workshop.ingestion.ocr_continuity import (
+from final_workshop.ingestion.extraction.ocr_continuity import (
     link_table_continuities,
     raster_table_edges,
 )
-from final_workshop.ingestion.ocr_schemas import (
+from final_workshop.ingestion.extraction.ocr_schemas import (
     OcrAnnotationSet,
     OcrBundle,
     OcrCropResult,

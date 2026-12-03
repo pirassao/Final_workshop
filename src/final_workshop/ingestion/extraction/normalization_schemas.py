@@ -15,7 +15,7 @@ from final_workshop.ingestion.schemas import (
     check_utc,
     hash_json,
 )
-from final_workshop.ingestion.table_schemas import (
+from final_workshop.ingestion.extraction.table_schemas import (
     TableBundle,
     TableNote,
     TableRow,
@@ -151,7 +151,7 @@ class NormalizationBundle(Record):
 
     @model_validator(mode="after")
     def verify_transformation_chain(self) -> Self:
-        from final_workshop.ingestion.normalize import (
+        from final_workshop.ingestion.extraction.normalize import (
             normalization_metrics,
             normalize_records,
         )

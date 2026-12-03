@@ -8,9 +8,9 @@ from pathlib import Path
 from final_workshop.ingestion.config import PipelineConfig, resolve_path
 from final_workshop.ingestion.deduplicate import duplicate_key
 from final_workshop.ingestion.deduplication_schemas import DeduplicationBundle
-from final_workshop.ingestion.extract_tables import markdown_cell
+from final_workshop.ingestion.extraction.extract_tables import markdown_cell
 from final_workshop.ingestion.inventory import check_inventory
-from final_workshop.ingestion.normalization_schemas import NormalizedTable
+from final_workshop.ingestion.extraction.normalization_schemas import NormalizedTable
 from final_workshop.ingestion.quality_schemas import (
     BaselineComparison,
     EvidenceCaseResult,

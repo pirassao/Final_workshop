@@ -9,8 +9,8 @@ import tiktoken
 from tiktoken.core import Encoding
 
 from final_workshop.ingestion.config import ChunkingConfig
-from final_workshop.ingestion.extract_tables import markdown_cell
-from final_workshop.ingestion.normalization_schemas import (
+from final_workshop.ingestion.extraction.extract_tables import markdown_cell
+from final_workshop.ingestion.extraction.normalization_schemas import (
     NormalizationBundle,
     NormalizedTable,
 )
@@ -537,7 +537,7 @@ def build_chunk_records(
     *,
     overlap_trace: list[dict] | None = None,
 ):
-    from final_workshop.ingestion.chunking_schemas import (
+    from final_workshop.ingestion.chunking.schemas import (
         ChunkingIssue,
         ChunkingReport,
     )
@@ -768,7 +768,7 @@ def build_chunk_records(
 
 
 def create_chunking_bundle(source: NormalizationBundle, config: ChunkingConfig):
-    from final_workshop.ingestion.chunking_schemas import ChunkingBundle
+    from final_workshop.ingestion.chunking.schemas import ChunkingBundle
 
     records, report = build_chunk_records(source, config)
     return ChunkingBundle(source=source, config=config, records=records, report=report)

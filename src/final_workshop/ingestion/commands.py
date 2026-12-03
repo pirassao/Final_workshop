@@ -10,9 +10,9 @@ from final_workshop.ingestion.config import (
     load_config,
     resolve_path,
 )
-from final_workshop.ingestion.extract_native import extract_native_corpus
-from final_workshop.ingestion.inspection import inspect_corpus
-from final_workshop.ingestion.inspection_schemas import (
+from final_workshop.ingestion.extraction.extract_native import extract_native_corpus
+from final_workshop.ingestion.extraction.inspection import inspect_corpus
+from final_workshop.ingestion.extraction.inspection_schemas import (
     AnnotationSet,
     InspectionReport,
     PageInspection,
@@ -23,7 +23,7 @@ from final_workshop.ingestion.inventory import (
     check_inventory,
     load_manifest,
 )
-from final_workshop.ingestion.native_schemas import (
+from final_workshop.ingestion.extraction.native_schemas import (
     NativeAnnotationSet,
     NativeBundle,
     NativeExtractionReport,
@@ -227,7 +227,7 @@ def _deduplicate_current(root, config, manifest, **options):
         create_deduplication_bundle,
         load_previous_registry,
     )
-    from final_workshop.ingestion.normalize import normalize_corpus
+    from final_workshop.ingestion.extraction.normalize import normalize_corpus
     from final_workshop.reporting.chunking import save_chunks
     from final_workshop.reporting.deduplication import save_deduplicated
     from final_workshop.reporting.normalization import save_normalized
@@ -270,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
         config = load_config(resolve_path(root, args.config))
         config.resolve_directories(root)
         if args.command == "prepare-ocr":
-            from final_workshop.ingestion.ocr_backend import prepare_models
+            from final_workshop.ingestion.extraction.ocr_backend import prepare_models
 
             prepared = prepare_models(root, config)
             print(
@@ -279,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 0
         if args.command == "validate-ocr":
-            from final_workshop.ingestion.ocr_schemas import OcrBundle
+            from final_workshop.ingestion.extraction.ocr_schemas import OcrBundle
 
             bundle = OcrBundle.model_validate_json(
                 resolve_path(root, args.path).read_text(encoding="utf-8")
@@ -299,7 +299,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 0
         if args.command == "validate-normalized":
-            from final_workshop.ingestion.normalization_schemas import (
+            from final_workshop.ingestion.extraction.normalization_schemas import (
                 NormalizationBundle,
             )
 
@@ -342,7 +342,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[quality-reference] {issue}")
             return 0 if not issues else 1
         if args.command == "validate-chunks":
-            from final_workshop.ingestion.chunking_schemas import ChunkingBundle
+            from final_workshop.ingestion.chunking.schemas import ChunkingBundle
 
             bundle = ChunkingBundle.model_validate_json(
                 resolve_path(root, args.path).read_text(encoding="utf-8")
@@ -355,7 +355,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 0
         if args.command == "validate-tables":
-            from final_workshop.ingestion.table_schemas import TableBundle
+            from final_workshop.ingestion.extraction.table_schemas import TableBundle
 
             bundle = TableBundle.model_validate_json(
                 resolve_path(root, args.path).read_text(encoding="utf-8")
@@ -385,7 +385,7 @@ def main(argv: list[str] | None = None) -> int:
                 "native-extraction-report": NativeExtractionReport,
                 "native-bundle": NativeBundle,
             }
-            from final_workshop.ingestion.ocr_schemas import (
+            from final_workshop.ingestion.extraction.ocr_schemas import (
                 OcrAnnotationSet,
                 OcrBundle,
                 OcrExtractionReport,
@@ -404,7 +404,7 @@ def main(argv: list[str] | None = None) -> int:
                     "ocr-region-result": OcrRegionResult,
                 }
             )
-            from final_workshop.ingestion.table_schemas import (
+            from final_workshop.ingestion.extraction.table_schemas import (
                 TableAnnotationSet,
                 TableBundle,
                 TableCell,
@@ -423,12 +423,12 @@ def main(argv: list[str] | None = None) -> int:
                     "table-result": TableResult,
                 }
             )
-            from final_workshop.ingestion.chunking_schemas import (
+            from final_workshop.ingestion.chunking.schemas import (
                 ChunkingBundle,
                 ChunkingIssue,
                 ChunkingReport,
             )
-            from final_workshop.ingestion.normalization_schemas import (
+            from final_workshop.ingestion.extraction.normalization_schemas import (
                 MetadataOverride,
                 NormalizationAnnotationSet,
                 NormalizationBundle,
@@ -622,7 +622,7 @@ def main(argv: list[str] | None = None) -> int:
                 text = dedup_report(bundle, summary=args.summary)
                 status = bundle.report.status
             elif args.command == "normalize":
-                from final_workshop.ingestion.normalize import normalize_corpus
+                from final_workshop.ingestion.extraction.normalize import normalize_corpus
                 from final_workshop.reporting.normalization import (
                     save_normalized,
                 )
@@ -640,7 +640,7 @@ def main(argv: list[str] | None = None) -> int:
                 from final_workshop.ingestion.chunking import (
                     create_chunking_bundle,
                 )
-                from final_workshop.ingestion.normalize import normalize_corpus
+                from final_workshop.ingestion.extraction.normalize import normalize_corpus
                 from final_workshop.reporting.chunking import (
                     save_chunks,
                 )
@@ -656,7 +656,7 @@ def main(argv: list[str] | None = None) -> int:
                 text = chunk_terminal_report(bundle, summary=args.summary)
                 status = bundle.report.status
             elif args.command == "extract-tables":
-                from final_workshop.ingestion.extract_tables import (
+                from final_workshop.ingestion.extraction.extract_tables import (
                     extract_tables_corpus,
                 )
                 from final_workshop.reporting.tables import save_tables
@@ -671,7 +671,7 @@ def main(argv: list[str] | None = None) -> int:
                 text = table_terminal_report(bundle, summary=args.summary)
                 status = bundle.report.status
             elif args.command == "extract-ocr":
-                from final_workshop.ingestion.extract_ocr import extract_ocr_corpus
+                from final_workshop.ingestion.extraction.extract_ocr import extract_ocr_corpus
                 from final_workshop.reporting.ocr import save_ocr
                 from final_workshop.reporting.ocr import (
                     terminal_report as ocr_terminal_report,

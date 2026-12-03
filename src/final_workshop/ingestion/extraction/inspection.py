@@ -11,7 +11,7 @@ from pathlib import Path
 import pymupdf
 
 from final_workshop.ingestion.config import PipelineConfig, resolve_path
-from final_workshop.ingestion.inspection_schemas import (
+from final_workshop.ingestion.extraction.inspection_schemas import (
     AnnotationSet,
     DuplicateGroup,
     ImageObservation,
@@ -20,7 +20,7 @@ from final_workshop.ingestion.inspection_schemas import (
     RoutingRegion,
 )
 from final_workshop.ingestion.inventory import check_inventory, hash_file
-from final_workshop.ingestion.routing import decide_route
+from final_workshop.ingestion.extraction.routing import decide_route
 from final_workshop.ingestion.schemas import ExpectedDocument, ExpectedManifest
 from final_workshop.reporting.artifacts import artifact_path
 

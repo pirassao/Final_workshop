@@ -5,7 +5,7 @@ from typing import Annotated, Literal, Self
 from pydantic import AwareDatetime, Field, model_validator
 
 from final_workshop.ingestion.config import ChunkingConfig
-from final_workshop.ingestion.normalization_schemas import NormalizationBundle
+from final_workshop.ingestion.extraction.normalization_schemas import NormalizationBundle
 from final_workshop.ingestion.schemas import (
     Record,
     RecordSet,

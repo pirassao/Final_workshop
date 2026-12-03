@@ -5,7 +5,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
 
-from final_workshop.ingestion.ocr_schemas import OcrBundle
+from final_workshop.ingestion.extraction.ocr_schemas import OcrBundle
 from final_workshop.ingestion.schemas import (
     BoundingBox,
     Identifier,
@@ -338,7 +338,7 @@ class TableBundle(Record):
 
     @model_validator(mode="after")
     def preserve_and_resolve(self) -> Self:
-        from final_workshop.ingestion.extract_tables import (
+        from final_workshop.ingestion.extraction.extract_tables import (
             reference_text,
             serialise_table_to_markdown,
             source_atoms,

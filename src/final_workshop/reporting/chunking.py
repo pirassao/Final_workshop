@@ -5,7 +5,7 @@ import html
 import json
 from pathlib import Path
 
-from final_workshop.ingestion.chunking_schemas import ChunkingBundle
+from final_workshop.ingestion.chunking.schemas import ChunkingBundle
 from final_workshop.reporting.artifacts import (
     artifact_path,
     dump,

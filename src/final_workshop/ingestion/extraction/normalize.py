@@ -10,13 +10,13 @@ import unicodedata
 from collections import Counter, defaultdict
 
 from final_workshop.ingestion.config import resolve_path
-from final_workshop.ingestion.extract_tables import (
+from final_workshop.ingestion.extraction.extract_tables import (
     extract_tables_corpus,
     serialise_table_to_markdown,
     source_atoms,
 )
 from final_workshop.ingestion.inventory import hash_file
-from final_workshop.ingestion.normalization_schemas import (
+from final_workshop.ingestion.extraction.normalization_schemas import (
     NormalizationAnnotationSet,
     NormalizationBundle,
     NormalizationReport,
@@ -30,7 +30,7 @@ from final_workshop.ingestion.schemas import (
     RecordSet,
     hash_json,
 )
-from final_workshop.ingestion.table_schemas import TableBundle
+from final_workshop.ingestion.extraction.table_schemas import TableBundle
 
 META_FIELDS = ("topic", "audience", "geographic_scope")
 

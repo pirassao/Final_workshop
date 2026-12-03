@@ -1,6 +1,6 @@
 """Strategia L10.6/L10.7: osservazioni fisiche + evidenze, senza soglia testo."""
 
-from final_workshop.ingestion.inspection_schemas import (
+from final_workshop.ingestion.extraction.inspection_schemas import (
     ExtractionDecision,
     ImageObservation,
 )

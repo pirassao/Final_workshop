@@ -5,8 +5,8 @@ Le linee di griglia usano la stessa morfologia della fase tabelle. Il raccordo
 stessa fonte. La struttura finale delle tabelle rimane nella fase 5.
 """
 
-from final_workshop.ingestion.ocr_backend import content_key
-from final_workshop.ingestion.ocr_schemas import (
+from final_workshop.ingestion.extraction.ocr_backend import content_key
+from final_workshop.ingestion.extraction.ocr_schemas import (
     OcrContinuityCell,
     OcrTableContinuity,
 )

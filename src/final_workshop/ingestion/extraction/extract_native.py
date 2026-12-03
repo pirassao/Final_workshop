@@ -11,9 +11,9 @@ from pathlib import Path
 import pymupdf
 
 from final_workshop.ingestion.config import PipelineConfig, resolve_path
-from final_workshop.ingestion.inspection import inspect_corpus, json_geometry
+from final_workshop.ingestion.extraction.inspection import inspect_corpus, json_geometry
 from final_workshop.ingestion.inventory import hash_file
-from final_workshop.ingestion.native_schemas import (
+from final_workshop.ingestion.extraction.native_schemas import (
     NativeAnnotationSet,
     NativeBundle,
     NativeExtractionReport,

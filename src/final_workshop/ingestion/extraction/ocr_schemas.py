@@ -4,7 +4,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, FiniteFloat, model_validator
 
-from final_workshop.ingestion.native_schemas import NativeBundle
+from final_workshop.ingestion.extraction.native_schemas import NativeBundle
 from final_workshop.ingestion.schemas import (
     BoundingBox,
     Identifier,

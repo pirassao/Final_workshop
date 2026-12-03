@@ -13,14 +13,14 @@ from importlib.metadata import version
 import pymupdf
 
 from final_workshop.ingestion.config import resolve_path
-from final_workshop.ingestion.extract_ocr import (
+from final_workshop.ingestion.extraction.extract_ocr import (
     extract_ocr_corpus,
     render_ocr_crop,
 )
 from final_workshop.ingestion.inventory import hash_file
-from final_workshop.ingestion.ocr_backend import content_key
+from final_workshop.ingestion.extraction.ocr_backend import content_key
 from final_workshop.ingestion.schemas import BoundingBox, Element, RecordSet
-from final_workshop.ingestion.table_schemas import (
+from final_workshop.ingestion.extraction.table_schemas import (
     TableAnnotationSet,
     TableBundle,
     TableCell,

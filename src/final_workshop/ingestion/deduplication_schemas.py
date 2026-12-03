@@ -4,7 +4,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import AwareDatetime, Field, field_validator, model_validator
 
-from final_workshop.ingestion.chunking_schemas import ChunkingBundle
+from final_workshop.ingestion.chunking.schemas import ChunkingBundle
 from final_workshop.ingestion.inventory import FileAlias
 from final_workshop.ingestion.schemas import (
     Identifier,
