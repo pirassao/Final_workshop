@@ -83,6 +83,12 @@ The embedding client does not fall back to `OPENROUTER_API_KEY` or `LLM_API_KEY`
 Set `EMBEDDING_API_KEY` explicitly; if the same OpenRouter token is authorized
 for both APIs, configure it for both settings in `.env`.
 
+The current `.env.example` selects `RAG_INDEX_BACKEND=qdrant`, but the
+application image does not include the local Qdrant executable required by
+that backend. For this Docker setup, explicitly set
+`RAG_INDEX_BACKEND=local` as shown above. The local index persists in the
+`uploads` volume and does not require a separate service.
+
 The chat client requires an OpenAI-compatible chat-completions endpoint with
 JSON-schema response-format support. The case-service API must accept bearer
 authentication and implement the paths and response shapes described in
@@ -248,18 +254,48 @@ docker compose -f compose.dgx.yaml up --build -d
 
 Changing only `.env` does not require an image rebuild, but the container must
 be restarted to read the updated runtime configuration. Changes only to tests
-do not require rebuilding the application image: the [`.dockerignore`](./.dockerignore)
-excludes `tests/` from the image. Run those tests from the WSL project checkout,
-pointing their HTTP client at the running API, for example:
+do not require rebuilding the application image: the runtime image does not
+copy `tests/`. To run the deterministic regression subset inside a disposable
+container on WSL, first build the native AMD64 image:
 
 ```sh
-ASSISTANT_API_URL=http://127.0.0.1:8000 uv run pytest -q tests/
+docker buildx build --platform linux/amd64 --load \
+  -t latentia-assistant:wsl .
 ```
 
-If a golden-set runner is kept outside `tests/`, run that runner from the
-checkout with the same configured app URL. Build a separate test-runner image
-only if you specifically need the test code and its dependencies inside a
-container.
+Then mount tests and fixtures read-only. Pytest is installed only in this
+throwaway container; the application image is unchanged. The dummy LLM key is
+for tests that initialize the app but do not make model requests:
+
+```sh
+docker run --rm --platform linux/amd64 \
+  --env LLM_API_KEY=container-test-only \
+  --mount type=bind,source="$PWD/tests",target=/app/tests,readonly \
+  --mount type=bind,source="$PWD/StdForQuality_RAG",target=/app/StdForQuality_RAG,readonly \
+  --mount type=bind,source="$PWD/.env.example",target=/app/.env.example,readonly \
+  --entrypoint /bin/sh latentia-assistant:wsl \
+  -c 'uv sync --frozen --no-install-project && .venv/bin/pytest -q \
+    tests/clients tests/ingestion \
+    tests/test_llm_intent.py tests/test_llm_evaluation.py \
+    tests/test_operator_interface.py tests/test_orchestrator.py \
+    tests/test_rag_integration.py \
+    tests/test_cases.py::test_cases_endpoint_returns_503_when_service_unavailable'
+```
+
+This deterministic subset passed **114 tests** in the WSL AMD64 container.
+It excludes live chat and case-service tests, which may call external services
+or write persistent records. Run those only against isolated, resettable
+services. Do not run the full suite against production or shared case data.
+On DGX Spark, build and run the test container natively for ARM64 instead;
+this WSL AMD64 result does not validate the ARM64 image or hardware.
+
+To test HTTP behavior against the running application, use the checkout's
+tests with `ASSISTANT_API_URL=http://127.0.0.1:8000`.
+
+On this WSL x86-64 host, the AMD64 application image also started successfully
+and `/health` returned `{"status":"ok"}`. This checks only container startup
+and the local health route; it does not verify external LLM, embedding, or
+case-service connectivity.
 
 ### Local WSL trial
 
