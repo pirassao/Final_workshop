@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "description": "Chunk sintetici per verifiche tecniche di embedding e indicizzazione.",
+  "chunks": [
+    {
+      "chunk_id": "quality-chunk-1",
+      "document_id": "quality-synthetic-document",
+      "pages": [
+        1
+      ],
+      "text": "La biblioteca comunale apre alle nove.",
+      "usage_contract_version": "1.0",
+      "usage_status": "usable_with_checks",
+      "needs_review": false,
+      "reason_codes": [],
+      "warnings": [],
+      "conflicts": []
+    },
+    {
+      "chunk_id": "quality-chunk-2",
+      "document_id": "quality-synthetic-document",
+      "pages": [
+        2
+      ],
+      "text": "La pratica 004217 scade il 30 aprile. Il pagamento non è anticipato.",
+      "usage_contract_version": "1.0",
+      "usage_status": "usable_with_checks",
+      "needs_review": false,
+      "reason_codes": [],
+      "warnings": [],
+      "conflicts": []
+    },
+    {
+      "chunk_id": "quality-chunk-3",
+      "document_id": "quality-synthetic-document",
+      "pages": [
+        3
+      ],
+      "text": "Per la domanda: 1. Compilare il modulo. 2. Firmare. 3. Conservare la ricevuta.",
+      "usage_contract_version": "1.0",
+      "usage_status": "usable_with_checks",
+      "needs_review": false,
+      "reason_codes": [],
+      "warnings": [],
+      "conflicts": []
+    },
+    {
+      "chunk_id": "quality-chunk-4",
+      "document_id": "quality-synthetic-document",
+      "pages": [
+        4
+      ],
+      "text": "| Giorno | Apertura |\n| Lunedì | 09:00 |\n| Martedì | 10:00 |",
+      "usage_contract_version": "1.0",
+      "usage_status": "usable_with_checks",
+      "needs_review": false,
+      "reason_codes": [],
+      "warnings": [],
+      "conflicts": []
+    },
+    {
+      "chunk_id": "quality-chunk-5",
+      "document_id": "quality-synthetic-document",
+      "pages": [
+        5
+      ],
+      "text": "Città, perché, più: informazioni sull’accessibilità e sull’università.",
+      "usage_contract_version": "1.0",
+      "usage_status": "usable_with_checks",
+      "needs_review": false,
+      "reason_codes": [],
+      "warnings": [],
+      "conflicts": []
+    },
+    {
+      "chunk_id": "quality-chunk-6",
+      "document_id": "quality-synthetic-document",
+      "pages": [
+        6
+      ],
+      "text": "Ingresso libero.",
+      "usage_contract_version": "1.0",
+      "usage_status": "usable_with_checks",
+      "needs_review": false,
+      "reason_codes": [],
+      "warnings": [],
+      "conflicts": []
+    },
+    {
+      "chunk_id": "quality-chunk-7",
+      "document_id": "quality-synthetic-document",
+      "pages": [
+        7
+      ],
+      "text": "Il personale registra la richiesta e verifica i documenti prima di comunicare una data. La conferma della visita non significa che l’intervento sia stato completato. Il personale registra la richiesta e verifica i documenti prima di comunicare una data. La conferma della visita non significa che l’intervento sia stato completato. Il personale registra la richiesta e verifica i documenti prima di comunicare una data. La conferma della visita non significa che l’intervento sia stato completato. Il personale registra la richiesta e verifica i documenti prima di comunicare una data. La conferma della visita non significa che l’intervento sia stato completato. Il personale registra la richiesta e verifica i documenti prima di comunicare una data. La conferma della visita non significa che l’intervento sia stato completato. Il personale registra la richiesta e verifica i documenti prima di comunicare una data. La conferma della visita non significa che l’intervento sia stato completato. Il personale registra la richiesta e verifica i documenti prima di comunicare una data. La conferma della visita non significa che l’intervento sia stato completato. Il personale registra la richiesta e verifica i documenti prima di comunicare una data. La conferma della visita non significa che l’intervento sia stato completato. ",
+      "usage_contract_version": "1.0",
+      "usage_status": "usable_with_checks",
+      "needs_review": false,
+      "reason_codes": [],
+      "warnings": [],
+      "conflicts": []
+    },
+    {
+      "chunk_id": "quality-chunk-8",
+      "document_id": "quality-synthetic-document",
+      "pages": [
+        8
+      ],
+      "text": "La tabella originale contiene un valore non verificato: controllare la pagina.",
+      "usage_contract_version": "1.0",
+      "usage_status": "review_required",
+      "needs_review": true,
+      "reason_codes": [
+        "table_structure_unverified"
+      ],
+      "warnings": [
+        "Verificare il valore nel documento originale."
+      ],
+      "conflicts": []
+    }
+  ]
+}

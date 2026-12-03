@@ -17,7 +17,7 @@ def load_result(service, result):
 
 def test_real_table_preserves_rows_and_does_not_duplicate(tmp_path):
     service = UploadIngestion(tmp_path / 'store', root=ROOT)
-    result = service.ingest_document(ROOT / 'example/native_tables/02_tabella_digitale.pdf')
+    result = service.ingest_document(ROOT / 'StdForQuality_RAG/documents/native_tables/02_tabella_digitale.pdf')
     pages, chunks = load_result(service, result)
     table = pages[0]['tables'][0]
     assert table['status'] == 'structured'
@@ -35,7 +35,7 @@ def test_real_table_preserves_rows_and_does_not_duplicate(tmp_path):
 
 
 def test_grouping_notes_and_long_rows():
-    with pymupdf.open(ROOT / 'example/native_tables/02_tabella_digitale.pdf') as pdf:
+    with pymupdf.open(ROOT / 'StdForQuality_RAG/documents/native_tables/02_tabella_digitale.pdf') as pdf:
         page = pdf[0]
         native = [{'text': b[4].strip(), 'bbox': list(b[:4]), 'method': 'native'} for b in page.get_text('blocks') if b[4].strip()]
         native.append({'text': 'Note: Times start at registration.', 'bbox': [55, 270, 250, 280], 'method': 'native'})
@@ -95,13 +95,13 @@ def test_two_tables_on_one_page(tmp_path):
 
 def test_examples_empty_cells_and_borderless(tmp_path):
     service = UploadIngestion(tmp_path / 'store', root=ROOT)
-    empty = service.ingest_document(ROOT / 'example/native_tables/06_tabella_celle_vuote.pdf')
+    empty = service.ingest_document(ROOT / 'StdForQuality_RAG/documents/native_tables/06_tabella_celle_vuote.pdf')
     pages, chunks = load_result(service, empty)
     text = next(c['text'] for c in chunks if c['type'] == 'table')
     assert '| CASE-102 | South block |  | Reported |' in text
     assert '| CASE-103 |  | 18 June | Pending |' in text
     assert pages[0]['tables'][0]['strategy'] == 'lines'
-    borderless = service.ingest_document(ROOT / 'example/native_tables/05_tabella_senza_bordi_verticali.pdf')
+    borderless = service.ingest_document(ROOT / 'StdForQuality_RAG/documents/native_tables/05_tabella_senza_bordi_verticali.pdf')
     pages, chunks = load_result(service, borderless)
     table = pages[0]['tables'][0]
     text = next(c['text'] for c in chunks if c['type'] == 'table')
@@ -130,7 +130,7 @@ def test_text_alignment_without_table_lines_is_not_certified(tmp_path):
 
 
 def test_image_over_blank_cell_requires_review():
-    with pymupdf.open(ROOT / 'example/native_tables/06_tabella_celle_vuote.pdf') as pdf:
+    with pymupdf.open(ROOT / 'StdForQuality_RAG/documents/native_tables/06_tabella_celle_vuote.pdf') as pdf:
         page = pdf[0]
         native = [{'text': b[4].strip(), 'bbox': list(b[:4]), 'method': 'native'} for b in page.get_text('blocks') if b[4].strip()]
         class PageWithImage:
@@ -167,7 +167,7 @@ def test_merged_cells_require_review(tmp_path):
 
 def test_long_table_conflicts_remain_with_chunks_and_original_values(tmp_path):
     service = UploadIngestion(tmp_path / 'store', root=ROOT)
-    result = service.ingest_document(ROOT / 'example/native_tables/08_tabella_lunga_multipagina.pdf')
+    result = service.ingest_document(ROOT / 'StdForQuality_RAG/documents/native_tables/08_tabella_lunga_multipagina.pdf')
     pages, chunks = load_result(service, result)
     assert result['status'] == 'needs_review'
     assert len(pages) == 3
@@ -185,7 +185,7 @@ def test_long_table_conflicts_remain_with_chunks_and_original_values(tmp_path):
 
 
 def test_disagreement_with_missing_native_word_is_not_published():
-    with pymupdf.open(ROOT / 'example/native_tables/08_tabella_lunga_multipagina.pdf') as pdf:
+    with pymupdf.open(ROOT / 'StdForQuality_RAG/documents/native_tables/08_tabella_lunga_multipagina.pdf') as pdf:
         page = pdf[0]
         native = [{'text': b[4].strip(), 'bbox': list(b[:4]), 'method': 'native'} for b in page.get_text('blocks') if b[4].strip()]
         class PageMissingWord:
@@ -207,7 +207,7 @@ def test_disagreement_with_missing_native_word_is_not_published():
 
 
 def test_significant_conflict_is_never_silently_discarded():
-    with pymupdf.open(ROOT / 'example/native_tables/08_tabella_lunga_multipagina.pdf') as pdf:
+    with pymupdf.open(ROOT / 'StdForQuality_RAG/documents/native_tables/08_tabella_lunga_multipagina.pdf') as pdf:
         page = pdf[0]
         native = [{'text': b[4].strip(), 'bbox': list(b[:4]), 'method': 'native'} for b in page.get_text('blocks') if b[4].strip()]
         class AlternateTable:
@@ -239,7 +239,7 @@ def test_significant_conflict_is_never_silently_discarded():
 
 def test_ambiguous_table_isolated_as_unstructured(tmp_path):
     service = UploadIngestion(tmp_path / 'store', root=ROOT)
-    result = service.ingest_document(ROOT / 'example/native_tables/11_tabella_matrice_senza_bordi.pdf')
+    result = service.ingest_document(ROOT / 'StdForQuality_RAG/documents/native_tables/11_tabella_matrice_senza_bordi.pdf')
     pages, chunks = load_result(service, result)
     assert any(t['status'] == 'needs_review' for t in pages[0]['tables'])
     table_chunks = [c for c in chunks if c['type'] == 'unstructured_table']
@@ -255,7 +255,7 @@ def test_ambiguous_table_isolated_as_unstructured(tmp_path):
 def test_conflicts_and_unaffected_rows_have_separate_usage_states(tmp_path):
     from final_workshop.ingestion.uploads import chunk_usage
     service = UploadIngestion(tmp_path / 'store', root=ROOT)
-    result = service.ingest_document(ROOT / 'example/native_tables/08_tabella_lunga_multipagina.pdf')
+    result = service.ingest_document(ROOT / 'StdForQuality_RAG/documents/native_tables/08_tabella_lunga_multipagina.pdf')
     pages, chunks = load_result(service, result)
     table_chunks = [c for c in chunks if c['type'] == 'table' and c['pages'] == [1]]
     conflict = next(c for c in table_chunks if c['conflicts'])

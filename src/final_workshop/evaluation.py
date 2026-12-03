@@ -54,12 +54,14 @@ class IntentCase(BaseModel):
 class ExpectedCitation(BaseModel):
     document_id: str
     page: int = Field(ge=1)
+    document_name: str | None = None
 
 
 class CitationPassage(BaseModel):
     document_id: str
     page: int = Field(ge=1)
     text: str
+    document_name: str | None = None
     usage_status: str = "usable_with_checks"
     warnings: list[str] = Field(default_factory=list)
     reason_codes: list[str] = Field(default_factory=list)
@@ -73,6 +75,7 @@ class CitationPassage(BaseModel):
             warnings=tuple(self.warnings),
             usage_status=self.usage_status,
             reason_codes=tuple(self.reason_codes),
+            document_name=self.document_name,
         )
 
 
@@ -394,11 +397,20 @@ def _run_citation_trials(
                 error = f"{type(exc).__name__}: {str(exc)[:500]}"
             elapsed_ms = round((time.perf_counter() - started) * 1000, 1)
             citations = [
-                {"document_id": citation["document_id"], "page": citation["page"]}
+                {
+                    "document_id": citation["document_id"],
+                    "page": citation["page"],
+                    **(
+                        {"document_name": citation["document_name"]}
+                        if citation.get("document_name")
+                        else {}
+                    ),
+                }
                 for citation in orchestrator.citations
             ]
             expected_citations = [
-                citation.model_dump() for citation in case.expected_citations
+                citation.model_dump(exclude_none=True)
+                for citation in case.expected_citations
             ]
             expected_keys = sorted(
                 _citation_key(item["document_id"], item["page"])
@@ -407,6 +419,19 @@ def _run_citation_trials(
             actual_keys = sorted(
                 _citation_key(item["document_id"], item["page"])
                 for item in citations
+            )
+            expected_names_match = all(
+                not expected.get("document_name")
+                or any(
+                    _citation_key(actual["document_id"], actual["page"])
+                    == _citation_key(
+                        expected["document_id"], expected["page"]
+                    )
+                    and actual.get("document_name", "").strip().casefold()
+                    == expected["document_name"].strip().casefold()
+                    for actual in citations
+                )
+                for expected in expected_citations
             )
             trials.append({
                 "case_id": case.case_id,
@@ -418,7 +443,7 @@ def _run_citation_trials(
                 "expected_citations": expected_citations,
                 "citation_metadata": citations,
                 "citation_metadata_matches_expected": (
-                    actual_keys == expected_keys
+                    actual_keys == expected_keys and expected_names_match
                 ),
                 "answer": answer,
                 "elapsed_ms": elapsed_ms,

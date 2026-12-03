@@ -23,7 +23,7 @@ def load(service, result):
 ])
 def test_original_text_not_misclassified(tmp_path, name, phrases):
     service = UploadIngestion(tmp_path / 'store', root=ROOT)
-    result = service.ingest_document(ROOT / 'example/native_text' / name)
+    result = service.ingest_document(ROOT / 'StdForQuality_RAG/documents/native_text' / name)
     pages, chunks, report = load(service, result)
     assert result['status'] == 'completed'
     assert chunks and all(c['type'] == 'text' and c['usage_status'] == 'usable_with_checks' for c in chunks)

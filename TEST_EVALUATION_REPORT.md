@@ -264,6 +264,12 @@ synthetic evidence—not human policy-owner approval or a real-policy quality
 score. A policy owner should independently review real document excerpts
 before these ratings are used as a gate.
 
+The citation answers were generated before merging `origin/main`, which
+updates the policy prompt to use document display names instead of internal
+document IDs. Treat these citation scores as a historical baseline for the
+previous prompt and rerun the citation suite after the merge to measure the
+current prompt. The intent prompt did not change in that merge.
+
 The captured Qwen run is in the local, ignored file
 `output/llm-evaluation-20261203T215106.382616Z.json`. Recalculate metrics after
 editing reviewer fields with:

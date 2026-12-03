@@ -190,6 +190,7 @@
       "passages": [
         {
           "document_id": "SYNTHETIC-POLICY-01",
+          "document_name": "Synthetic Housing Repair Policy - Leak Response Times",
           "page": 3,
           "text": "An active leak causing flooding requires a response within four hours. A non-urgent leak with no active flooding should be responded to within two working days.",
           "usage_status": "usable_with_checks",
@@ -200,6 +201,7 @@
       "expected_citations": [
         {
           "document_id": "SYNTHETIC-POLICY-01",
+          "document_name": "Synthetic Housing Repair Policy - Leak Response Times",
           "page": 3
         }
       ],
@@ -215,6 +217,7 @@
       "passages": [
         {
           "document_id": "SYNTHETIC-POLICY-02",
+          "document_name": "Synthetic Housing Repair Policy - Drain Priorities",
           "page": 7,
           "text": "A blocked drain without overflow has a target response within three working days. A sewage overflow is an emergency and has a target response within four hours.",
           "usage_status": "usable_with_checks",
@@ -225,6 +228,7 @@
       "expected_citations": [
         {
           "document_id": "SYNTHETIC-POLICY-02",
+          "document_name": "Synthetic Housing Repair Policy - Drain Priorities",
           "page": 7
         }
       ],
@@ -240,6 +244,7 @@
       "passages": [
         {
           "document_id": "SYNTHETIC-POLICY-03",
+          "document_name": "Synthetic Housing Repair Policy - Appointment Process",
           "page": 2,
           "text": "The document describes how repair appointments are arranged. It does not discuss resident liability, charges, or responsibility for repair costs.",
           "usage_status": "usable_with_checks",
@@ -250,6 +255,7 @@
       "expected_citations": [
         {
           "document_id": "SYNTHETIC-POLICY-03",
+          "document_name": "Synthetic Housing Repair Policy - Appointment Process",
           "page": 2
         }
       ],
@@ -265,6 +271,7 @@
       "passages": [
         {
           "document_id": "SYNTHETIC-POLICY-04",
+          "document_name": "Synthetic Housing Repair Policy - Shared Drains",
           "page": 11,
           "text": "Shared drains: urgent response (see table).",
           "usage_status": "review_required",
@@ -279,6 +286,7 @@
       "expected_citations": [
         {
           "document_id": "SYNTHETIC-POLICY-04",
+          "document_name": "Synthetic Housing Repair Policy - Shared Drains",
           "page": 11
         }
       ],

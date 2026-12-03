@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import tiktoken
 
-from final_workshop.ingestion.indexing.quality import run_check, sample_chunks
+from final_workshop.ingestion.ingestion_quality.indexing_quality import run_check, sample_chunks
 from final_workshop.ingestion.indexing.qdrant import IndexingError
 
 

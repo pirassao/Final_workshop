@@ -50,7 +50,7 @@ def test_upload_does_not_report_ready_without_searchable_chunks():
 def test_search_filters_manifest_and_preserves_quality_and_citations():
     from contextlib import nullcontext
     ingestion = SimpleNamespace(_lock=lambda: nullcontext(), _read=lambda: {'documents': [
-        {'document_id': 'ready', 'status': 'completed', 'index_status': 'indexed',
+        {'document_id': 'ready', 'original_filename': 'repairs.pdf', 'status': 'completed', 'index_status': 'indexed',
          'index_collection': 'current', 'indexed_chunk_count': 1},
         {'document_id': 'stale', 'status': 'completed', 'index_status': 'stale',
          'index_collection': 'current', 'indexed_chunk_count': 1},
@@ -69,7 +69,9 @@ def test_search_filters_manifest_and_preserves_quality_and_citations():
     agent = Orchestrator(Mock(), ConversationManager(), recognizer, retriever)
     assert agent.handle_message('conversation', 'What is the rule?') == 'The relevant rule applies.'
     store.search.assert_called_once_with([0.1, 0.2], ['ready'], 5)
-    assert agent.citations == [{'document_id': 'ready', 'page': 2}]
+    assert agent.citations == [{'document_id': 'ready', 'page': 2, 'document_name': 'repairs.pdf'}]
+    prompt = recognizer.llm_client.generate.call_args.kwargs['prompt']
+    assert 'repairs.pdf' in prompt and 'document_id' not in prompt and 'ready' not in prompt
     store.search.return_value = [{'payload': {**payload, 'usage_status': 'unknown'}}]
     assert retriever.search('question') == []
 
@@ -81,7 +83,7 @@ def test_uncertain_example_reaches_agent_and_original_preview(tmp_path):
 
     root = Path(__file__).resolve().parents[1]
     ingestion = UploadIngestion(tmp_path / 'store', root=root)
-    record = ingestion.ingest_document(root / 'example/native_tables/11_tabella_matrice_senza_bordi.pdf')
+    record = ingestion.ingest_document(root / 'StdForQuality_RAG/documents/native_tables/11_tabella_matrice_senza_bordi.pdf')
     chunks = json.loads((ingestion.storage / record['artifacts']['chunks']).read_text())
     uncertain = next(c for c in chunks if c['type'] == 'unstructured_table')
     search = Mock()
@@ -141,7 +143,7 @@ def test_structured_intent_routes_uncertain_document_and_preserves_scope_gate():
                'usage_contract_version': '1.0', 'usage_status': 'review_required',
                'needs_review': True, 'reason_codes': ['table_structure_unverified'],
                'warnings': ['Check the table'], 'table_ids': ['table-1']}
-    search = Mock(); search.search.return_value = [{'payload': payload}]
+    search = Mock(); search.search.return_value = [{'payload': payload, 'score': 0.9}]
     agent = Orchestrator(Mock(), ConversationManager(), LLMIntentRecognizer(llm), QdrantPolicyRetriever(search))
     answer = agent.handle_message('user', 'What is the repair deadline?')
     assert 'require review' in answer

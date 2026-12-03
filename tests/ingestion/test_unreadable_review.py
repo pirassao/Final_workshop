@@ -54,7 +54,7 @@ def test_unreadable_area_decisions_and_manual_retrieval(tmp_path):
         assert 'Operator description: Opening times' in payload['text']
         assert 'Operator transcription: Monday: 9:00' in payload['text']
         search = Mock()
-        search.search.return_value = [{'payload': payload}]
+        search.search.return_value = [{'payload': payload, 'score': 0.9}]
         retrieved = QdrantPolicyRetriever(search).search('opening times')
         assert retrieved[0].region_id == region and 'operator_supplied_content' in retrieved[0].reason_codes
         assert client.get(url + '/regions').json()['regions'][0]['review']['decision'] == 'needed'
@@ -85,7 +85,7 @@ def test_ocr_failure_creates_reviewable_image_area(tmp_path, monkeypatch):
     monkeypatch.setattr(uploads, 'model_manifest', lambda *args: {})
     monkeypatch.setattr(uploads, 'RapidOcrBackend', BrokenOCR)
     ingestion = UploadIngestion(tmp_path / 'store', root=ROOT)
-    record = ingestion.ingest_document(ROOT / 'example/scanner_text/01_testo_semplice.pdf')
+    record = ingestion.ingest_document(ROOT / 'StdForQuality_RAG/documents/scanner_text/01_testo_semplice.pdf')
     assert record['status'] == 'needs_review'
     from final_workshop.ingestion.reviews import regions_for
     areas = regions_for(ingestion, record)

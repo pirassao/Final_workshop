@@ -3,7 +3,7 @@ from pathlib import Path
 import pymupdf
 from generate_table_examples import grid
 
-OUT = Path(__file__).resolve().parent / 'native_tables'
+OUT = Path(__file__).resolve().parent / "documents" / 'native_tables'
 
 
 def main():

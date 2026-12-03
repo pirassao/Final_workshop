@@ -15,6 +15,22 @@ uv run --frozen python -m final_workshop.ingest export
 
 Il primo uso di `cl100k_base` può scaricare il vocabolario del tokenizer. Cambiare versione del runtime OCR può invalidare le revisioni legate alla cache: verificare i report prima di accettare un export.
 
+## Qualità dei PDF di esempio
+
+I PDF e i riferimenti per la qualità si trovano in `StdForQuality_RAG/`. Gli
+strumenti sono in `src/final_workshop/ingestion/ingestion_quality/`; per
+generare il report unico di ingestion e retrieval eseguire:
+
+```sh
+uv run --frozen python -m final_workshop.ingestion.ingestion_quality.upload_quality
+```
+
+Ogni esecuzione crea una cartella `StdForQuality_RAG/results/run-*/` con i
+due riepiloghi aggregato e per PDF/domanda e i dettagli completi; le run precedenti
+sono conservate. La verifica usa il server Qdrant separato `QDRANT_TEST_URL` e il
+servizio embedding configurati in `.env`; `--skip-indexing` evita la chiamata e
+segna i controlli relativi come non eseguiti. Dettagli in `StdForQuality_RAG/README.md`.
+
 ## Ingestion dei PDF caricati
 
 Il percorso per gli upload è separato dalla baseline annotata. Conserva gli originali e un manifest aggiornato in `work/uploads/` (directory configurabile), estrae testo nativo e OCR e produce chunk per pagina. La sola ingestion non crea embedding: la fase di indicizzazione è separata e l’endpoint la avvia dopo l’ingestion.
@@ -71,17 +87,7 @@ La pipeline upload è organizzata in `ingestion/extraction`, `ingestion/chunking
 
 .env è ignorato nel branch corrente; eventuali credenziali presenti nella storia Git richiedono rotazione. Non inserire segreti in `.env.example`.
 
-Configurare nello stesso `.env` l'endpoint e il modello embedding. Per impostazione predefinita `RAG_INDEX_BACKEND=local` usa un archivio SQLite in `work/uploads/vectors.sqlite3`, senza Docker o server vettoriali. Per usare successivamente Qdrant impostare `RAG_INDEX_BACKEND=qdrant` e configurare `QDRANT_URL`, `QDRANT_COLLECTION`, `QDRANT_TIMEOUT_SECONDS` e l'eventuale `QDRANT_API_KEY`. Per avviare Qdrant con Docker, solo se si sceglie quel backend:
-
-```sh
-docker compose -f compose.qdrant.yaml up -d
-```
-
-Lo storage Qdrant è in `work/qdrant/`. Dalla radice del progetto, una volta elaborato un PDF con `final_workshop.ingestion.uploads`, indicizzarlo con:
-
-```sh
-uv run --frozen python -m final_workshop.ingestion.indexing.service --storage work/uploads doc-IDENTIFICATIVO
-```
+Configurare nello stesso `.env` l'endpoint e il modello embedding. L'indice operativo predefinito è Qdrant locale (`RAG_INDEX_BACKEND=qdrant`, `QDRANT_URL=http://127.0.0.1:6333`). All'avvio dell'interfaccia il server locale viene avviato automaticamente se necessario; il suo storage è `work/qdrant-local/operational`. Per i test viene usata una seconda istanza separata su `127.0.0.1:6343`, avviata automaticamente dalla run. Entrambe richiedono il binario `work/qdrant-local/bin/qdrant`; istruzioni in `StdForQuality_RAG/README.md`. La precedente opzione SQLite resta disponibile con `RAG_INDEX_BACKEND=local`, ma i suoi vettori non vengono trasferiti automaticamente a Qdrant.
 
 In Python, `DocumentIndexer.from_env_file('work/uploads', root=Path.cwd())` espone `index_document(document_id)` e `ingest_and_index(pdf_path, original_filename)`. Il manifest distingue `index_status`: `not_indexed`, `indexing`, `indexed`, `stale` e `failed`. Rielaborare l'originale rende l'indice `stale` finché non viene aggiornato. `is_indexed_for_current_configuration(record)` controlla stato e collection correnti; `indexed` non sostituisce una verifica di disponibilità del servizio o un test di ricerca. L'indice conserva testo, pagine e campi di incertezza anche per chunk da revisionare.
 
@@ -126,3 +132,5 @@ uv run --frozen python -m final_workshop.ingestion.indexing.manage remove doc-ID
 La rimozione agisce sulla collection configurata; se il documento risulta
 indicizzato in un'altra collection, ripristinare la configurazione originale.
 Un errore marca il documento non ricercabile e la rimozione può essere ritentata.
+
+Il retrieval esclude i risultati con similarità coseno inferiore a `RAG_SIMILARITY_THRESHOLD` (default 0.50). La soglia è iniziale, non calibrata, e può escludere fonti utili; è configurabile in `.env` e viene applicata anche ai test di qualità.

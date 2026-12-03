@@ -67,7 +67,7 @@ def test_ingest_index_duplicate_and_reprocess(tmp_path):
 def test_preserves_conflicts_and_uncertainty(tmp_path):
     ingestion = UploadIngestion(tmp_path / 'store', root=ROOT)
     indexer = DocumentIndexer(ingestion, FakeEmbedding(), FakeStore())
-    record = indexer.ingest_and_index(ROOT / 'example/native_tables/08_tabella_lunga_multipagina.pdf')
+    record = indexer.ingest_and_index(ROOT / 'StdForQuality_RAG/documents/native_tables/08_tabella_lunga_multipagina.pdf')
     points = indexer.store.documents[record['document_id']]
     affected = next(p['payload'] for p in points if p['payload'].get('conflicts'))
     assert affected['usage_status'] == 'review_required'

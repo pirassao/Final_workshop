@@ -2,7 +2,7 @@
 from pathlib import Path
 import pymupdf
 
-HERE = Path(__file__).resolve().parent / "native_tables"
+HERE = Path(__file__).resolve().parent / "documents" / "native_tables"
 
 
 def title(page, value, subtitle='Synthetic data for ingestion testing.'):

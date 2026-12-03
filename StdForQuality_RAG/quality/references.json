@@ -2,7 +2,7 @@
   "version": "1.0",
   "documents": [
     {
-      "path": "example/native_text/01_testo_digitale.pdf",
+      "path": "StdForQuality_RAG/documents/native_text/01_testo_digitale.pdf",
       "category": "native_text",
       "sha256": "6db61e31887e7328082c4f5ef942a8f65aaf90d6141297b0f74d69863397e25a",
       "pages": 1,
@@ -18,7 +18,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_text/02_elenchi_puntati_e_numerati.pdf",
+      "path": "StdForQuality_RAG/documents/native_text/02_elenchi_puntati_e_numerati.pdf",
       "category": "native_text",
       "sha256": "c09083f0d2ae17502fce47a37b7ed68cc3df467a89f4ef20d8f2b5a83d9e843d",
       "pages": 1,
@@ -34,7 +34,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_text/03_testo_lungo_multipagina.pdf",
+      "path": "StdForQuality_RAG/documents/native_text/03_testo_lungo_multipagina.pdf",
       "category": "native_text",
       "sha256": "1b6c5e6d6007c51fcbcdebe79670c81e5e13b0f0bd2fa70e6a08e1e8c4b1cb63",
       "pages": 3,
@@ -50,7 +50,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_text/04_numeri_date_negazioni.pdf",
+      "path": "StdForQuality_RAG/documents/native_text/04_numeri_date_negazioni.pdf",
       "category": "native_text",
       "sha256": "fc5289d5a27e1997c638474d7ccc2081212d8fe8044287eef2923af93d7dde34",
       "pages": 1,
@@ -78,7 +78,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_text/05_testo_due_colonne.pdf",
+      "path": "StdForQuality_RAG/documents/native_text/05_testo_due_colonne.pdf",
       "category": "native_text",
       "sha256": "665f4968080dbc7534d3f4d9eca0bd9529ba8fdd68a0fe172d4c04e8c72eb740",
       "pages": 1,
@@ -108,7 +108,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_text/06_titoli_paragrafi_eccezioni.pdf",
+      "path": "StdForQuality_RAG/documents/native_text/06_titoli_paragrafi_eccezioni.pdf",
       "category": "native_text",
       "sha256": "d85ce0fd6e2d93e94d0fb19f278ef50a22c311cf7132466dc9e639cae0362436",
       "pages": 1,
@@ -132,7 +132,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_text/07_pagine_con_testo_breve.pdf",
+      "path": "StdForQuality_RAG/documents/native_text/07_pagine_con_testo_breve.pdf",
       "category": "native_text",
       "sha256": "85e5373e1df8287de092bd07b83092a2c27b6f6daced3a7c5ced699928f0b343",
       "pages": 2,
@@ -148,7 +148,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_tables/02_tabella_digitale.pdf",
+      "path": "StdForQuality_RAG/documents/native_tables/02_tabella_digitale.pdf",
       "category": "native_tables",
       "sha256": "18b88f4893af97c902e1135a772f4a5d9e0764981ef205cd5646af51a17ddf48",
       "pages": 1,
@@ -187,7 +187,7 @@
       "unreadable_regions": []
     },
     {
-      "path": "example/native_tables/03_scansione_e_tabella_foto_simulata.pdf",
+      "path": "StdForQuality_RAG/documents/native_tables/03_scansione_e_tabella_foto_simulata.pdf",
       "category": "native_tables",
       "sha256": "d919363f0b30710868eddc466ec6c18bd88f7ff2b865379932bf8d29732f0b56",
       "pages": 2,
@@ -225,7 +225,7 @@
       "notes": "Contiene scansione e tabella raster simulata."
     },
     {
-      "path": "example/native_tables/04_tabella_breve_con_nota.pdf",
+      "path": "StdForQuality_RAG/documents/native_tables/04_tabella_breve_con_nota.pdf",
       "category": "native_tables",
       "sha256": "291e17af493c09a097f6fb783fed093f05c0686aab89e05ea1fb9effac828849",
       "pages": 1,
@@ -267,7 +267,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_tables/05_tabella_senza_bordi_verticali.pdf",
+      "path": "StdForQuality_RAG/documents/native_tables/05_tabella_senza_bordi_verticali.pdf",
       "category": "native_tables",
       "sha256": "19d7dc344343aef034e9484c9e4ae2db608b8ae0d6e696eac23f78900ee3e3f0",
       "pages": 1,
@@ -307,7 +307,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_tables/06_tabella_celle_vuote.pdf",
+      "path": "StdForQuality_RAG/documents/native_tables/06_tabella_celle_vuote.pdf",
       "category": "native_tables",
       "sha256": "829ab716e967ad8fcea1855fb6e73327797da84df198ba1b40b013121c6de3b1",
       "pages": 1,
@@ -347,7 +347,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_tables/07_due_tabelle_con_testo.pdf",
+      "path": "StdForQuality_RAG/documents/native_tables/07_due_tabelle_con_testo.pdf",
       "category": "native_tables",
       "sha256": "982d32fc77a36f179c2f94753942989cb9b2a544c8210e9fa6f8d717eb2eeacb",
       "pages": 1,
@@ -410,7 +410,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_tables/08_tabella_lunga_multipagina.pdf",
+      "path": "StdForQuality_RAG/documents/native_tables/08_tabella_lunga_multipagina.pdf",
       "category": "native_tables",
       "sha256": "e569f96a8a5da80d210dba7c63d12351fdfc94a01a036f309e606c22172a135c",
       "pages": 3,
@@ -504,7 +504,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_tables/09_testo_nativo_e_tabella_celle_vuote.pdf",
+      "path": "StdForQuality_RAG/documents/native_tables/09_testo_nativo_e_tabella_celle_vuote.pdf",
       "category": "native_tables",
       "sha256": "de0b559617d0b453fc49d84fa41dc9ba983292e0464dbc73059bd6331dc8c280",
       "pages": 1,
@@ -544,7 +544,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_tables/10_tabella_fattura_griglia.pdf",
+      "path": "StdForQuality_RAG/documents/native_tables/10_tabella_fattura_griglia.pdf",
       "category": "native_tables",
       "sha256": "31569846ac69505bd36badadaaeb5b5aff5ce5660a83bc1f3d7def284f26d79b",
       "pages": 1,
@@ -586,7 +586,7 @@
       "notes": ""
     },
     {
-      "path": "example/native_tables/11_tabella_matrice_senza_bordi.pdf",
+      "path": "StdForQuality_RAG/documents/native_tables/11_tabella_matrice_senza_bordi.pdf",
       "category": "native_tables",
       "sha256": "8b8a6d52c9fcc6c66e38b5fe8ff89e0bc725d93567ea19e48a41854e2fb06536",
       "pages": 1,
@@ -626,7 +626,7 @@
       "notes": ""
     },
     {
-      "path": "example/scanner_text/01_testo_semplice.pdf",
+      "path": "StdForQuality_RAG/documents/scanner_text/01_testo_semplice.pdf",
       "category": "scanner_text",
       "sha256": "1ee56f1c8d766e4773a7cf7c2fbc7b9ea9ae55195f5d60379b788c8eb5771424",
       "pages": 1,
@@ -642,7 +642,7 @@
       "notes": ""
     },
     {
-      "path": "example/scanner_text/02_elenchi.pdf",
+      "path": "StdForQuality_RAG/documents/scanner_text/02_elenchi.pdf",
       "category": "scanner_text",
       "sha256": "e85eb3606857bd398c03b9ff26c194402dc78ae9b1e9dd5c2451589ed19bc1c6",
       "pages": 1,
@@ -662,7 +662,7 @@
       "notes": ""
     },
     {
-      "path": "example/scanner_text/03_date_numeri_negazioni.pdf",
+      "path": "StdForQuality_RAG/documents/scanner_text/03_date_numeri_negazioni.pdf",
       "category": "scanner_text",
       "sha256": "330db98c33cc6350ef0fa52a16f89f15534dffec2f2003bd908645835d857beb",
       "pages": 1,
@@ -690,7 +690,7 @@
       "notes": ""
     },
     {
-      "path": "example/table_foto/01_orari.pdf",
+      "path": "StdForQuality_RAG/documents/table_foto/01_orari.pdf",
       "category": "table_foto",
       "sha256": "386b1d522ef511a6d7a1e0ac62b6bc4cbcb800ccf138362fb55c42d7852f5eab",
       "pages": 1,
@@ -728,7 +728,7 @@
       "notes": ""
     },
     {
-      "path": "example/table_foto/02_materiali.pdf",
+      "path": "StdForQuality_RAG/documents/table_foto/02_materiali.pdf",
       "category": "table_foto",
       "sha256": "e8e9e7de2ab401912ceab74bf7ef3f07da31de7398d46143cb4a270c9723132c",
       "pages": 1,
@@ -766,7 +766,7 @@
       "notes": ""
     },
     {
-      "path": "example/table_foto/03_spese.pdf",
+      "path": "StdForQuality_RAG/documents/table_foto/03_spese.pdf",
       "category": "table_foto",
       "sha256": "257f4fecc22f60f1ea3c8c4202b693b10fe3b2fc2b83d4ece8c27a6c030746cf",
       "pages": 1,
@@ -804,7 +804,7 @@
       "notes": ""
     },
     {
-      "path": "example/table_foto/04_tabella_inclinata.pdf",
+      "path": "StdForQuality_RAG/documents/table_foto/04_tabella_inclinata.pdf",
       "category": "table_foto",
       "sha256": "4151219d8150122aa2e450b082527e9f11583a4115b021302f5465aa84a364ca",
       "pages": 1,
@@ -842,7 +842,7 @@
       "notes": ""
     },
     {
-      "path": "example/unreadable/01_pagine_senza_testo.pdf",
+      "path": "StdForQuality_RAG/documents/unreadable/01_pagine_senza_testo.pdf",
       "category": "unreadable",
       "sha256": "12b9a20381f7de7fdb65f05ef3720d26d3e1e1bc5a73153c051185f83636dbb3",
       "pages": 1,
@@ -865,7 +865,7 @@
       "expected_status": "needs_review"
     },
     {
-      "path": "example/unreadable/03_pagine_senza_testo.pdf",
+      "path": "StdForQuality_RAG/documents/unreadable/03_pagine_senza_testo.pdf",
       "category": "unreadable",
       "sha256": "4099fd5eac9c50d5063abd978051ca48b31b1ae8337882becf045ffa2e389191",
       "pages": 3,
@@ -906,7 +906,7 @@
       "expected_status": "needs_review"
     },
     {
-      "path": "example/unreadable/04_pagine_senza_testo.pdf",
+      "path": "StdForQuality_RAG/documents/unreadable/04_pagine_senza_testo.pdf",
       "category": "unreadable",
       "sha256": "4eadc117b5de9ba807660e2e7fc31b2f09f028434cd9005dfea1225518a7f989",
       "pages": 4,
