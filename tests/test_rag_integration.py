@@ -124,7 +124,7 @@ def test_structured_intent_routes_uncertain_document_and_preserves_scope_gate():
                'usage_contract_version': '1.0', 'usage_status': 'review_required',
                'needs_review': True, 'reason_codes': ['table_structure_unverified'],
                'warnings': ['Check the table'], 'table_ids': ['table-1']}
-    search = Mock(); search.search.return_value = [{'payload': payload}]
+    search = Mock(); search.search.return_value = [{'payload': payload, 'score': 0.9}]
     agent = Orchestrator(Mock(), ConversationManager(), LLMIntentRecognizer(llm), QdrantPolicyRetriever(search))
     answer = agent.handle_message('user', 'What is the repair deadline?')
     assert 'require review' in answer

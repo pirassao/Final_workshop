@@ -132,3 +132,5 @@ uv run --frozen python -m final_workshop.ingestion.indexing.manage remove doc-ID
 La rimozione agisce sulla collection configurata; se il documento risulta
 indicizzato in un'altra collection, ripristinare la configurazione originale.
 Un errore marca il documento non ricercabile e la rimozione può essere ritentata.
+
+Il retrieval esclude i risultati con similarità coseno inferiore a `RAG_SIMILARITY_THRESHOLD` (default 0.50). La soglia è iniziale, non calibrata, e può escludere fonti utili; è configurabile in `.env` e viene applicata anche ai test di qualità.

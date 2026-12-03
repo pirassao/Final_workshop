@@ -35,9 +35,9 @@ def score(expected, returned, k=5):
             'mrr_at_5': 1 / min(ranks) if ranks else 0., 'precision_at_5': len(found) / k}
 
 
-def evaluate(indexer, documents):
+def evaluate(indexer, documents, min_score=0.50):
     questions = json.loads(QUESTIONS.read_text(encoding='utf-8'))['questions']
-    report = {'questions': [], 'aggregates': {}, 'prepared_indexing': 'not_run'}
+    report = {'questions': [], 'aggregates': {}, 'prepared_indexing': 'not_run', 'similarity_threshold': min_score}
     prepared = sample_chunks()
     prepared_ok = False
     if indexer:
@@ -77,9 +77,9 @@ def evaluate(indexer, documents):
             if entry.get('reason'):
                 continue
         try:
-            chunks = QdrantPolicyRetriever(ScopedSearch(indexer, ids)).search(q['question'], top_k=5)
+            chunks = QdrantPolicyRetriever(ScopedSearch(indexer, ids), min_score=min_score).search(q['question'], top_k=5)
             entry['returned'] = [{'chunk_id': c.chunk_id, 'document_id': c.document_id, 'pages': c.pages,
-                                  'usage_status': c.usage_status, 'reason_codes': c.reason_codes,
+                                  'score': c.score, 'usage_status': c.usage_status, 'reason_codes': c.reason_codes,
                                   'warnings': c.warnings} for c in chunks]
             if not expected:
                 entry.update(status='unanswerable', reason='Nessuna fonte annotata: numero di candidati, non misura di astensione dell’agente')

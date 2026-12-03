@@ -54,7 +54,7 @@ def test_unreadable_area_decisions_and_manual_retrieval(tmp_path):
         assert 'Operator description: Opening times' in payload['text']
         assert 'Operator transcription: Monday: 9:00' in payload['text']
         search = Mock()
-        search.search.return_value = [{'payload': payload}]
+        search.search.return_value = [{'payload': payload, 'score': 0.9}]
         retrieved = QdrantPolicyRetriever(search).search('opening times')
         assert retrieved[0].region_id == region and 'operator_supplied_content' in retrieved[0].reason_codes
         assert client.get(url + '/regions').json()['regions'][0]['review']['decision'] == 'needed'

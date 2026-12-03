@@ -53,7 +53,7 @@ def test_retrieval_measures_ranking_and_preserves_review_metadata(tmp_path, monk
         def replace_document(self, document, points): self.points = points
         def search(self, vector, ids, limit):
             ordered = sorted(self.points, key=lambda p: p['payload']['chunk_id'] != 'quality-chunk-8')
-            return ordered[:limit]
+            return [{**p, 'score': 0.9} for p in ordered[:limit]]
     class Embedding:
         def embed(self, texts): return [[1., 0.] for _ in texts]
     indexer = SimpleNamespace(embedding_client=Embedding(), store=Store(), batch_size=32)

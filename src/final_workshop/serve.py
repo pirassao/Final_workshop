@@ -15,7 +15,7 @@ from .endpoints import chat, health, upload, cases
 from . import config
 from .ingestion.indexing.service import DocumentIndexer
 from .ingestion.indexing.local_qdrant import ensure_local_qdrant
-from .retrieval.policy import QdrantPolicyRetriever
+from .retrieval.policy import QdrantPolicyRetriever, similarity_threshold
 from .retrieval.search import DocumentSearch
 
 
@@ -43,7 +43,7 @@ async def lifespan(app: FastAPI):
     )
     app.state.conversation_manager = ConversationManager()
     app.state.document_indexer = LazyIndexer()
-    app.state.policy_retriever = QdrantPolicyRetriever(app.state.document_indexer)
+    app.state.policy_retriever = QdrantPolicyRetriever(app.state.document_indexer, min_score=similarity_threshold(config.RAG_CONFIG))
 
     try:
         yield

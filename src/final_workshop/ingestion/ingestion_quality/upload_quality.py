@@ -18,6 +18,7 @@ from final_workshop.ingestion.indexing.service import DocumentIndexer
 from final_workshop.ingestion.ingestion_quality import qdrant_quality, retrieval_quality
 from final_workshop.ingestion.indexing.local_qdrant import ensure_local_qdrant
 from final_workshop.clients.embeddings import EmbeddingClient
+from final_workshop.retrieval.policy import similarity_threshold
 
 ROOT = Path(__file__).resolve().parents[4]
 REFERENCES = ROOT / 'StdForQuality_RAG/quality/references.json'
@@ -310,6 +311,7 @@ def render_report(report):
         lines.append('  Stati: ' + ', '.join(f'{name}: {count}' for name, count in category.get('statuses', {}).items()))
     lines += ['', 'RETRIEVAL — RISULTATI AGGREGATI', '=' * 58]
     retrieval = report.get('retrieval', {})
+    lines.append(f"Soglia di similarità: {retrieval.get('similarity_threshold', 'non disponibile')}")
     lines.append('Le medie riguardano solo le domande con fonti annotate disponibili; precisione@5 usa denominatore 5.')
     lines.append('Domande senza risposta annotata: candidati osservati, astensione dell’agente non valutata.')
     for name, result in retrieval.get('aggregates', {}).items():
@@ -471,7 +473,7 @@ def main():
         if args.compare:
             previous = json.loads(args.compare.read_text()); report['comparison'] = {'comparable':previous.get('reference_sha256') == report['reference_sha256'] and previous.get('config_sha256') == report['config_sha256'] and previous.get('unreadable_region_limit') == report['unreadable_region_limit'] and [(d['path'],d['sha256']) for d in previous['documents']] == [(d['path'],d['sha256']) for d in report['documents']]}
             if report['comparison']['comparable']: report['comparison']['previous_categories'] = previous['categories']
-        report['retrieval'] = retrieval_quality.evaluate(indexer, retrieval_documents)
+        report['retrieval'] = retrieval_quality.evaluate(indexer, retrieval_documents, min_score=similarity_threshold(args.config))
     finally:
         if cleanup_needed:
             try:
