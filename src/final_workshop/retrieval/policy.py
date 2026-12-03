@@ -18,6 +18,7 @@ class RetrievedChunk:
     table_ids: tuple[str, ...] = ()
     region_id: str | None = None
     chunk_id: str | None = None
+    document_name: str | None = None
 
 
 class PolicyRetrievalError(Exception):
@@ -90,7 +91,8 @@ class QdrantPolicyRetriever:
                                              tuple(payload.get('reason_codes', [])),
                                              tuple(payload.get('table_ids', [])) or
                                              ((payload['table_id'],) if payload.get('table_id') else ()),
-                                             payload.get('region_id'), payload.get('chunk_id')))
+                                             payload.get('region_id'), payload.get('chunk_id'),
+                                             payload.get('document_name')))
             return chunks
         except Exception as exc:
             raise PolicyRetrievalError('Policy retrieval unavailable.') from exc

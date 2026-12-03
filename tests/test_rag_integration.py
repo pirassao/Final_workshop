@@ -33,7 +33,7 @@ def test_upload_invokes_indexer_and_returns_actual_status():
 def test_search_filters_manifest_and_preserves_quality_and_citations():
     from contextlib import nullcontext
     ingestion = SimpleNamespace(_lock=lambda: nullcontext(), _read=lambda: {'documents': [
-        {'document_id': 'ready', 'status': 'completed', 'index_status': 'indexed',
+        {'document_id': 'ready', 'original_filename': 'repairs.pdf', 'status': 'completed', 'index_status': 'indexed',
          'index_collection': 'current', 'indexed_chunk_count': 1},
         {'document_id': 'stale', 'status': 'completed', 'index_status': 'stale',
          'index_collection': 'current', 'indexed_chunk_count': 1},
@@ -52,7 +52,9 @@ def test_search_filters_manifest_and_preserves_quality_and_citations():
     agent = Orchestrator(Mock(), ConversationManager(), recognizer, retriever)
     assert agent.handle_message('conversation', 'What is the rule?') == 'The relevant rule applies.'
     store.search.assert_called_once_with([0.1, 0.2], ['ready'], 5)
-    assert agent.citations == [{'document_id': 'ready', 'page': 2}]
+    assert agent.citations == [{'document_id': 'ready', 'page': 2, 'document_name': 'repairs.pdf'}]
+    prompt = recognizer.llm_client.generate.call_args.kwargs['prompt']
+    assert 'repairs.pdf' in prompt and 'document_id' not in prompt and 'ready' not in prompt
     store.search.return_value = [{'payload': {**payload, 'usage_status': 'unknown'}}]
     assert retriever.search('question') == []
 

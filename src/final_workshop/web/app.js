@@ -43,7 +43,7 @@ function addMessage(text, role, citations = []) {
   content.append(name, bubble);
   if (citations.length) {
     const refs = document.createElement('p'); refs.className = 'citations';
-    refs.textContent = 'Sources: ' + citations.map(c => `${c.document_id}, page ${c.page}`).join(' · ');
+    refs.textContent = 'Sources: ' + citations.map(c => `${c.document_name || 'Document'}, page ${c.page}`).join(' · ');
     content.append(refs);
     citations.filter(c => c.usage_status === 'review_required').forEach(c => {
       const base = `/documents/${encodeURIComponent(c.document_id)}/pages/${encodeURIComponent(c.page)}/preview`;
@@ -108,8 +108,8 @@ uploadForm.addEventListener('submit', async event => {
     if (!response.ok) throw new Error(typeof result.detail === 'string' ? result.detail : `Server error (${response.status}).`);
     if (result.index_status === 'indexed') {
       uploadResult.textContent = result.duplicate
-        ? `This file is already in your documents, even if its name is different. You don't need to upload it again. Document ID: ${result.document_id}. You can ask about it in the chat.`
-        : `Document indexed: ${result.document_id}. You can now ask about it in the chat.`;
+        ? `This file is already in your documents, even if its name is different. You don't need to upload it again. You can ask about it in the chat.`
+        : `Document indexed: ${result.original_filename || selectedFile.name}. You can now ask about it in the chat.`;
       if (result.status === 'needs_review') uploadResult.textContent += ' The document contains content that needs review; check the original source for uncertain passages.';
       selectedFile = null; fileInput.value = ''; selected.hidden = true;
     } else {
@@ -140,7 +140,7 @@ async function loadDocuments() {
     data.documents.forEach(doc => {
       const item = document.createElement('div'); item.className = 'document-item';
       const label = document.createElement('div');
-      const title = document.createElement('strong'); title.textContent = doc.original_filename || doc.document_id;
+      const title = document.createElement('strong'); title.textContent = doc.original_filename || 'Document';
       const state = document.createElement('div'); state.textContent = `${doc.page_count} pages · ${doc.index_status || 'unknown'}`;
       label.append(title, state); item.append(label);
       if (doc.index_status !== 'not_indexed') {
