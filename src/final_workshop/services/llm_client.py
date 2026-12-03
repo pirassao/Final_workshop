@@ -27,6 +27,31 @@ class LLMClient:
             max_retries=0,
         )
 
+    def generate(
+        self,
+        prompt: str,
+        system_prompt: str,
+        conversation_history: Sequence[Mapping[str, str]] | None = None,
+    ) -> str:
+        try:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=self._messages(
+                    prompt,
+                    system_prompt,
+                    conversation_history,
+                ),
+                temperature=0,
+            )
+        except OpenAIError as exc:
+            raise RuntimeError(f"LLM request failed: {exc}") from exc
+
+        content = response.choices[0].message.content
+        if not content:
+            raise RuntimeError("The LLM returned an empty response.")
+
+        return content.strip()
+
     def generate_structured(
         self,
         prompt: str,
