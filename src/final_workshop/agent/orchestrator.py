@@ -1,4 +1,6 @@
 
+import json
+
 from .intent import Intent
 from .llm_intent import LLMIntentRecognizer
 from .conversation import (
@@ -12,8 +14,14 @@ from ..services.case_client import (
     CaseServiceError,
     CaseServiceTimeout,
 )
-from ..retrieval.policy import PolicyRetrievalError
-import json
+from ..retrieval.policy import PolicyRetrievalError, PolicyRetriever
+
+
+OUT_OF_SCOPE_REPLY = (
+    "I can help with housing repair tasks, such as checking a repair, "
+    "preparing a repair report, or drafting an internal follow-up note. "
+    "I can't help with unrelated topics."
+)
 
 
 class Orchestrator:
@@ -22,13 +30,13 @@ class Orchestrator:
         case_client: CaseClient,
         conversation_manager: ConversationManager,
         intent_recognizer: LLMIntentRecognizer,
-        policy_retriever=None,
+        policy_retriever: PolicyRetriever | None = None,
     ):
         self.case_client = case_client
         self.conversation_manager = conversation_manager
         self.intent_recognizer = intent_recognizer
         self.policy_retriever = policy_retriever
-        self.citations = []
+        self.citations: list[dict] = []
 
 
     def handle_message(self, conversation_id: str, message: str) -> str:
@@ -173,8 +181,6 @@ class Orchestrator:
         intent = result.intent
 
 
-
-
         if result.validation_error:
             if intent == Intent.CHECK_REPAIR_STATUS and not result.case_reference:
                 self.conversation_manager.set_awaiting_input(
@@ -222,9 +228,19 @@ class Orchestrator:
             if intent == Intent.POLICY_QUESTION:
                 return self._answer_policy(message)
 
-            if intent in {Intent.GENERAL_CHAT, Intent.UNKNOWN}:
+            if intent == Intent.OUT_OF_SCOPE:
+                return OUT_OF_SCOPE_REPLY
+
+            if intent == Intent.UNKNOWN:
+                return (
+                    "I couldn't identify a housing-repair request. You can ask "
+                    "me to check a repair, report a new repair, add a follow-up "
+                    "note, or ask a housing repair policy question."
+                )
+
+            if intent == Intent.GENERAL_CHAT:
                 try:
-                    return self.intent_recognizer.respond(
+                    response = self.intent_recognizer.respond(
                         message,
                         conversation_history=history,
                     )
@@ -234,12 +250,13 @@ class Orchestrator:
                         "service is unavailable. No case data was changed."
                     )
 
+                return response.reply if response.in_scope else OUT_OF_SCOPE_REPLY
+
             return (
                 "I could not identify the request. You can ask me to check "
                 "a repair, report a new repair, add a follow-up note, "
-                "or ask a policy question."
+                "or ask a housing repair policy question."
             )
-
         except CaseServiceError as exc:
             if exc.status_code == 503:
                 return (

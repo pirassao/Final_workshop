@@ -32,7 +32,7 @@ LLM_BASE_URL = os.getenv(
 
 LLM_MODEL = os.getenv(
     "LLM_MODEL",
-    "openai/gpt-5-mini",
+    "qwen/qwen3.6-35b-a3b",
 )
 
 LLM_API_KEY = (

@@ -107,3 +107,32 @@ def test_list_and_remove_index_endpoints():
         response = client.delete('/documents/doc-1/index')
     assert response.status_code == 200 and response.json()['index_status'] == 'not_indexed'
     indexer.remove_from_index.assert_called_once_with('doc-1')
+
+
+def test_structured_intent_routes_uncertain_document_and_preserves_scope_gate():
+    from final_workshop.agent.llm_intent import ChatResponse, IntentExtraction, LLMIntentRecognizer
+    llm = Mock()
+    classifier_result = {'case_reference': None, 'title': None, 'report': None, 'note': None}
+    llm.generate_structured.side_effect = [
+        IntentExtraction(intent='policy_question', **classifier_result),
+        IntentExtraction(intent='out_of_scope', **classifier_result),
+        IntentExtraction(intent='general_chat', **classifier_result),
+        ChatResponse(in_scope=False, reply='This response should not be shown.'),
+    ]
+    llm.generate.return_value = 'The source may describe a repair deadline.'
+    payload = {'document_id': 'doc-1', 'pages': [2], 'text': 'Deadline: four hours',
+               'usage_contract_version': '1.0', 'usage_status': 'review_required',
+               'needs_review': True, 'reason_codes': ['table_structure_unverified'],
+               'warnings': ['Check the table'], 'table_ids': ['table-1']}
+    search = Mock(); search.search.return_value = [{'payload': payload}]
+    agent = Orchestrator(Mock(), ConversationManager(), LLMIntentRecognizer(llm), QdrantPolicyRetriever(search))
+    answer = agent.handle_message('user', 'What is the repair deadline?')
+    assert 'require review' in answer
+    assert agent.citations[0]['table_id'] == 'table-1'
+    assert 'table_structure_unverified' in agent.citations[0]['reason_codes']
+    policy_prompt = llm.generate.call_args.kwargs['prompt']
+    assert 'review_required' in policy_prompt
+    assert 'unrelated topics' in agent.handle_message('user', 'Write code')
+    assert agent.citations == []
+    assert 'unrelated topics' in agent.handle_message('user', 'Hello')
+    assert llm.generate.call_count == 1

@@ -1,6 +1,8 @@
+import logging
+import re
 from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, field_validator, ValidationError
 
 from .conversation import ConversationMessage
 from .intent import Intent, IntentResult
@@ -9,12 +11,16 @@ from ..prompts.intent import INTENT_SYSTEM_PROMPT
 from ..services.llm_client import LLMClient
 
 
+logger = logging.getLogger(__name__)
+
+
 class ClassifiableIntent(str, Enum):
     CHECK_REPAIR_STATUS = "check_repair_status"
     REPORT_NEW_REPAIR = "report_new_repair"
     ADD_FOLLOW_UP = "add_follow_up"
     POLICY_QUESTION = "policy_question"
     GENERAL_CHAT = "general_chat"
+    OUT_OF_SCOPE = "out_of_scope"
     UNKNOWN = "unknown"
 
 
@@ -38,6 +44,29 @@ class IntentExtraction(BaseModel):
     note: str | None = Field(
         description="Internal follow-up note, if provided."
     )
+
+
+class ChatResponse(BaseModel):
+    """A bounded conversational reply with a second scope check."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    in_scope: bool = Field(
+        description="Whether the latest request is about housing repair support."
+    )
+    reply: str = Field(
+        min_length=1,
+        max_length=2000,
+        description="A concise reply for an in-scope conversational request.",
+    )
+
+    @field_validator("reply")
+    @classmethod
+    def strip_reply(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("The reply must not be empty.")
+        return value
 
 
 def get_provider_schema() -> dict:
@@ -79,20 +108,16 @@ class LLMIntentRecognizer:
 
         schema = get_provider_schema()
 
-        raw_result = self.llm_client.generate_json(
+        extracted = self.llm_client.generate_structured(
             prompt=message,
+            response_model=IntentExtraction,
             schema_name="repair_intent",
             schema=schema,
             system_prompt=INTENT_SYSTEM_PROMPT,
-            conversation_history=conversation_history,
+            conversation_history=self._recent_user_history(
+                conversation_history
+            ),
         )
-
-        try:
-            extracted = IntentExtraction.model_validate(raw_result)
-        except ValidationError as exc:
-            raise RuntimeError(
-                "The LLM returned data that failed validation."
-            ) from exc
 
         intent = Intent(extracted.intent.value)
         case_reference = (
@@ -102,6 +127,20 @@ class LLMIntentRecognizer:
         title = extracted.title.strip() if extracted.title else None
         report = extracted.report.strip() if extracted.report else None
         note = extracted.note.strip() if extracted.note else None
+
+        if intent == Intent.ADD_FOLLOW_UP and not note:
+            explicit_note = re.search(
+                r"\bnote\b[^:]*?:\s*(.+?)\s*$",
+                message,
+                flags=re.IGNORECASE | re.DOTALL,
+            )
+            if explicit_note:
+                note = explicit_note.group(1).strip() or None
+                if note:
+                    logger.warning(
+                        "LLM omitted an explicit follow-up note; "
+                        "recovered it from the message delimiter."
+                    )
 
         validation_error = None
 
@@ -157,9 +196,23 @@ class LLMIntentRecognizer:
         self,
         message: str,
         conversation_history: list[ConversationMessage] | None = None,
-    ) -> str:
-        return self.llm_client.generate(
+    ) -> ChatResponse:
+        return self.llm_client.generate_structured(
             prompt=message,
+            response_model=ChatResponse,
+            schema_name="housing_chat_response",
             system_prompt=CHAT_SYSTEM_PROMPT,
-            conversation_history=conversation_history,
+            conversation_history=self._recent_user_history(
+                conversation_history
+            ),
         )
+
+    @staticmethod
+    def _recent_user_history(
+        conversation_history: list[ConversationMessage] | None,
+    ) -> list[ConversationMessage]:
+        return [
+            item
+            for item in (conversation_history or [])
+            if item["role"] == "user"
+        ][-8:]

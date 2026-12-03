@@ -1,8 +1,14 @@
 import json
 from collections.abc import Mapping, Sequence
+from typing import TypeVar
 
 from openai import OpenAI, OpenAIError
+from pydantic import BaseModel, ValidationError
+
 from .. import config
+
+
+ResponseModel = TypeVar("ResponseModel", bound=BaseModel)
 
 
 class LLMClient:
@@ -35,6 +41,7 @@ class LLMClient:
                     system_prompt,
                     conversation_history,
                 ),
+                temperature=0,
             )
         except OpenAIError as exc:
             raise RuntimeError(f"LLM request failed: {exc}") from exc
@@ -45,14 +52,15 @@ class LLMClient:
 
         return content.strip()
 
-    def generate_json(
+    def generate_structured(
         self,
         prompt: str,
-        schema_name: str,
-        schema: dict,
+        response_model: type[ResponseModel],
         system_prompt: str,
+        schema_name: str,
+        schema: dict | None = None,
         conversation_history: Sequence[Mapping[str, str]] | None = None,
-    ) -> dict:
+    ) -> ResponseModel:
         try:
             response = self.client.chat.completions.create(
                 model=self.model,
@@ -61,12 +69,13 @@ class LLMClient:
                     system_prompt,
                     conversation_history,
                 ),
+                temperature=0,
                 response_format={
                     "type": "json_schema",
                     "json_schema": {
                         "name": schema_name,
                         "strict": True,
-                        "schema": schema,
+                        "schema": schema or response_model.model_json_schema(),
                     },
                 },
             )
@@ -93,7 +102,12 @@ class LLMClient:
         if not isinstance(result, dict):
             raise RuntimeError("The LLM response must be a JSON object.")
 
-        return result
+        try:
+            return response_model.model_validate(result)
+        except ValidationError as exc:
+            raise RuntimeError(
+                "The LLM response did not match the requested model."
+            ) from exc
 
     @staticmethod
     def _messages(
