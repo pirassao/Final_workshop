@@ -6,6 +6,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 from dotenv import dotenv_values
+from urllib.parse import urlsplit
 
 from .services.case_client import CaseClient
 from .services.llm_client import LLMClient
@@ -13,6 +14,7 @@ from .agent.conversation import ConversationManager
 from .agent.llm_intent import LLMIntentRecognizer
 from .endpoints import chat, health, upload, cases
 from . import config
+from .ingestion.indexing.qdrant import QdrantConfig
 from .ingestion.indexing.service import DocumentIndexer
 from .ingestion.indexing.local_qdrant import ensure_local_qdrant
 from .retrieval.policy import QdrantPolicyRetriever, similarity_threshold
@@ -31,11 +33,20 @@ class LazyIndexer:
         return self._indexer().ingest_and_index(path, filename)
 
 
+def prepare_qdrant_backend(config_path):
+    values = dotenv_values(config_path)
+    if (values.get('RAG_INDEX_BACKEND') or 'local').lower() != 'qdrant':
+        return
+
+    qdrant_config = QdrantConfig.from_env_file(config_path)
+    hostname = urlsplit(qdrant_config.url).hostname
+    if hostname in {'localhost', '127.0.0.1'}:
+        ensure_local_qdrant(qdrant_config.url, 'operational')
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    values = dotenv_values(config.RAG_CONFIG)
-    if (values.get('RAG_INDEX_BACKEND') or 'local').lower() == 'qdrant':
-        ensure_local_qdrant(values.get('QDRANT_URL') or '', 'operational')
+    prepare_qdrant_backend(config.RAG_CONFIG)
     app.state.case_client = CaseClient()
     app.state.llm_client = LLMClient()
     app.state.intent_recognizer = LLMIntentRecognizer(

@@ -3,10 +3,11 @@
 This is an initial container setup for the assistant API and the Latentia
 delivery-pack smoke check. It builds the assistant for Linux ARM64, keeps
 runtime configuration outside the image, and persists uploaded documents,
-the vector index, OCR models, and OCR working files in Docker volumes.
+the Qdrant vector index, OCR models, and OCR working files in Docker volumes.
 
 The container does **not** include an LLM or the case service. It calls the
-configured remote APIs. It does not automatically use the Spark GPU: OCR uses
+configured remote APIs. Qdrant runs as a separate Docker service on the
+private Compose network. It does not automatically use the Spark GPU: OCR uses
 the project's current CPU ONNX Runtime setup, and LLM and embedding requests
 go to their configured HTTP services.
 
@@ -15,10 +16,13 @@ go to their configured HTTP services.
 - `Dockerfile` builds the Python 3.12 assistant image and runs it as a
   non-root application process. It includes the document-processing profile
   required by upload and OCR preparation.
-- `compose.dgx.yaml` targets `linux/arm64`, exposes port 8000 on localhost,
-  mounts `.env` read-only as a Compose secret, and creates persistent `uploads`
-  and `work` volumes. The entrypoint copies the mounted config into a private
-  tmpfs file, loads its values, then drops privileges before starting the API.
+- `compose.dgx.yaml` starts both the ARM64 assistant and Qdrant. Qdrant is not
+  published on a host port; the assistant reaches it as `qdrant:6333` inside
+  the private Compose network. Separate `uploads`, `qdrant`, and `work` volumes
+  keep documents, vectors, and OCR files.
+- Compose mounts `.env` read-only as a secret. The entrypoint copies the
+  settings into a private tmpfs file, loads them, then drops privileges before
+  starting the API.
 - `POST /documents` responds with `status: "ready"` only after at least one
   chunk has been indexed. An incomplete index returns an error instead of a
   misleading success response.
@@ -69,11 +73,15 @@ EMBEDDING_MODEL=<served-embedding-model>
 EMBEDDING_API_KEY=<embedding-token>
 EMBEDDING_DIMENSIONS=<embedding-vector-size>
 
-RAG_INDEX_BACKEND=local
+RAG_INDEX_BACKEND=qdrant
+QDRANT_URL=http://qdrant:6333
+QDRANT_API_KEY=<a-random-secret-key>
 ```
 
 Replace the example placeholders with real deployment values. Do not include
-angle brackets in the actual file. If the deployment uses OpenRouter, use its
+angle brackets in the actual file. Generate a Qdrant key by running
+`openssl rand -hex 32` on the Spark and copy its output into `.env`; do not
+reuse a service password. If the deployment uses OpenRouter, use its
 OpenAI-compatible base URL, the model's exact OpenRouter identifier, and the
 OpenRouter key for `LLM_API_KEY`. The embedding API is configured separately:
 it must provide the OpenAI-compatible `/embeddings` endpoint expected by this
@@ -83,11 +91,13 @@ The embedding client does not fall back to `OPENROUTER_API_KEY` or `LLM_API_KEY`
 Set `EMBEDDING_API_KEY` explicitly; if the same OpenRouter token is authorized
 for both APIs, configure it for both settings in `.env`.
 
-The current `.env.example` selects `RAG_INDEX_BACKEND=qdrant`, but the
-application image does not include the local Qdrant executable required by
-that backend. For this Docker setup, explicitly set
-`RAG_INDEX_BACKEND=local` as shown above. The local index persists in the
-`uploads` volume and does not require a separate service.
+For this Docker setup, use `RAG_INDEX_BACKEND=qdrant` and
+`QDRANT_URL=http://qdrant:6333`. Here `qdrant` is the Compose service name;
+do not use `127.0.0.1`, which would point to the assistant container. The
+Compose-managed Qdrant service is private to this stack and has no published
+host port. Compose requires a Qdrant API key and configures the same key for
+the Qdrant server and the assistant client. Keep it private like the other
+service keys.
 
 The chat client requires an OpenAI-compatible chat-completions endpoint with
 JSON-schema response-format support. The case-service API must accept bearer
@@ -108,8 +118,8 @@ container or its administrator.
 Set `CASE_SERVICE_URL` to the actual reachable case-service URL. Do not use
 `127.0.0.1` for a service running outside this container: inside the container,
 localhost refers to the assistant container itself. The same applies to
-LLM, embedding, or vector services running elsewhere. The default local vector
-index needs no separate service.
+LLM or embedding services running elsewhere. Qdrant is the exception in this
+setup: use the internal Compose address `http://qdrant:6333`.
 
 ## 3. Build and start
 
@@ -121,7 +131,9 @@ docker compose -f compose.dgx.yaml ps
 docker compose -f compose.dgx.yaml logs --tail=100 assistant
 ```
 
-The first build downloads Python dependencies for ARM64 and can take time.
+The first build downloads Python dependencies for ARM64 and the Qdrant image;
+it can take time.
+
 Verify that the container is healthy before testing:
 
 ```sh
@@ -203,16 +215,18 @@ previously indexed document.
 
 ## 5. Storage, reset, and scanned PDFs
 
-The Compose volumes `uploads` and `work` persist across container restarts:
+The Compose volumes `uploads`, `qdrant`, and `work` persist across container
+restarts:
 
-- `uploads` holds originals, ingestion artifacts, the manifest, and the local
-  SQLite vector index.
+- `uploads` holds originals, ingestion artifacts, the manifest, and extracted
+  chunks.
+- `qdrant` holds the vector index.
 - `work` holds OCR models and temporary/cache data under `/app/work`.
 
 Do not remove these volumes during normal restarts. A new Compose project name
-creates new volumes for a clean, empty-index smoke run. Removing existing
-volumes permanently deletes their contents; back up needed records and
-documents first.
+creates new volumes for a clean, empty-index smoke run. Removing the `uploads`
+volume deletes uploaded files and metadata; removing the `qdrant` volume
+deletes indexed vectors. Back up needed data first.
 
 Scanned PDFs require the project's RapidOCR model files. The repository's
 ingestion documentation describes the `prepare-ocr` command and model
@@ -246,7 +260,8 @@ uploads. Check health and the documents endpoint after restart.
 The image contains a snapshot of the application code; it does not mount the
 repository's source directory. After changing application code, rebuild the
 image and recreate the container. The named `uploads` and `work` volumes are
-independent of the image and remain in place:
+independent of the image and remain in place. The Qdrant volume is separate
+and also remains in place:
 
 ```sh
 docker compose -f compose.dgx.yaml up --build -d

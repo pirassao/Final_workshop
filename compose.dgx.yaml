@@ -1,4 +1,24 @@
 services:
+  qdrant:
+    image: qdrant/qdrant:v1.14.1
+    platform: linux/arm64
+    restart: unless-stopped
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?Set QDRANT_API_KEY in .env}
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes:
+      - qdrant:/qdrant/storage
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - 'exec 3<>/dev/tcp/127.0.0.1/6333; printf "GET /healthz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n" >&3; IFS= read -r status <&3; [[ "$$status" == *"200 OK"* ]]'
+      interval: 10s
+      timeout: 3s
+      start_period: 10s
+      retries: 5
+
   assistant:
     image: latentia-assistant:dgx
     build:
@@ -6,6 +26,9 @@ services:
       dockerfile: Dockerfile
     platform: linux/arm64
     restart: unless-stopped
+    depends_on:
+      qdrant:
+        condition: service_healthy
     ports:
       - "127.0.0.1:8000:8000"
     environment:
@@ -37,3 +60,4 @@ secrets:
 volumes:
   uploads:
   work:
+  qdrant:
