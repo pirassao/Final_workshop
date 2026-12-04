@@ -6,3 +6,5 @@ output/
 work/
 .pytest_cache/
 cookies.txt
+
+CASE_SERVICE_LLM_SLIDE.md

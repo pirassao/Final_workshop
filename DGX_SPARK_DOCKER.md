@@ -268,44 +268,49 @@ docker compose -f compose.dgx.yaml up --build -d
 ```
 
 Changing only `.env` does not require an image rebuild, but the container must
-be restarted to read the updated runtime configuration. Changes only to tests
-do not require rebuilding the application image: the runtime image does not
-copy `tests/`. To run the deterministic regression subset inside a disposable
-container on WSL, first build the native AMD64 image:
+be restarted to read the updated runtime configuration. The production image
+does not copy tests or install pytest. Use the separate `Dockerfile.test` to
+build a disposable test image; it includes the test files and checked-in
+fixtures, but its Docker-specific ignore file excludes `.env` and other local
+configuration. It does not change the production image.
+
+On WSL x86-64, build and run the test image for AMD64:
 
 ```sh
 docker buildx build --platform linux/amd64 --load \
-  -t latentia-assistant:wsl .
+  -f Dockerfile.test -t latentia-assistant-tests:wsl .
+docker run --rm --platform linux/amd64 \
+  -e LLM_API_KEY=container-test-only \
+  latentia-assistant-tests:wsl
 ```
 
-Then mount tests and fixtures read-only. Pytest is installed only in this
-throwaway container; the application image is unchanged. The dummy LLM key is
-for tests that initialize the app but do not make model requests:
+The image's default command runs the deterministic regression subset. To run a
+specific test file, pass its path after the image name, for example:
 
 ```sh
 docker run --rm --platform linux/amd64 \
-  --env LLM_API_KEY=container-test-only \
-  --mount type=bind,source="$PWD/tests",target=/app/tests,readonly \
-  --mount type=bind,source="$PWD/StdForQuality_RAG",target=/app/StdForQuality_RAG,readonly \
-  --mount type=bind,source="$PWD/.env.example",target=/app/.env.example,readonly \
-  --entrypoint /bin/sh latentia-assistant:wsl \
-  -c 'uv sync --frozen --no-install-project && .venv/bin/pytest -q \
-    tests/clients tests/ingestion \
-    tests/test_llm_intent.py tests/test_llm_evaluation.py \
-    tests/test_operator_interface.py tests/test_orchestrator.py \
-    tests/test_rag_integration.py \
-    tests/test_cases.py::test_cases_endpoint_returns_503_when_service_unavailable'
+  -e LLM_API_KEY=container-test-only \
+  latentia-assistant-tests:wsl tests/test_qdrant_backend_startup.py -q
 ```
 
-This deterministic subset passed **114 tests** in the WSL AMD64 container.
-It excludes live chat and case-service tests, which may call external services
-or write persistent records. Run those only against isolated, resettable
-services. Do not run the full suite against production or shared case data.
-On DGX Spark, build and run the test container natively for ARM64 instead;
-this WSL AMD64 result does not validate the ARM64 image or hardware.
+For DGX Spark, build and run the same test image natively for ARM64:
 
-To test HTTP behavior against the running application, use the checkout's
-tests with `ASSISTANT_API_URL=http://127.0.0.1:8000`.
+```sh
+docker buildx build --platform linux/arm64 --load \
+  -f Dockerfile.test -t latentia-assistant-tests:spark .
+docker run --rm --platform linux/arm64 \
+  -e LLM_API_KEY=container-test-only \
+  latentia-assistant-tests:spark
+```
+
+The default regression subset excludes live chat and case-service tests, which
+may call external services or write persistent records. Run those only against
+isolated, resettable services. Do not run the full suite against production or
+shared case data. Running the WSL image does not validate ARM64 or DGX Spark.
+
+For HTTP tests against a running application, set `ASSISTANT_API_URL` to an
+address reachable from the test process. From inside a test container,
+`127.0.0.1` refers to that test container, not the application container.
 
 On this WSL x86-64 host, the AMD64 application image also started successfully
 and `/health` returned `{"status":"ok"}`. This checks only container startup
